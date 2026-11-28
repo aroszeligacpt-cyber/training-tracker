@@ -579,7 +579,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"><button class="dang" id="reset" style="margin-top:10px;width:100%">Reset all data</button></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v160 · 26 Nov 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"><button class="dang" id="reset" style="margin-top:10px;width:100%">Reset all data</button></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v161 · 28 Nov 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2574,7 +2574,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v160</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v161</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -3304,16 +3304,17 @@ var PHT={Menstrual:{ic:'🩸',tip:'Cramps are common. Heat (hot water bottle, wa
  Ovulation:{ic:'✨',tip:'Some feel at their best around mid-cycle; others notice no change. Both are normal.',tr:'Train to how you feel. Warm up well as always (evidence linking cycle phase to joint/injury risk is mixed).',nu:'Keep protein steady and stay hydrated around hard sessions.'},
  Luteal:{ic:'🌙',tip:'Body temperature rises slightly; appetite, bloating and sleep can change before your period (PMS).',tr:'Listen to your body: keep training if you feel fine; ease off or swap to steady cardio if you feel flat.',nu:'Food cravings are a common PMS symptom — regular balanced meals and satisfying high-protein snacks can help.'}};
 var HSYMCATS=[
- {id:'pain',en:'Pain',pl:'Ból',items:['Cramps','Back pain','Headache','Tender breasts','Abdominal pain','Pelvic pain','Ovulation pain','Joint pain','Muscle aches','Breast swelling']},
+ {id:'pain',en:'Pain',pl:'Ból',items:['Cramps','Severe pain','Back pain','Headache','Tender breasts','Abdominal pain','Pelvic pain','Ovulation pain','Joint pain','Muscle aches','Breast swelling']},
  {id:'digest',en:'Digestion',pl:'Trawienie',items:['Bloating','Nausea','Constipation','Diarrhoea','Gas','Indigestion','Appetite up','Appetite down','Cravings']},
  {id:'mood',en:'Mood / PMS',pl:'Nastrój / PMS',items:['Low mood','Irritable','Anxious','Tearful','Mood swings','Angry','Sensitive','Restless','Overwhelmed','Lack of focus']},
  {id:'energy',en:'Energy / Sleep',pl:'Energia / Sen',items:['Fatigue','Insomnia','Poor sleep','Brain fog','Dizzy','Groggy','Night sweats']},
  {id:'skin',en:'Skin / Hair',pl:'Skóra / Włosy',items:['Acne','Oily skin','Dry skin','Hair loss','Breakouts','Dull skin']},
  {id:'body',en:'Body',pl:'Ciało',items:['Water retention','Swelling','Hot flushes','Chills','Frequent wee','Thirst','Heart racing','Clumsiness']},
- {id:'discharge',en:'Discharge',pl:'Wydzielina',items:['Discharge','Dryness','Itching']}
+ {id:'discharge',en:'Discharge',pl:'Wydzielina',items:['Discharge','Dryness','Itching']},
+ {id:'bleed',en:'Bleeding',pl:'Krwawienie',items:['Very heavy bleeding','Large clots','Bleeding between periods']}
 ];
 var HSYM={cycle:(function(){var a=[],s={};HSYMCATS.forEach(function(c){c.items.forEach(function(i){if(!s[i]){s[i]=1;a.push(i)}})});return a})(),preg:['Nausea','Fatigue','Heartburn','Swelling','Back pain','Headache','Cravings'],post:['Bleeding','Fatigue','Back pain','Pelvic pain','Low mood','Headache'],meno:['Hot flushes','Night sweats','Poor sleep','Brain fog','Joint pain','Headache','Low mood','Cravings']};
-var HSYMPL={'Cramps':'Skurcze','Bloating':'Wzdęcia','Headache':'Ból głowy','Acne':'Trądzik','Cravings':'Zachcianki','Tender breasts':'Wrażliwe piersi','Back pain':'Ból pleców','Nausea':'Mdłości','Abdominal pain':'Ból brzucha','Pelvic pain':'Ból miednicy','Ovulation pain':'Ból owulacyjny','Joint pain':'Ból stawów','Muscle aches':'Bóle mięśni','Breast swelling':'Obrzęk piersi','Constipation':'Zaparcia','Diarrhoea':'Biegunka','Gas':'Gazy','Indigestion':'Niestrawność','Appetite up':'Większy apetyt','Appetite down':'Mniejszy apetyt','Low mood':'Obniżony nastrój','Irritable':'Rozdrażnienie','Anxious':'Niepokój','Tearful':'Łzawość','Mood swings':'Wahania nastroju','Angry':'Złość','Sensitive':'Nadwrażliwość','Restless':'Niespokojność','Overwhelmed':'Przytłoczenie','Lack of focus':'Problemy z koncentracją','Fatigue':'Zmęczenie','Insomnia':'Bezsenność','Poor sleep':'Słaby sen','Brain fog':'Mgła mózgowa','Dizzy':'Zawroty głowy','Groggy':'Ospałość','Night sweats':'Poty nocne','Oily skin':'Tłusta skóra','Dry skin':'Sucha skóra','Hair loss':'Wypadanie włosów','Breakouts':'Wysypka','Dull skin':'Szara cera','Water retention':'Zatrzymywanie wody','Swelling':'Obrzęki','Hot flushes':'Uderzenia gorąca','Chills':'Dreszcze','Frequent wee':'Częste sikanie','Thirst':'Pragnienie','Heart racing':'Kołatanie serca','Clumsiness':'Niezgrabność','Discharge':'Wydzielina','Dryness':'Suchość','Itching':'Swędzenie'};
+var HSYMPL={'Severe pain':'Silny ból','Very heavy bleeding':'Bardzo obfite krwawienie','Large clots':'Duże skrzepy','Bleeding between periods':'Krwawienie między miesiączkami','Cramps':'Skurcze','Bloating':'Wzdęcia','Headache':'Ból głowy','Acne':'Trądzik','Cravings':'Zachcianki','Tender breasts':'Wrażliwe piersi','Back pain':'Ból pleców','Nausea':'Mdłości','Abdominal pain':'Ból brzucha','Pelvic pain':'Ból miednicy','Ovulation pain':'Ból owulacyjny','Joint pain':'Ból stawów','Muscle aches':'Bóle mięśni','Breast swelling':'Obrzęk piersi','Constipation':'Zaparcia','Diarrhoea':'Biegunka','Gas':'Gazy','Indigestion':'Niestrawność','Appetite up':'Większy apetyt','Appetite down':'Mniejszy apetyt','Low mood':'Obniżony nastrój','Irritable':'Rozdrażnienie','Anxious':'Niepokój','Tearful':'Łzawość','Mood swings':'Wahania nastroju','Angry':'Złość','Sensitive':'Nadwrażliwość','Restless':'Niespokojność','Overwhelmed':'Przytłoczenie','Lack of focus':'Problemy z koncentracją','Fatigue':'Zmęczenie','Insomnia':'Bezsenność','Poor sleep':'Słaby sen','Brain fog':'Mgła mózgowa','Dizzy':'Zawroty głowy','Groggy':'Ospałość','Night sweats':'Poty nocne','Oily skin':'Tłusta skóra','Dry skin':'Sucha skóra','Hair loss':'Wypadanie włosów','Breakouts':'Wysypka','Dull skin':'Szara cera','Water retention':'Zatrzymywanie wody','Swelling':'Obrzęki','Hot flushes':'Uderzenia gorąca','Chills':'Dreszcze','Frequent wee':'Częste sikanie','Thirst':'Pragnienie','Heart racing':'Kołatanie serca','Clumsiness':'Niezgrabność','Discharge':'Wydzielina','Dryness':'Suchość','Itching':'Swędzenie'};
 var HSYOPEN={pain:1};
 function herSymLab(s){try{if(typeof LANG!=='undefined'&&LANG==='pl'&&HSYMPL[s])return HSYMPL[s]}catch(e){}return s}
 function herSymKey(s){return String(s||'').replace(/[|<>"'\\]/g,'').replace(/\s+/g,' ').trim().slice(0,40)}
@@ -4885,7 +4886,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v160 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v161 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -13960,7 +13961,7 @@ var _rp=rPlan;rPlan=function(){var r=_rp.apply(this,arguments);try{var fb=docume
   function restTx(el){
     if(el.id==='undo')return el.classList.contains('s')?'translate(-50%,0)':'translate(-50%,140%)';
     if(el.id==='v7pop'||el.id==='v7ph')return 'translate(-50%,0) scale(1)';
-    if(el.id==='v10cel')return '';
+    if(el.id==='v10cel'||el.dataset.sw)return '';
     return 'translateX(-50%)';
   }
   function fade(dx,w){return Math.max(0.18,1-Math.abs(dx)/Math.max(w,1)*0.95)}
@@ -14009,6 +14010,7 @@ var _rp=rPlan;rPlan=function(){var r=_rp.apply(this,arguments);try{var fb=docume
       },220);
       return;
     }
+    try{if(el._swDismiss)el._swDismiss()}catch(e){}
     if(el.parentNode)el.remove();
   }
   function finish(){
@@ -14039,7 +14041,7 @@ var _rp=rPlan;rPlan=function(){var r=_rp.apply(this,arguments);try{var fb=docume
     G=null;
   }
   document.addEventListener('click',function(ev){
-    var el=ev.target&&ev.target.closest&&ev.target.closest('#toast,#undo,.v7pop,.v7ph,#v10cel');
+    var el=ev.target&&ev.target.closest&&ev.target.closest('#toast,#undo,.v7pop,.v7ph,#v10cel,[data-sw]');
     if(el&&el._swBlock){ev.preventDefault();ev.stopImmediatePropagation()}
   },true);
 
@@ -14093,6 +14095,7 @@ var _rp=rPlan;rPlan=function(){var r=_rp.apply(this,arguments);try{var fb=docume
   function i18nUndo(u){
     try{if(u&&typeof LANG!=='undefined'&&LANG==='pl'){if(typeof replaceDeep==='function')replaceDeep(u,PH);if(typeof replaceExact==='function')replaceExact(u,EXACT)}}catch(e){}
   }
+  window.V159bind=bind;
   scan();
   try{new MutationObserver(scan).observe(document.body,{childList:true})}catch(e){}
 
@@ -14259,6 +14262,228 @@ st.textContent=
   '#t-workout .v157th .v160mk{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ac);white-space:nowrap}'+
   '#t-workout .tile.v160ok .tbtn b{min-width:0}';
 document.head.appendChild(st);
+})();
+</script>
+<script>/* v161: Cycle sync — opt-in cycle-aware tweaks (only after Apply), heads-up cards, symptom override, red-flag GP nudges, key nutrients with sources. Settings live only on this device (localStorage 'atf_cyclesync_v1', not part of cloud backup). */
+(function(){
+var KEY='atf_cyclesync_v1';
+function pl(){return typeof LANG!=='undefined'&&LANG==='pl'}
+function T(en,p){return pl()?p:en}
+function E_(s){return typeof esc==='function'?esc(s):String(s)}
+function ld(){var d={on:false,consent:'',ap:{},seen:{},keep:{},rf:{}};try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){for(var k in d)if(x[k]==null)x[k]=d[k];return x}}catch(e){}return d}
+var CS=ld();
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(CS))}catch(e){}try{flashSaved()}catch(e){}}
+function cyc(){try{return herShow()&&H.mode==='cycle'}catch(e){return false}}
+function hasData(){try{return herStarts().length>0}catch(e){return false}}
+function on(){return !!(CS.on&&CS.consent&&cyc())}
+function info(d){try{return hasData()?herInfo(d):null}catch(e){return null}}
+var PHS={Menstrual:{ic:'🌙',en:'Period',pl:'Miesiączka'},Follicular:{ic:'🌱',en:'Follicular',pl:'Faza folikularna'},Ovulation:{ic:'☀️',en:'Ovulation',pl:'Owulacja'},Luteal:{ic:'🍂',en:'Luteal',pl:'Faza lutealna'}};
+function phN(p){return T(PHS[p].en,PHS[p].pl)}
+function phStart(d){var i=info(d);if(!i)return null;var sc=i.ph==='Menstrual'?1:i.ph==='Follicular'?i.L+1:i.ph==='Ovulation'?i.ov-1:i.ov+2;var s=add(i.cycStart,sc-1);return s>d?d:s}
+function pkey(d){var i=info(d);return i?i.ph+'|'+phStart(d):''}
+function applied(d){var k=pkey(d);return !!(on()&&k&&CS.ap[k])}
+function wdG(d){var i=(new Date(d+'T12:00:00').getDay()+6)%7;return T(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i],['poniedziałku','wtorku','środy','czwartku','piątku','soboty','niedzieli'][i])}
+function nextChange(t){var a=info(t);if(!a)return null;var prev=a.ph;for(var k=1;k<=3;k++){var d=add(t,k),b=info(d);if(b&&b.ph!==prev)return{d:d,k:k,ph:b.ph,key:b.ph+'|'+d};if(b)prev=b.ph}return null}
+var SOFT={Cramps:['cramps','skurcze'],Fatigue:['fatigue','zmęczenie'],Bloating:['bloating','wzdęcia']};
+function softSym(d){var l=H&&H.logs&&H.logs[d],s=(l&&l.sym)||[];return Object.keys(SOFT).filter(function(k){return s.indexOf(k)>=0})}
+function symSoft(d){return on()&&softSym(d).length>0&&!CS.keep[d]}
+function soft(d){if(!on())return false;var i=info(d);return !!((applied(d)&&i&&i.ph==='Menstrual')||symSoft(d))}
+function activeD(){try{return activeDiet(todayIso())}catch(e){return null}}
+function ctx(){var d=activeD(),veg=false,keto=false;try{veg=d?!!(d.inputs&&d.inputs.veg):!!(typeof plIn==='function'&&plIn().veg)}catch(e){}
+ try{keto=!!(d&&d.res&&d.res.style&&d.res.style.id==='keto')}catch(e){}
+ var ibs=false,pcos=false,endo=false;try{ibs=typeof gmIbs==='function'&&gmIbs()}catch(e){}try{pcos=typeof gmPc==='function'&&gmPc()}catch(e){}try{endo=typeof eOn==='function'&&eOn()}catch(e){}
+ return{veg:veg,keto:keto,ibs:ibs,pcos:pcos,endo:endo}}
+function ketoOn(s){try{var d=activeDiet(s);return !!(d&&d.res&&d.res.style&&d.res.style.id==='keto')}catch(e){return false}}
+var LUT=120;
+function lutAdd(s){if(!applied(s))return null;var i=info(s);if(!i||i.ph!=='Luteal')return null;try{if(herBump(s))return null}catch(e){}return ketoOn(s)?{kcal:LUT,fat:13}:{kcal:LUT,carbs:30}}
+
+// ---------- sources ----------
+var SRC={
+ mcn:['https://pubmed.ncbi.nlm.nih.gov/32661839/','McNulty et al. 2020, Sports Medicine: menstrual cycle phase & exercise performance (meta-analysis, 78 studies)'],
+ ben:['https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0236025','Benton et al. 2020, PLOS ONE: menstrual cycle & resting metabolism (meta-analysis)'],
+ pain:['https://www.nhs.uk/conditions/period-pain/','NHS: Period pain'],
+ pms:['https://www.nhs.uk/conditions/pre-menstrual-syndrome/','NHS: PMS (premenstrual syndrome)'],
+ heavy:['https://www.nhs.uk/conditions/heavy-periods/','NHS: Heavy periods'],
+ miss:['https://www.nhs.uk/conditions/stopped-or-missed-periods/','NHS: Missed or late periods'],
+ endo:['https://www.nhs.uk/conditions/endometriosis/','NHS: Endometriosis'],
+ iron:['https://www.nhs.uk/conditions/vitamins-and-minerals/iron/','NHS: Iron'],
+ odsfe:['https://ods.od.nih.gov/factsheets/Iron-Consumer/','NIH Office of Dietary Supplements: Iron'],
+ b:['https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/','NHS: B vitamins (B6, B12)'],
+ odsmg:['https://ods.od.nih.gov/factsheets/Magnesium-Consumer/','NIH Office of Dietary Supplements: Magnesium'],
+ oth:['https://www.nhs.uk/conditions/vitamins-and-minerals/others/','NHS: Other vitamins and minerals (magnesium, zinc)'],
+ ca:['https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/','NHS: Calcium'],
+ vd:['https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/','NHS: Vitamin D'],
+ veg:['https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegetarian-diet/','NHS: The vegetarian diet'],
+ ibs:['https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/diet-lifestyle-and-medicines/','NHS: Diet, lifestyle and medicines for IBS'],
+ pcg:['https://www.monash.edu/medicine/mchri/pcos/guideline','2023 International Evidence-based Guideline for PCOS (Monash University)'],
+ inos:['https://academic.oup.com/jcem/article/109/6/1630/7504796','Fitz et al. 2024, JCEM: inositol for PCOS (review informing the 2023 guideline)']
+};
+var EVID=['Honest note: research on training by cycle phase is small and mixed. A 2020 meta-analysis of 78 studies found performance may be only trivially lower around your period, with mostly low-quality evidence, and recommended a personal approach. These are optional comfort tweaks, not rules.',
+ 'Uczciwie: badania nad treningiem według fazy cyklu są nieliczne i niejednoznaczne. Metaanaliza 78 badań z 2020 r. wykazała, że wydolność może być tylko minimalnie niższa w okolicy miesiączki (dowody głównie niskiej jakości), i zaleca podejście indywidualne. To opcjonalne ułatwienia, nie zasady.'];
+var GPS=['Check with your GP or pharmacist before taking any supplement.','Przed przyjmowaniem jakiegokolwiek suplementu skonsultuj się z lekarzem rodzinnym lub farmaceutą.'];
+
+// ---------- nutrients (foods are app food names; tags: m=meat/fish, h=common IBS trigger, c=high-carb) ----------
+var NU={
+ iron:{en:'Iron',pl:'Żelazo',w:['Helps make red blood cells, which carry oxygen. Women aged 19–49 need about 14.8 mg a day. Heavy periods raise the risk of iron deficiency anaemia.','Pomaga wytwarzać czerwone krwinki, które przenoszą tlen. Kobiety w wieku 19–49 lat potrzebują ok. 14,8 mg dziennie. Obfite miesiączki zwiększają ryzyko anemii z niedoboru żelaza.'],f:[['Beef mince 5% fat, cooked','m'],['Spinach, cooked',''],['Lentils, cooked','h'],['Pumpkin seeds',''],['Tofu, firm',''],['Chickpeas, canned (drained)','h']],s:['iron','odsfe','heavy']},
+ vitc:{en:'Vitamin C',pl:'Witamina C',w:['Helps your body absorb iron from plant foods, so pair it with iron-rich meals.','Pomaga wchłaniać żelazo z produktów roślinnych, więc łącz ją z posiłkami bogatymi w żelazo.'],f:[['Peppers, red',''],['Kiwi',''],['Strawberries',''],['Orange','c'],['Broccoli, boiled','h']],s:['odsfe','veg']},
+ b12:{en:'Vitamin B12',pl:'Witamina B12',w:['Helps make red blood cells and keeps nerves healthy. Adults need about 1.5 µg a day. It is found naturally only in animal foods, so vegetarians rely on eggs, dairy or fortified foods.','Pomaga wytwarzać czerwone krwinki i dba o nerwy. Dorośli potrzebują ok. 1,5 µg dziennie. Naturalnie występuje tylko w produktach zwierzęcych, więc wegetarianie opierają się na jajach, nabiale lub produktach wzbogacanych.'],f:[['Salmon fillet, cooked','m'],['Egg',''],['Cheddar cheese',''],['Greek yoghurt, 0% fat','']],s:['b','veg']},
+ mg:{en:'Magnesium',pl:'Magnez',w:['Supports muscle and nerve function and blood sugar control. Women need about 270 mg a day. The NHS lists magnesium among supplements tried for PMS but says there isn’t much evidence they work, so food is the easy way.','Wspiera pracę mięśni i nerwów oraz kontrolę cukru we krwi. Kobiety potrzebują ok. 270 mg dziennie. NHS wymienia magnez wśród suplementów stosowanych przy PMS, ale podkreśla, że dowodów na ich działanie jest niewiele, więc najprościej sięgać po jedzenie.'],pc:['For PCOS: magnesium helps the body break down sugars and might help reduce the risk of insulin resistance, but more research is needed.','Przy PCOS: magnez pomaga rozkładać cukry i może zmniejszać ryzyko insulinooporności, ale potrzeba więcej badań.'],f:[['Pumpkin seeds',''],['Almonds',''],['Spinach, cooked',''],['Dark chocolate 70%',''],['Wholemeal bread','ch']],s:['odsmg','oth','pms']},
+ b6:{en:'Vitamin B6',pl:'Witamina B6',w:['Helps your body use energy from food and make haemoglobin. Women need about 1.2 mg a day. The NHS lists B6 among PMS supplements with little evidence, so food first.','Pomaga wykorzystywać energię z jedzenia i wytwarzać hemoglobinę. Kobiety potrzebują ok. 1,2 mg dziennie. NHS wymienia B6 wśród suplementów na PMS o słabych dowodach, więc najpierw jedzenie.'],f:[['Chicken breast, cooked (grilled)','m'],['Banana','c'],['Peanuts',''],['Porridge oats','c'],['Salmon fillet, cooked','m']],s:['b','pms']},
+ ca:{en:'Calcium',pl:'Wapń',w:['Builds bones and helps muscles contract. Adults need 700 mg a day.','Buduje kości i pomaga mięśniom się kurczyć. Dorośli potrzebują 700 mg dziennie.'],f:[['Greek yoghurt, 0% fat',''],['Cheddar cheese',''],['Kale, cooked',''],['Sardines in tomato sauce','m'],['Tofu, firm','']],s:['ca','pms']},
+ vitd:{en:'Vitamin D',pl:'Witamina D',w:['Keeps bones and muscles healthy. NHS advice: everyone should consider a 10 µg daily vitamin D supplement in autumn and winter. The 2023 PCOS guideline makes no PCOS-specific vitamin D recommendation.','Dba o zdrowe kości i mięśnie. Zalecenie NHS: każdy powinien rozważyć suplement 10 µg witaminy D dziennie jesienią i zimą. Wytyczne PCOS z 2023 r. nie zawierają osobnego zalecenia dotyczącego witaminy D przy PCOS.'],f:[['Salmon fillet, cooked','m'],['Mackerel, cooked','m'],['Egg','']],s:['vd','pcg']},
+ inos:{en:'Inositol (supplement)',pl:'Inozytol (suplement)',w:['A supplement, not a food nutrient. The 2023 PCOS guideline says it may be considered for metabolic features, but the evidence is limited and inconclusive, and it is experimental for fertility.','To suplement, a nie składnik jedzenia. Wytyczne PCOS z 2023 r. mówią, że można go rozważyć przy cechach metabolicznych, ale dowody są ograniczone i niejednoznaczne, a w leczeniu niepłodności to terapia eksperymentalna.'],f:[],s:['pcg','inos']},
+ fib:{en:'Soluble fibre',pl:'Błonnik rozpuszczalny',w:['For IBS, the NHS suggests eating oats regularly and up to 1 tablespoon of linseeds a day for bloating and wind, and more soluble fibre for constipation. With diarrhoea, cut down on high-fibre wholegrains, nuts and seeds.','Przy IBS NHS radzi regularnie jeść owies i do 1 łyżki siemienia lnianego dziennie na wzdęcia, a przy zaparciach więcej błonnika rozpuszczalnego. Przy biegunce ogranicz pełne ziarna, orzechy i nasiona.'],f:[['Porridge oats','c'],['Linseed (flaxseed), whole',''],['Carrots, boiled',''],['Potatoes, boiled','c']],s:['ibs']},
+ zn:{en:'Zinc',pl:'Cynk',w:['Helps make new cells and enzymes, process food and heal wounds. Women need about 7 mg a day.','Pomaga tworzyć nowe komórki i enzymy, przetwarzać jedzenie i goić rany. Kobiety potrzebują ok. 7 mg dziennie.'],f:[['Cheddar cheese',''],['Prawns, cooked','m'],['Wholemeal bread','ch'],['Greek yoghurt, 0% fat','']],s:['oth']},
+ o3:{en:'Omega-3',pl:'Omega-3',w:['Mostly from oily fish. Vegetarian sources include walnuts, chia and flax seeds and rapeseed oil, though they may not have the same heart benefits.','Głównie z tłustych ryb. Wegetariańskie źródła to orzechy włoskie, chia, siemię lniane i olej rzepakowy, choć mogą nie dawać tych samych korzyści dla serca.'],f:[['Walnuts',''],['Chia seeds',''],['Linseed (flaxseed), whole','']],s:['veg']}
+};
+var NOTES={
+ pcos:{en:'PCOS',w:['The 2023 PCOS guideline finds no evidence that any one diet works best; general healthy eating is recommended. Your PCOS food settings stay exactly as you set them.','Wytyczne PCOS z 2023 r. nie wskazują, by jakakolwiek jedna dieta była najlepsza; zalecane jest ogólnie zdrowe odżywianie. Twoje ustawienia PCOS zostają bez zmian.'],s:['pcg']},
+ endo:{en:'Endo',w:['Endometriosis can cause heavy periods. If yours are heavy, iron matters more, and your GP can check your iron levels with a blood test.','Endometrioza może powodować obfite miesiączki. Jeśli Twoje są obfite, żelazo jest ważniejsze, a lekarz może sprawdzić jego poziom badaniem krwi.'],s:['endo','heavy']}
+};
+var PHNU={Menstrual:['iron','vitc','b12'],Follicular:['iron','ca','vitd'],Ovulation:['iron','ca','vitd'],Luteal:['mg','b6','ca']};
+function fName(n){var x=n;try{if(pl()&&typeof FPL!=='undefined'&&FPL[n])x=FPL[n]}catch(e){}try{x=hDispNm(x)}catch(e){}return x}
+function foods(k,c){var out=[];(NU[k].f||[]).forEach(function(p){if(out.length>=3)return;var t=p[1];if(c.veg&&t.indexOf('m')>=0)return;if(c.ibs&&t.indexOf('h')>=0)return;if(c.keto&&t.indexOf('c')>=0)return;
+ try{if(typeof fByName==='function'&&!fByName(p[0]))return}catch(e){}out.push(p[0])});return out}
+function nuList(ph,c){var L=[];function a(k,tag){var f=L.filter(function(x){return x.k===k})[0];if(f){if(tag&&f.tags.indexOf(tag)<0)f.tags.push(tag);return}L.push({k:k,tags:tag?[tag]:[]})}
+ (PHNU[ph]||[]).forEach(function(k){a(k,'')});
+ if(c.pcos)['vitd','mg','inos'].forEach(function(k){a(k,'PCOS')});
+ if(c.ibs)a('fib','IBS');
+ if(c.veg)['b12','iron','zn','o3'].forEach(function(k){a(k,T('Veg','Wege'))});
+ return L}
+
+// ---------- texts ----------
+function huText(ch){var w=wdG(ch.d),k=ch.k,inN=T(k===1?'tomorrow':'in '+k+' days',k===1?'jutro':'za '+k+' dni');
+ if(ch.ph==='Menstrual')return T('🌙 Your period is likely '+inN+'. From '+w+' I’ll lighten workouts slightly and suggest more iron-rich foods.','🌙 Miesiączka prawdopodobnie '+inN+'. Od '+w+' lekko odciążę treningi i podpowiem więcej produktów bogatych w żelazo.');
+ if(ch.ph==='Follicular')return T('🌱 Your period phase should end '+inN+'. From '+w+' your normal plan is back — a good time for harder sessions if you feel good.','🌱 Faza miesiączki powinna się skończyć '+inN+'. Od '+w+' wraca normalny plan — dobry czas na mocniejsze treningi, jeśli czujesz się dobrze.');
+ if(ch.ph==='Ovulation')return T('☀️ Mid-cycle starts '+inN+'. From '+w+': normal plan, with a reminder to warm up well.','☀️ Środek cyklu zaczyna się '+inN+'. Od '+w+': normalny plan i przypomnienie o dobrej rozgrzewce.');
+ return T('🍂 Your pre-period phase starts '+inN+'. From '+w+' I’ll add about '+LUT+' kcal, suggest magnesium foods, and swap max efforts for steady cardio in the last days.','🍂 Faza przed miesiączką zaczyna się '+inN+'. Od '+w+' dodam ok. '+LUT+' kcal, podpowiem produkty z magnezem, a w ostatnich dniach zamienię maksymalny wysiłek na spokojne cardio.')}
+function phLine(d){var i=info(d);if(!i)return'';
+ if(i.ph==='Menstrual')return T('🌙 Period phase: 1 set fewer per exercise and a little extra rest. Bad day? A 20–30 min walk or mobility counts too.','🌙 Miesiączka: 1 seria mniej na ćwiczenie i trochę dłuższe przerwy. Gorszy dzień? Spacer 20–30 min lub mobilność też się liczą.');
+ if(i.ph==='Follicular')return T('🌱 Normal plan — a good time for harder sessions if you feel good.','🌱 Normalny plan — dobry czas na mocniejsze treningi, jeśli czujesz się dobrze.');
+ if(i.ph==='Ovulation')return T('☀️ Normal plan. Warm up well before heavy sets.','☀️ Normalny plan. Dobrze się rozgrzej przed ciężkimi seriami.');
+ var a=lutAdd(d),b=0;try{b=herBump(d)}catch(e){}var s=a?T('🍂 +'+LUT+' kcal today'+(a.fat?' (from fat, keto)':' (mostly carbs)')+'.','🍂 +'+LUT+' kcal dziś'+(a.fat?' (z tłuszczu, keto)':' (głównie węglowodany)')+'.'):b?T('🍂 Your late-luteal bump already adds kcal.','🍂 Twój dodatek kcal w późnej fazie lutealnej już działa.'):'🍂';
+ if(i.to<=3)s+=T(' Last days before your period: steady cardio instead of max efforts.',' Ostatnie dni przed miesiączką: spokojne cardio zamiast maksymalnego wysiłku.');
+ else if(!a&&!b)s+=T(' Normal training.',' Normalny trening.');return s}
+function symTxt(d){var s=softSym(d).map(function(k){return T(SOFT[k][0],SOFT[k][1])});var j=s.length>1?s.slice(0,-1).join(', ')+T(' and ',' i ')+s[s.length-1]:s[0];return T('Lighter session today because you logged '+j+'.','Lżejszy trening dziś, bo zapisałaś: '+j+'.')}
+var RF={heavy:['🩺 You logged very heavy bleeding or large clots. That’s worth checking with your GP.','🩺 Zapisałaś bardzo obfite krwawienie lub duże skrzepy. Warto skonsultować to z lekarzem rodzinnym.'],
+ pain:['🩺 You logged severe pain. That’s worth checking with your GP — urgently if painkillers aren’t helping.','🩺 Zapisałaś silny ból. Warto skonsultować to z lekarzem — pilnie, jeśli leki przeciwbólowe nie pomagają.'],
+ between:['🩺 You logged bleeding between periods. That’s worth checking with your GP.','🩺 Zapisałaś krwawienie między miesiączkami. Warto skonsultować to z lekarzem rodzinnym.'],
+ none:['🩺 No period logged for 90+ days. Missed periods have many causes — worth checking with your GP (or log your period if it came).','🩺 Brak zapisanej miesiączki od 90+ dni. Brak miesiączki ma wiele przyczyn — warto skonsultować to z lekarzem (albo zapisz miesiączkę, jeśli była).']};
+function flags(t){if(!on())return[];var out=[],L=H.logs||{};function has(d,a){var s=(L[d]&&L[d].sym)||[];return a.some(function(x){return s.indexOf(x)>=0})}
+ for(var k=0;k<7;k++){var d=add(t,-k);if(has(d,['Very heavy bleeding','Large clots'])){out.push({id:'heavy',d:d});break}}
+ for(k=0;k<3;k++){d=add(t,-k);var ep=false;try{ep=typeof E!=='undefined'&&E&&E.on&&E.days&&E.days[d]&&E.days[d].pain!=null&&E.days[d].pain!==''&&+E.days[d].pain>=8}catch(e){}if(has(d,['Severe pain'])||ep){out.push({id:'pain',d:d});break}}
+ for(k=0;k<14;k++){d=add(t,-k);if(has(d,['Bleeding between periods'])){out.push({id:'between',d:d});break}}
+ var st=herStarts(),ls=st[st.length-1];if(ls&&ls<=t&&hDiff(t,ls)>=90)out.push({id:'none',d:ls});
+ return out.filter(function(f){return!CS.rf[f.id+'|'+f.d]})}
+
+// ---------- why sheets ----------
+function why(k){var p=k.split(':'),ty=p[0],x=p[1],h='',s=[],ev=false,gp=false,ttl='';
+ if(ty==='ph'){ttl=PHS[x].ic+' '+phN(x);ev=true;
+  if(x==='Menstrual'){h=T('Period pain is common, and gentle exercise like walking, yoga, swimming or cycling can help ease it. Heavy periods raise the risk of low iron, so iron-rich foods matter more. One set fewer and longer rests are optional comfort tweaks — train normally if you feel good.','Ból miesiączkowy jest częsty, a łagodny ruch, np. spacer, joga, pływanie czy rower, może go łagodzić. Obfite miesiączki zwiększają ryzyko niedoboru żelaza, więc produkty bogate w żelazo są ważniejsze. Seria mniej i dłuższe przerwy to opcjonalne ułatwienia — trenuj normalnie, jeśli czujesz się dobrze.');s=['pain','heavy','iron','mcn']}
+  else if(x==='Follicular'){h=T('No change is needed. Some people feel more energetic after their period, others notice nothing — both are normal.','Nie trzeba nic zmieniać. Część osób ma więcej energii po miesiączce, inne nie zauważają różnicy — oba warianty są normalne.');s=['mcn']}
+  else if(x==='Ovulation'){h=T('Normal plan. A good warm-up is sensible before any heavy session; there’s no strong evidence that you need to train differently mid-cycle.','Normalny plan. Dobra rozgrzewka przed każdym ciężkim treningiem to rozsądna zasada; nie ma mocnych dowodów, że w środku cyklu trzeba trenować inaczej.');s=['mcn']}
+  else{h=T('Resting energy use may be slightly higher in the luteal phase: a 2020 meta-analysis found a small increase, which was smaller and not significant in more recent studies. So the extra ~'+LUT+' kcal is small and optional. PMS can bring tiredness, bloating and cravings; the NHS suggests regular exercise, a balanced diet and smaller, more frequent meals. Steady cardio near your period is a comfort option, not a rule. PCOS settings stay as you set them.','Spoczynkowe zużycie energii może być nieco wyższe w fazie lutealnej: metaanaliza z 2020 r. wykazała niewielki wzrost, mniejszy i nieistotny w nowszych badaniach. Dodatkowe ~'+LUT+' kcal jest więc małe i opcjonalne. PMS może dawać zmęczenie, wzdęcia i zachcianki; NHS radzi regularny ruch, zbilansowaną dietę i mniejsze, częstsze posiłki. Spokojne cardio przed miesiączką to opcja dla komfortu, nie zasada. Ustawienia PCOS pozostają bez zmian.');s=['ben','pms','mcn']}}
+ else if(ty==='sym'){ttl=T('Lighter session','Lżejszy trening');ev=true;h=T('You logged a symptom that can make training feel harder. Gentle exercise can ease period pain, and training to how you feel is the recommended approach. Tap “Keep normal” if you feel fine.','Zapisałaś objaw, przy którym trening może być trudniejszy. Łagodny ruch może łagodzić ból miesiączkowy, a trening według samopoczucia to zalecane podejście. Stuknij „Zostaw normalny”, jeśli czujesz się dobrze.');s=['pain','pms','mcn']}
+ else if(ty==='rf'){ttl=T('Worth checking with your GP','Warto skonsultować z lekarzem');h=T(RF[x][0].replace(/^🩺 /,''),RF[x][1].replace(/^🩺 /,''))+' '+T('This is a nudge to get checked, not a diagnosis. Cycle sync gives no training advice for this.','To zachęta do konsultacji, a nie diagnoza. Synchronizacja z cyklem nie daje tu porad treningowych.');s=x==='none'?['miss']:x==='pain'?['pain','heavy']:x==='between'?['heavy','pain']:['heavy']}
+ else if(ty==='n'){var N=NU[x];ttl=T(N.en,N.pl);gp=true;h=T(N.w[0],N.w[1]);if(N.pc&&ctx().pcos)h+=' '+T(N.pc[0],N.pc[1]);var F=foods(x,ctx());if(F.length)h+='<br><br><b>'+T('Examples from the app: ','Przykłady z aplikacji: ')+'</b>'+F.map(function(n){return E_(fName(n))}).join(', ');s=N.s;h=h.replace(/^/,'')}
+ else if(ty==='note'){var M=NOTES[x];ttl=M.en;h=T(M.w[0],M.w[1]);s=M.s;gp=x==='pcos'}
+ var o=document.getElementById('v161sh');if(o)o.remove();
+ var el=document.createElement('div');el.id='v161sh';el.className='v161ov';el.setAttribute('role','dialog');
+ el.innerHTML='<div class="v161box"><h3>'+E_(ttl)+'</h3><p>'+(ty==='n'?h:E_(h))+'</p>'+(ev?'<p class="mu v161ev">'+E_(T(EVID[0],EVID[1]))+'</p>':'')+(gp?'<p class="mu v161ev">'+E_(T(GPS[0],GPS[1]))+'</p>':'')+
+  '<p class="v161srch">'+E_(T('Sources','Źródła'))+'</p><ul class="v161src">'+s.map(function(q){return'<li><a href="'+SRC[q][0]+'" target="_blank" rel="noopener">'+E_(SRC[q][1])+'</a></li>'}).join('')+'</ul>'+
+  '<p class="mu v161ev">'+E_(T('General wellness information, not medical advice.','Ogólne informacje o samopoczuciu, nie porada medyczna.'))+'</p><button class="pri" data-v161x="1" style="width:100%">'+E_(T('Close','Zamknij'))+'</button></div>';
+ document.body.appendChild(el)}
+
+// ---------- disclaimer ----------
+function disc(){var o=document.getElementById('v161dc');if(o)o.remove();var el=document.createElement('div');el.id='v161dc';el.className='v161ov';el.setAttribute('role','dialog');
+ var pts=T(['General wellness suggestions, not medical advice.','It doesn’t diagnose or treat any condition.','It is not contraception and can’t tell you when you’re fertile or safe.','Predictions may be inaccurate, especially with irregular cycles, PCOS or hormonal contraception.','Talk to your GP if you have pain, irregular cycles, PCOS, endometriosis or are pregnant.','Nothing changes until you tap Apply, and you can switch it off any time in Her settings.','Cycle sync settings stay on this device only. Your Her cycle log is stored on this device and is only copied to your private backup if you turned cloud backup on.'],
+  ['Ogólne sugestie dotyczące samopoczucia, nie porada medyczna.','Nie diagnozuje ani nie leczy żadnej choroby.','To nie jest antykoncepcja i nie określi dni płodnych ani „bezpiecznych”.','Prognozy mogą być niedokładne, zwłaszcza przy nieregularnych cyklach, PCOS lub antykoncepcji hormonalnej.','Porozmawiaj z lekarzem rodzinnym, jeśli masz ból, nieregularne cykle, PCOS, endometriozę lub jesteś w ciąży.','Nic się nie zmienia, dopóki nie stukniesz „Zastosuj”, a w ustawieniach Her możesz to wyłączyć w każdej chwili.','Ustawienia synchronizacji z cyklem zostają tylko na tym urządzeniu. Dziennik cyklu Her jest zapisany na tym urządzeniu i trafia do Twojej prywatnej kopii tylko, jeśli włączyłaś kopię w chmurze.']);
+ el.innerHTML='<div class="v161box"><h3>🔄 '+E_(T('Cycle sync','Synchronizacja z cyklem'))+'</h3><p class="mu">'+E_(T('Before you turn it on:','Zanim włączysz:'))+'</p><ul class="v161pts">'+pts.map(function(x){return'<li>'+E_(x)+'</li>'}).join('')+'</ul>'+
+  '<label class="v161ck"><input type="checkbox" id="v161ok"> <span>'+E_(T('I understand','Rozumiem'))+'</span></label>'+
+  '<div class="v161row"><button data-v161dcx="1">'+E_(T('Cancel','Anuluj'))+'</button><button class="pri" data-v161dcon="1" disabled>'+E_(T('Turn on','Włącz'))+'</button></div></div>';
+ document.body.appendChild(el)}
+
+// ---------- UI pieces ----------
+function setCard(){var tg=on()||CS.on&&CS.consent,h='<div class="card full hcard v161set"><h3>🔄 '+E_(T('Cycle sync','Synchronizacja z cyklem'))+'</h3><div class="pacc"><button class="ck'+(tg?' on':'')+'" data-v161tg="1" aria-label="'+E_(T('Cycle sync','Synchronizacja z cyklem'))+'">'+(tg?'✓':'')+'</button><span><b>'+E_(T('Cycle sync','Synchronizacja z cyklem'))+'</b><br><small class="mu">'+E_(T('Heads-up 3 days before each phase. Workouts and targets change only when you tap Apply.','Powiadomienie 3 dni przed każdą fazą. Treningi i cele zmieniają się tylko po stuknięciu „Zastosuj”.'))+'</small></span></div>';
+ if(tg&&!hasData())h+='<p class="hnote">'+E_(T('Log your last period start first — I won’t guess your phase.','Najpierw zapisz początek ostatniej miesiączki — nie będę zgadywać fazy.'))+'</p><button class="sm" data-hv="log">'+E_(T('🩸 Log a period','🩸 Zapisz miesiączkę'))+'</button>';
+ if(CS.consent)h+='<p class="mu" style="font-size:11.5px;margin:6px 0 0">'+E_(T('Disclaimer accepted ','Zastrzeżenie zaakceptowane '))+E_(CS.consent)+'</p>';
+ return h+'</div>'}
+function herCard(t){var i=info(t);if(!i)return'';var k=pkey(t),ap=!!CS.ap[k],c=ctx(),L=nuList(i.ph,c);
+ var h='<div class="card full hcard v161hc"><div class="v161hd"><h3>🔄 '+E_(T('Cycle sync','Synchronizacja z cyklem'))+'</h3><span class="hbadge v161pb" style="background:'+(typeof PHC!=='undefined'?PHC[i.ph]:'#a855f7')+'">'+PHS[i.ph].ic+' '+E_(phN(i.ph))+'</span></div>';
+ h+='<div class="v161st"><span>'+(ap?E_(T('✓ Applied for this phase','✓ Zastosowano w tej fazie')):E_(T('Not applied — nothing changes until you tap Apply.','Nie zastosowano — nic się nie zmienia, dopóki nie stukniesz „Zastosuj”.')))+'</span><button class="sm'+(ap?'':' pri')+'" data-v161cur="'+(ap?'undo':'apply')+'">'+E_(ap?T('Undo','Cofnij'):T('Apply','Zastosuj'))+'</button><button class="sm hx v161w" data-v161why="ph:'+i.ph+'">'+E_(T('Why?','Dlaczego?'))+'</button></div>';
+ h+='<h4 class="v161kn">'+E_(T('Key nutrients','Kluczowe składniki'))+'</h4><div class="v161nl">'+L.map(function(x){var F=foods(x.k,c);return'<div class="v161n"><div><b>'+E_(T(NU[x.k].en,NU[x.k].pl))+'</b>'+x.tags.map(function(g){return' <span class="v161tag">'+E_(g)+'</span>'}).join('')+'<small class="mu">'+(F.length?F.map(function(n){return E_(fName(n))}).join(' · '):E_(T('Supplement — ask your GP','Suplement — zapytaj lekarza')))+'</small></div><button class="sm hx v161w" data-v161why="n:'+x.k+'">'+E_(T('Why?','Dlaczego?'))+'</button></div>'}).join('');
+ ['pcos','endo'].forEach(function(q){if(c[q])h+='<div class="v161n"><div><b>'+E_(T(q==='pcos'?'PCOS note':'Endometriosis note',q==='pcos'?'Uwaga: PCOS':'Uwaga: endometrioza'))+'</b><small class="mu">'+E_(T(NOTES[q].w[0],NOTES[q].w[1]).split(/\.\s(?=[A-ZĄĆĘŁŃÓŚŹŻ])/)[0].replace(/\.$/,''))+'.</small></div><button class="sm hx v161w" data-v161why="note:'+q+'">'+E_(T('Why?','Dlaczego?'))+'</button></div>'});
+ h+='</div><p class="mu v161ev">'+E_(T('Food first. ','Najpierw jedzenie. ')+T(GPS[0],GPS[1]))+'</p></div>';return h}
+function homeCards(){if(!on())return'';var t=todayIso(),h='';
+ flags(t).forEach(function(f){h+='<div class="v161c v161rf" data-sw="card" data-v161rf="'+f.id+'|'+f.d+'"><div class="v161t">'+E_(T(RF[f.id][0],RF[f.id][1]))+'</div><div class="v161b"><button class="sm hx v161w" data-v161why="rf:'+f.id+'">'+E_(T('Why?','Dlaczego?'))+'</button><button class="sm" data-v161rfx="'+f.id+'|'+f.d+'">OK</button></div></div>'});
+ var ch=nextChange(t);if(ch){var key=ch.ph+'|'+(phStart(ch.d)||ch.d);if(!CS.seen[key])h+='<div class="v161c v161hu" data-sw="card" data-v161k="'+key+'"><div class="v161t">'+E_(huText(ch))+'</div><div class="v161b"><button class="sm pri" data-v161ap="'+key+'">'+E_(T('Apply','Zastosuj'))+'</button><button class="sm" data-v161no="'+key+'">'+E_(T('Not now','Nie teraz'))+'</button><button class="sm hx v161w" data-v161why="ph:'+ch.ph+'">'+E_(T('Why?','Dlaczego?'))+'</button></div></div>'}
+ return h?'<div class="v161hw full">'+h+'</div>':''}
+function bindCards(){[].forEach.call(document.querySelectorAll('.v161c[data-sw]'),function(el){try{if(window.V159bind)V159bind(el)}catch(e){}el._swDismiss=function(){if(el.dataset.v161k){CS.seen[el.dataset.v161k]='later'}else if(el.dataset.v161rf){CS.rf[el.dataset.v161rf]=1}sv()}})}
+
+// ---------- day sync (soften today's logged session; undo restores) ----------
+function syncDay(d){if(!d||!S.days||!S.days[d]||!S.days[d].workout)return;var W=S.days[d].workout,sf=soft(d),ch=false;
+ (W.ex||[]).forEach(function(e){if(!e.sets)return;if(sf&&!e._cs&&e.sets.length>1){var last=e.sets[e.sets.length-1];if(!last.done){e._cs=e.sets.pop();ch=true}}else if(!sf&&e._cs){e.sets.push(e._cs);delete e._cs;ch=true}});
+ if(ch)try{save()}catch(e){}}
+function wkMark(){if(typeof tab==='undefined'||tab!=='workout')return;var el=document.querySelector('#t-workout .v157plan');if(!el)return;
+ var b=el.querySelector('.v161bdg'),ln=el.querySelector('.v161ln');if(b)b.remove();if(ln)ln.remove();if(!on())return;var i=info(cur);if(!i)return;
+ var nm=el.querySelector('.clh .v157nm');if(nm){b=document.createElement('span');b.className='v161bdg';b.title=phN(i.ph);b.setAttribute('aria-label',phN(i.ph));b.textContent='\u00a0'+PHS[i.ph].ic;nm.appendChild(b)}
+ var body=el.querySelector('.v157body');if(!body)return;var h='';
+ if(symSoft(cur))h+='<div class="v161l"><span>'+E_(symTxt(cur))+'</span><button class="sm" data-v161keep="'+cur+'">'+E_(T('Keep normal','Zostaw normalny'))+'</button><button class="sm hx v161w" data-v161why="sym:x">'+E_(T('Why?','Dlaczego?'))+'</button></div>';
+ else if(CS.keep[cur]&&softSym(cur).length)h+='<div class="v161l"><span>'+E_(T('Normal session kept.','Zostawiono normalny trening.'))+'</span><button class="sm" data-v161unkeep="'+cur+'">'+E_(T('Undo','Cofnij'))+'</button></div>';
+ if(applied(cur))h+='<div class="v161l"><span>'+E_(phLine(cur))+'</span><button class="sm hx v161w" data-v161why="ph:'+i.ph+'">'+E_(T('Why?','Dlaczego?'))+'</button></div>';
+ if(h){ln=document.createElement('div');ln.className='v161ln';ln.innerHTML=h;var wkl=body.querySelector('.v160wk');if(wkl)wkl.insertAdjacentElement('afterend',ln);else body.insertBefore(ln,body.firstChild)}}
+function sched(){clearTimeout(sched.t);sched.t=setTimeout(function(){try{wkMark()}catch(e){console.warn(e)}},120)}
+function rer(){try{if(typeof tab!=='undefined'&&tab==='her')herR();else render()}catch(e){try{render()}catch(_){}}}
+
+// ---------- hooks ----------
+if(typeof ensureLog==='function'){var _el=ensureLog;ensureLog=function(){var r=_el.apply(this,arguments);try{syncDay(cur)}catch(e){}return r}}
+if(typeof TG==='function'){var _tg=TG;TG=function(s){var r=_tg.apply(this,arguments);try{var a=lutAdd(s);if(a){r=Object.assign({},r);for(var q in a)r[q]=(+r[q]||0)+a[q]}}catch(e){}return r}}
+if(typeof rWorkout==='function'){var _rw=rWorkout;rWorkout=function(){try{syncDay(cur)}catch(e){}var r=_rw.apply(this,arguments);sched();return r}}
+if(typeof render==='function'){var _rd=render;render=function(){try{if(typeof cur!=='undefined')syncDay(cur)}catch(e){}var r=_rd.apply(this,arguments);sched();return r}}
+if(typeof rHome==='function'){var _rh=rHome;rHome=function(){var r=_rh.apply(this,arguments);try{var m=document.getElementById('mtog'),h=homeCards();if(m&&h){m.insertAdjacentHTML('beforebegin',h);bindCards()}}catch(e){console.warn(e)}return r}}
+if(typeof herHome==='function'){var _hh=herHome;herHome=function(){var r=_hh.apply(this,arguments);try{if(on()&&H.mode==='cycle'&&!(H.pin&&!herPinOk)&&herReady()){r=r.replace(/<p style="margin-top:6px"><b>Iron-rich picks:<\/b>.*?<\/p>/,'');var c=herCard(cur),ix=r.indexOf('<div class="card hcard hcomp">');r=ix>=0?r.slice(0,ix)+c+r.slice(ix):c+r}}catch(e){console.warn(e)}return r}}
+if(typeof herSet==='function'){var _hs=herSet;herSet=function(){var r=_hs.apply(this,arguments);try{if(cyc()){var mk='<div class="card full hcard"><h3>🏋️ Training',ix=r.indexOf(mk),c=setCard();r=ix>=0?r.slice(0,ix)+c+r.slice(ix):r+c}}catch(e){console.warn(e)}return r}}
+
+document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='v161ok'){var b=document.querySelector('[data-v161dcon]');if(b)b.disabled=!ev.target.checked}});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;var D=b.dataset;
+ if(D.v161tg){ev.stopImmediatePropagation();if(CS.on){CS.on=false;sv();try{toast(T('Cycle sync off','Synchronizacja z cyklem wyłączona'))}catch(e){}rer();return}if(!CS.consent){disc();return}CS.on=true;sv();try{toast(T('Cycle sync on','Synchronizacja z cyklem włączona'))}catch(e){}rer();return}
+ if(D.v161dcx){var o=document.getElementById('v161dc');if(o)o.remove();return}
+ if(D.v161dcon){var ck=document.getElementById('v161ok');if(!ck||!ck.checked)return;CS.consent=todayIso();CS.consentAt=new Date().toISOString();CS.on=true;sv();var o2=document.getElementById('v161dc');if(o2)o2.remove();try{toast(T('Cycle sync on','Synchronizacja z cyklem włączona'))}catch(e){}rer();return}
+ if(D.v161x){var o3=document.getElementById('v161sh');if(o3)o3.remove();return}
+ if(D.v161why){ev.preventDefault();why(D.v161why);return}
+ if(D.v161ap){CS.ap[D.v161ap]=1;CS.seen[D.v161ap]='apply';sv();try{toast(T('Applied — I’ll adjust from that day','Zastosowano — zmiany od tego dnia'))}catch(e){}rer();return}
+ if(D.v161no){CS.seen[D.v161no]='later';sv();rer();return}
+ if(D.v161rfx){CS.rf[D.v161rfx]=1;sv();rer();return}
+ if(D.v161cur){var k=pkey(cur);if(!k)return;if(D.v161cur==='apply')CS.ap[k]=1;else delete CS.ap[k];sv();rer();return}
+ if(D.v161keep){CS.keep[D.v161keep]=1;sv();rer();return}
+ if(D.v161unkeep){delete CS.keep[D.v161unkeep];sv();rer();return}
+},true);
+document.addEventListener('click',function(ev){var o=ev.target;if(o&&o.classList&&o.classList.contains('v161ov')){o.remove()}});
+
+var st=document.createElement('style');st.setAttribute('data-v','161');
+st.textContent='.v161hw{display:grid;gap:8px;margin:0 0 8px}'+
+ '.v161c{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--her,#d946ef) 16%,var(--card));border:1px solid color-mix(in srgb,var(--her,#d946ef) 40%,transparent);font-size:13.5px;line-height:1.35;touch-action:pan-y;-webkit-user-select:none;user-select:none}'+
+ '.v161c.v161rf{background:color-mix(in srgb,#f59e0b 14%,var(--card));border-color:color-mix(in srgb,#f59e0b 45%,transparent)}'+
+ '.v161c.sw{transition:none!important}.v161t{overflow-wrap:anywhere}'+
+ '.v161b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}.v161b .sm{width:auto;flex:0 0 auto;min-height:36px}'+
+ '.v161w{color:var(--her,#d946ef)!important;text-decoration:underline;padding:4px 6px!important;font-weight:700}'+
+ '.v161ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}'+
+ '.v161box{background:var(--card,#17131f);color:var(--tx,#fff);width:100%;max-width:520px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;border-top:2px solid var(--her,#d946ef)}'+
+ '.v161box h3{margin:0 0 8px}.v161box p{margin:0 0 10px;line-height:1.4;font-size:14px;overflow-wrap:anywhere}.v161ev{font-size:12px!important}'+
+ '.v161pts{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.4}.v161pts li{margin:0 0 5px}'+
+ '.v161ck{display:flex;align-items:center;gap:8px;font-weight:700;margin:6px 0 12px;font-size:15px}.v161ck input{width:22px;height:22px;flex:0 0 auto}'+
+ '.v161row{display:flex;gap:8px}.v161row button{flex:1}.v161row button:disabled{opacity:.45}'+
+ '.v161srch{font-weight:800;margin:4px 0 4px!important}.v161src{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.4}.v161src li{margin:0 0 4px;overflow-wrap:anywhere}.v161src a{color:var(--her,#d946ef)}'+
+ '.v161hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v161hd h3{margin:0}'+
+ '.v161st{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:13px}.v161st span{flex:1 1 160px;min-width:0}.v161st .sm{width:auto;flex:0 0 auto}'+
+ '.v161kn{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}'+
+ '.v161nl{display:grid;gap:4px}.v161n{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--her,#d946ef) 15%,transparent)}.v161n>div{flex:1;min-width:0;font-size:13.5px}.v161n small{display:block;font-size:12px;overflow-wrap:anywhere}.v161n .sm{width:auto;flex:0 0 auto}'+
+ '.v161tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--her,#d946ef) 25%,transparent);vertical-align:1px}'+
+ '#t-workout .v161bdg{display:inline;font-size:15px}'+
+ '#t-workout .v161ln{display:grid;gap:6px;margin:0 0 10px}.v161l{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;line-height:1.35;padding:7px 9px;border-radius:12px;background:color-mix(in srgb,var(--her,#d946ef) 12%,transparent)}.v161l span{flex:1 1 180px;min-width:0}.v161l .sm{width:auto;flex:0 0 auto;min-height:32px}';
+document.head.appendChild(st);
+
+window.V161={st:function(){return CS},reset:function(){CS=ld();return CS},on:on,info:info,nextChange:nextChange,applied:applied,soft:soft,symSoft:symSoft,flags:flags,nuList:nuList,foods:foods,ctx:ctx,lutAdd:lutAdd,pkey:pkey,phStart:phStart,why:why,syncDay:syncDay,homeCards:homeCards,KEY:KEY};
 })();
 </script>
 
