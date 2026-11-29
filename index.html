@@ -579,7 +579,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"><button class="dang" id="reset" style="margin-top:10px;width:100%">Reset all data</button></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v161 · 28 Nov 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"><button class="dang" id="reset" style="margin-top:10px;width:100%">Reset all data</button></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v162 · 29 Nov 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2574,7 +2574,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v161</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v162</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4886,7 +4886,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v161 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v162 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -14485,6 +14485,444 @@ document.head.appendChild(st);
 
 window.V161={st:function(){return CS},reset:function(){CS=ld();return CS},on:on,info:info,nextChange:nextChange,applied:applied,soft:soft,symSoft:symSoft,flags:flags,nuList:nuList,foods:foods,ctx:ctx,lutAdd:lutAdd,pkey:pkey,phStart:phStart,why:why,syncDay:syncDay,homeCards:homeCards,KEY:KEY};
 })();
+</script>
+
+
+<script>
+/* v162: amber “OK in small portions” tags (and matching why / creator labels) always show a gram or ml amount */
+(function(){
+  'use strict';
+
+  function pl(){ return typeof LANG!=='undefined'&&LANG==='pl'; }
+
+  function isLiqName(nm){
+    nm=String(nm||'');
+    if(/coconut milk, (canned|light)|coconut butter|coconut flour|coconut oil|sun-dried/i.test(nm)) return false;
+    return /herbal tea|(?:^|[^a-z])tea(?:[^a-z]|$)|oat milk|napój owsiany|coconut water|woda kokosowa|(?:orange|pineapple|tomato|cranberry) juice|\bjuice\b|\bsok\b/i.test(nm);
+  }
+  function unitOf(nm){ return isLiqName(nm)?'ml':'g'; }
+
+  function unitsOf(nm){
+    try{
+      if(typeof fByName==='function'){
+        var f=fByName(nm);
+        if(f&&f.units&&f.units.length) return f.units;
+      }
+    }catch(e){}
+    try{
+      if(typeof FOODS!=='undefined'&&FOODS&&FOODS.length){
+        var low=String(nm||'').toLowerCase();
+        for(var i=0;i<FOODS.length;i++){
+          var n=String(FOODS[i].name||'').toLowerCase();
+          if(n&&(low===n||low.indexOf(n)>=0||n.indexOf(low)>=0)&&FOODS[i].units&&FOODS[i].units.length)
+            return FOODS[i].units;
+        }
+      }
+    }catch(e){}
+    return [];
+  }
+  function unitG(nm, re){
+    var u=unitsOf(nm);
+    for(var i=0;i<u.length;i++){
+      if(re.test(u[i].label||'')&&u[i].g) return +u[i].g;
+    }
+    return 0;
+  }
+
+  function tbspG(nm){
+    var g=unitG(nm, /tbsp|łyżk(?!i cz)/i);
+    if(g) return g;
+    nm=String(nm||'');
+    if(/tahini|tahina/i.test(nm)) return 15;
+    if(/sunflower oil|avocado oil|vegetable oil|olej słonecznikowy/i.test(nm)) return 14;
+    if(/peanut butter|almond butter|cashew butter|nut butter|masło orzech|masło migdał/i.test(nm)) return 16;
+    if(/\b(olive oil|rapeseed oil|coconut oil|olej (oliwkowy|rzepakowy|kokosowy)|oliwa|ghee)\b/i.test(nm)) return 13;
+    if(/sesame oil|olej sezamowy/i.test(nm)) return 0; // FOODS only lists 1 tsp=5 — use tsp, don't invent a tbsp
+    return 0;
+  }
+  function tspG(nm){
+    var g=unitG(nm, /\btsp\b|łyżecz/i);
+    if(g) return g;
+    if(/sesame oil|olej sezamowy|\bghee\b/i.test(nm)) return 5;
+    return 0;
+  }
+
+  function tagCap(nm){
+    var cap=0;
+    try{
+      if(window.V141&&typeof V141.capOf==='function') cap=V141.capOf(nm)||0;
+    }catch(e){}
+    if(!cap){
+      try{
+        if(typeof gdTag==='function'){ var t=gdTag(nm); if(t&&t.cap) cap=t.cap; }
+      }catch(e){}
+    }
+    if(!cap){
+      try{
+        if(window.V141&&typeof V141.portionPhrase==='function'){ /* name-level fallbacks below */ }
+      }catch(e){}
+      nm=String(nm||'');
+      if(/herbal tea/i.test(nm)) cap=250;
+      else if(/oat milk|napój owsiany/i.test(nm)) cap=60;
+      else if(/coconut water/i.test(nm)) cap=100;
+      else if(/orange juice|pineapple juice|tomato juice|cranberry juice/i.test(nm)) cap=125;
+      else if(window.V141&&typeof V141.capOf==='function') cap=0;
+    }
+    if(!cap&&window.V141){
+      try{
+        // nameCapGuess isn't exported as its own call on a raw name with no tag; reuse portion defaults
+        if(typeof V141.capOf==='function'){ /* already tried */ }
+      }catch(e){}
+    }
+    // last-resort known name caps already in v141 nameCapGuess (via capOf when mapped)
+    if(!cap){
+      var s=String(nm||'');
+      if(/cottage|twar[oó]g|quark|cream cheese|ricotta|soured cream|śmietana|sour cream/i.test(s)) cap=40;
+      else if(/oatcakes/i.test(s)) cap=50;
+      else if(/porridge oats|owsianka|rolled oats|płatki owsiane|(?:^|[^a-z])oats(?:[^a-z]|$)/i.test(s)&&!/oat milk|oatcakes/i.test(s)) cap=50;
+      else if(/avocado|awokado|guacamole/i.test(s)) cap=30;
+      else if(/\balmonds\b|migdały/i.test(s)&&!/milk|butter|flour|oil/i.test(s)) cap=12;
+      else if(/hazelnuts|orzechy laskowe/i.test(s)) cap=15;
+      else if(/flaxseed|linseed|siemię/i.test(s)) cap=15;
+      else if(/dark chocolate|gorzka czekolada|czekolada gorzka/i.test(s)) cap=30;
+      else if(/sourdough|zakwas/i.test(s)) cap=110;
+      else if(/sweet potato|batat/i.test(s)) cap=75;
+      else if(/chickpeas, canned|ciecierzyca z puszki/i.test(s)) cap=42;
+      else if(/peanut butter|masło orzech/i.test(s)) cap=32;
+    }
+    return cap||0;
+  }
+
+  function portionPhrase(nm, cap){
+    cap=cap||tagCap(nm)||0;
+    nm=String(nm||'');
+    if(/herbal tea/i.test(nm)) return '≤'+(cap||250)+' ml';
+    if(/oat milk|napój owsiany/i.test(nm)) return '≤'+(cap||60)+' ml';
+    if(/coconut water/i.test(nm)) return '≤'+(cap||100)+' ml';
+    if(/orange juice|pineapple juice|tomato juice|cranberry juice/i.test(nm)) return '≤'+(cap||125)+' ml';
+    if(/peanut butter|masło orzech/i.test(nm)) return '≤'+(cap||32)+' g, about 2 tbsp';
+    if(/almonds|migdał/i.test(nm)&&!/milk|butter|flour|oil/i.test(nm)) return '≤'+(cap||12)+' g, about 10 nuts';
+    if(/avocado|awokado|guacamole/i.test(nm)) return '≤'+(cap||30)+' g, about 1–2 tbsp';
+    if(/cottage|twar[oó]g|quark|cream cheese|ricotta/i.test(nm)) return '≤'+(cap||40)+' g';
+    if(/dark chocolate|gorzka/i.test(nm)) return '≤'+(cap||30)+' g';
+    if(/oatcakes/i.test(nm)) return '≤'+(cap||50)+' g';
+    if(/porridge oats|owsianka|rolled oats|płatki owsiane/i.test(nm)) return '≤'+(cap||50)+' g';
+    if(cap) return '≤'+cap+' '+unitOf(nm);
+    return '';
+  }
+
+  function ibsWhyOf(nm, cap){
+    var p=portionPhrase(nm, cap);
+    return p?'Low-FODMAP in small portions ('+p+')':'';
+  }
+
+  function kindOf(nm){
+    try{ if(window.V141&&typeof V141.denseKind==='function') return V141.denseKind(nm)||''; }catch(e){}
+    return '';
+  }
+
+  function pcosWhyOf(kind, nm){
+    kind=kind||kindOf(nm);
+    if(kind==='nutbutter'){
+      var g=tbspG(nm)||16;
+      return 'Calorie-dense — healthy fats, keep to a small portion (~1–2 tbsp, '+g+'–'+(g*2)+' g)';
+    }
+    if(kind==='oil'){
+      var tb=tbspG(nm), ts=tspG(nm);
+      if(tb) return 'Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, '+tb+' g)';
+      if(ts) return 'Calorie-dense — healthy fats, keep to a small portion (~1 tsp, '+ts+' g)';
+      return 'Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, 13 g)';
+    }
+    if(kind==='avocado')
+      return 'Calorie-dense — healthy fats, keep to a small portion (up to 30 g, ≈1–2 tbsp)';
+    if(kind==='nuts'||kind==='seeds')
+      return 'Calorie-dense — healthy fats, about a small handful (~15–20 g)';
+    if(kind==='cheese')
+      return 'Calorie-dense — keep to a small portion (~30 g)';
+    if(kind==='darkchoc')
+      return 'Calorie-dense — dark chocolate is fine in a small portion (~20–30 g)';
+    if(kind==='dried')
+      return 'Calorie-dense — naturally sugary, keep to a small handful (~30 g)';
+    if(kind==='granola')
+      return 'Calorie-dense — keep to a small bowl (~30–40 g)';
+    return '';
+  }
+
+  function ibsAmtOf(nm, cap, why){
+    cap=cap||tagCap(nm)||0;
+    var p=portionPhrase(nm, cap);
+    var en;
+    if(/peanut butter|masło orzech/i.test(nm)) en='up to '+(cap||32)+' g (≈2 tbsp)';
+    else if(/almonds|migdał/i.test(nm)&&!/milk|butter|flour|oil/i.test(nm)) en='up to '+(cap||12)+' g (≈10 nuts)';
+    else if(/avocado|awokado|guacamole/i.test(nm)) en='up to '+(cap||30)+' g (≈1–2 tbsp)';
+    else if(p){
+      var m=p.match(/≤\s*(\d+)\s*(g|ml)/i);
+      if(m) en='up to '+m[1]+' '+m[2].toLowerCase();
+    }
+    if(!en) en=amtFromWhyText(why||'');
+    return en?trAmt(en):'';
+  }
+
+  function pcosAmtOf(kind, nm, why){
+    kind=kind||kindOf(nm);
+    var en='';
+    if(kind==='nutbutter'){
+      var g=tbspG(nm)||16;
+      en='~1–2 tbsp ('+g+'–'+(g*2)+' g)';
+    }else if(kind==='oil'){
+      var tb=tbspG(nm), ts=tspG(nm);
+      if(tb) en='~1 tbsp ('+tb+' g)';
+      else if(ts) en='~1 tsp ('+ts+' g)';
+      else en='~1 tbsp (13 g)';
+    }else if(kind==='avocado') en='up to 30 g (≈1–2 tbsp)';
+    else if(kind==='nuts'||kind==='seeds') en='~15–20 g';
+    else if(kind==='cheese') en='~30 g';
+    else if(kind==='darkchoc') en='~20–30 g';
+    else if(kind==='dried') en='~30 g (a small handful)';
+    else if(kind==='granola') en='~30–40 g';
+    if(!en) en=amtFromWhyText(why||'');
+    return en?trAmt(en):'';
+  }
+
+  function amtFromWhyText(w){
+    w=String(w||'');
+    var m;
+    if((m=w.match(/≤\s*(\d+)\s*g,\s*(?:about|ok\.)\s*2\s*(?:tbsp|łyżki)/i))) return 'up to '+m[1]+' g (≈2 tbsp)';
+    if((m=w.match(/≤\s*(\d+)\s*g,\s*(?:about|ok\.)\s*10\s*(?:nuts|sztuk)/i))) return 'up to '+m[1]+' g (≈10 nuts)';
+    if((m=w.match(/≤\s*(\d+)\s*g,\s*(?:about|ok\.)\s*1–2\s*(?:tbsp|łyżki)/i))) return 'up to '+m[1]+' g (≈1–2 tbsp)';
+    if((m=w.match(/≤\s*(\d+)\s*(g|ml)/i))) return 'up to '+m[1]+' '+m[2].toLowerCase();
+    if((m=w.match(/~1–2 tbsp,\s*(\d+)–(\d+)\s*g/i))) return '~1–2 tbsp ('+m[1]+'–'+m[2]+' g)';
+    if((m=w.match(/ok\.\s*1–2 łyżki,\s*(\d+)–(\d+)\s*g/i))) return '~1–2 tbsp ('+m[1]+'–'+m[2]+' g)';
+    if((m=w.match(/~1 tbsp,\s*(\d+)\s*g/i))) return '~1 tbsp ('+m[1]+' g)';
+    if((m=w.match(/ok\.\s*1 łyżka,\s*(\d+)\s*g/i))) return '~1 tbsp ('+m[1]+' g)';
+    if((m=w.match(/~1 tsp,\s*(\d+)\s*g/i))) return '~1 tsp ('+m[1]+' g)';
+    if((m=w.match(/ok\.\s*1 łyżeczka,\s*(\d+)\s*g/i))) return '~1 tsp ('+m[1]+' g)';
+    if(/up to 30 g|do 30 g/i.test(w)&&/1–2/.test(w)) return 'up to 30 g (≈1–2 tbsp)';
+    if(/~15–20 g|ok\.\s*15–20 g/i.test(w)) return '~15–20 g';
+    if(/~20–30 g|ok\.\s*20–30 g/i.test(w)) return '~20–30 g';
+    if(/~30–40 g|ok\.\s*30–40 g/i.test(w)) return '~30–40 g';
+    if(/~30 g|ok\.\s*30 g/.test(w)&&/handful|garść/i.test(w)) return '~30 g (a small handful)';
+    if(/~\s*30 g|ok\.\s*30 g/.test(w)) return '~30 g';
+    if((m=w.match(/(\d+)–(\d+)\s*g/))) return '~'+m[1]+'–'+m[2]+' g';
+    if((m=w.match(/(?:~|ok\.)\s*(\d+)\s*(g|ml)/i))) return '~'+m[1]+' '+m[2].toLowerCase();
+    return '';
+  }
+
+  var _AM=[
+    ['up to 30 g (≈1–2 tbsp)','do 30 g (ok. 1–2 łyżki)'],
+    ['up to ','do '],
+    ['≈2 tbsp','ok. 2 łyżki'],
+    ['≈10 nuts','ok. 10 sztuk'],
+    ['≈1–2 tbsp','ok. 1–2 łyżki'],
+    ['~1–2 tbsp ','ok. 1–2 łyżki '],
+    ['~1 tbsp ','ok. 1 łyżka '],
+    ['~1 tsp ','ok. 1 łyżeczka '],
+    ['~15–20 g','ok. 15–20 g'],
+    ['~20–30 g','ok. 20–30 g'],
+    ['~30–40 g','ok. 30–40 g'],
+    ['~30 g (a small handful)','ok. 30 g (mała garść)'],
+    ['~30 g','ok. 30 g'],
+    ['a small handful','mała garść']
+  ];
+  function trAmt(s){
+    if(!s||!pl()) return s;
+    for(var i=0;i<_AM.length;i++) s=s.split(_AM[i][0]).join(_AM[i][1]);
+    return s;
+  }
+
+  var _TR=[
+    ['Low-FODMAP in small portions','Low-FODMAP w małej porcji'],
+    ['about 2 tbsp','ok. 2 łyżki'],
+    ['about 10 nuts','ok. 10 sztuk'],
+    ['about 1–2 tbsp','ok. 1–2 łyżki'],
+    ['Calorie-dense — healthy fats, keep to a small portion (~1–2 tbsp, 16–32 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1–2 łyżki, 16–32 g)'],
+    ['Calorie-dense — healthy fats, keep to a small portion (~1–2 tbsp, 15–30 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1–2 łyżki, 15–30 g)'],
+    ['Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, 13 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżka, 13 g)'],
+    ['Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, 14 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżka, 14 g)'],
+    ['Calorie-dense — healthy fats, keep to a small portion (~1 tsp, 5 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżeczka, 5 g)'],
+    ['Calorie-dense — healthy fats, keep to a small portion (up to 30 g, ≈1–2 tbsp)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (do 30 g, ok. 1–2 łyżki)'],
+    ['Calorie-dense — healthy fats, about a small handful (~15–20 g)','Kaloryczne — zdrowe tłuszcze, ok. małej garści (15–20 g)'],
+    ['Calorie-dense — keep to a small portion (~30 g)','Kaloryczne — trzymaj się małej porcji (ok. 30 g)'],
+    ['Calorie-dense — dark chocolate is fine in a small portion (~20–30 g)','Kaloryczne — gorzka czekolada jest OK w małej porcji (ok. 20–30 g)'],
+    ['Calorie-dense — naturally sugary, keep to a small handful (~30 g)','Kaloryczne — naturalnie słodkie, trzymaj się małej garści (ok. 30 g)'],
+    ['Calorie-dense — keep to a small bowl (~30–40 g)','Kaloryczne — trzymaj się małej miseczki (ok. 30–40 g)'],
+    ['OK in small portions','OK w małych porcjach'],
+    ['moderate · ≤','umiarkowany · ≤']
+  ];
+  function trPL(s){ if(!s||!pl()) return s; for(var i=0;i<_TR.length;i++) s=s.split(_TR[i][0]).join(_TR[i][1]); return s; }
+
+  // Herbal tea was moderate with no cap (an earlier /^herbal tea/ cap:250 never won). First-match now has 250 ml.
+  try{
+    if(typeof GDF!=='undefined'&&GDF.unshift){
+      GDF.unshift([/herbal tea/i, {f:'M', cap:250}]);
+    }
+    if(typeof GDTC==='object'){ for(var k in GDTC) delete GDTC[k]; }
+  }catch(e){}
+
+  if(typeof gdFTag==='function'){
+    var _ft=gdFTag;
+    gdFTag=function(nm){
+      try{
+        var t=typeof gdTag==='function'?gdTag(nm):null;
+        if(t&&t.f==='M'){
+          var cap=t.cap||tagCap(nm)||0;
+          var u=unitOf(nm);
+          if(cap) return '<i class="gdtag md">moderate · ≤'+cap+' '+u+'</i>';
+          return _ft.apply(this,arguments);
+        }
+      }catch(e){}
+      return _ft.apply(this,arguments);
+    };
+  }
+
+  if(typeof snCond==='function'){
+    var _sn=snCond;
+    snCond=function(R){
+      var o=_sn.apply(this,arguments)||{ibs:'unk',pcos:'unk',ibsWhy:'',pcosWhy:''};
+      R=R||{};
+      var nm=[R.name||'',R.brand||''].join(' ');
+      var mapped='';
+      try{ if(typeof V139==='object'&&typeof V139.mapFood==='function') mapped=V139.mapFood(R.name||nm)||''; }catch(e){}
+      var capNm=mapped||R.name||nm;
+      var cap=tagCap(capNm)||tagCap(nm);
+
+      if(o.ibs==='mid'){
+        var iw=ibsWhyOf(capNm, cap)||ibsWhyOf(nm, cap);
+        if(iw){ o.ibsWhy=trPL(iw); o.ibsAmt=ibsAmtOf(capNm, cap, iw); }
+        else {
+          // Mid without a sourced gram/ml — do not leave an amber “small portions” with no amount.
+          o.ibs='unk';
+          if(!o.ibsWhy||/small portions/i.test(o.ibsWhy)) o.ibsWhy=pl()?'Za mało danych, żeby podać bezpieczną porcję':'Not enough information for a safe portion size';
+          o.ibsAmt='';
+        }
+      } else {
+        o.ibsAmt='';
+      }
+
+      if(o.pcos==='mid'){
+        var kind=kindOf(nm)||kindOf(mapped)||kindOf(R.name||'');
+        var pw=pcosWhyOf(kind, nm)||pcosWhyOf(kind, mapped);
+        if(pw){ o.pcosWhy=trPL(pw); o.pcosAmt=pcosAmtOf(kind, nm, pw); }
+        else {
+          o.pcos='unk';
+          if(!o.pcosWhy||/small portion|small handful/i.test(o.pcosWhy)) o.pcosWhy=pl()?'Za mało danych, żeby podać bezpieczną porcję':'Not enough information for a safe portion size';
+          o.pcosAmt='';
+        }
+      } else {
+        o.pcosAmt='';
+      }
+      return o;
+    };
+  }
+
+  if(typeof snCondHtml==='function'){
+    var _sch=snCondHtml;
+    snCondHtml=function(c,full){
+      c=c||{};
+      if(c.ibs==='mid'&&!c.ibsAmt) c.ibsAmt=trAmt(amtFromWhyText(c.ibsWhy||''));
+      if(c.pcos==='mid'&&!c.pcosAmt) c.pcosAmt=trAmt(amtFromWhyText(c.pcosWhy||''));
+      var h=_sch.apply(this,arguments);
+      try{
+        var w=document.createElement('div');
+        w.innerHTML=h;
+        [].forEach.call(w.querySelectorAll('.sncd > span.mid'), function(sp){
+          if(sp.querySelector('.snamt')) return;
+          var lab=sp.getAttribute('aria-label')||sp.textContent||'';
+          var amt=/^PCOS/.test(lab)?c.pcosAmt:c.ibsAmt;
+          if(!amt) return;
+          var sm=document.createElement('small');
+          sm.className='snamt';
+          sm.textContent=amt;
+          sp.appendChild(sm);
+        });
+        h=w.innerHTML;
+      }catch(e){}
+      return h;
+    };
+  }
+
+  if(typeof snHistPut==='function'){
+    var _hp=snHistPut;
+    snHistPut=function(R){
+      _hp.apply(this,arguments);
+      try{
+        var a=snHist();
+        if(a[0]&&R&&a[0].code===R.code){
+          var c=snCond(R);
+          a[0].cd=[c.ibs,c.pcos,c.ibsWhy,c.pcosWhy,c.ibsAmt||'',c.pcosAmt||''];
+          localStorage.setItem(SNH,JSON.stringify(a));
+        }
+      }catch(e){}
+    };
+  }
+
+  if(typeof snHistPaint==='function'){
+    var _hpt=snHistPaint;
+    snHistPaint=function(){
+      _hpt.apply(this,arguments);
+      try{
+        var a=snHist(), m={};
+        a.forEach(function(x){m[x.code]=x});
+        [].forEach.call(document.querySelectorAll('#snhist .snhi'), function(b){
+          var x=m[b.dataset.snh], n=b.querySelector('.snhn');
+          if(!x||!n) return;
+          var c=snCond(x);
+          var html=snCondHtml(c);
+          var old=n.querySelector('.sncd');
+          if(old) old.outerHTML=html;
+          else n.insertAdjacentHTML('beforeend', html);
+        });
+      }catch(e){}
+    };
+  }
+
+  try{
+    var st=document.createElement('style');
+    st.setAttribute('data-v','162');
+    st.textContent=
+      '.sncd span.mid{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;color:#f5a524;max-width:100%;box-sizing:border-box}'+
+      '.sncd span.mid .snamt{display:block;font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.2;color:#f5a524;text-transform:none;opacity:.95;max-width:100%;overflow-wrap:anywhere}'+
+      '.snhn .sncd span.mid .snamt{font-size:8.5px;letter-spacing:.01em;line-height:1.15}';
+    document.head.appendChild(st);
+  }catch(e){}
+
+  try{
+    if(typeof PH!=='undefined'&&PH.unshift){
+      PH.unshift(
+        ['up to ','do '],
+        ['≈2 tbsp','ok. 2 łyżki'],
+        ['≈10 nuts','ok. 10 sztuk'],
+        ['≈1–2 tbsp','ok. 1–2 łyżki'],
+        ['~1–2 tbsp','ok. 1–2 łyżki'],
+        ['~1 tbsp','ok. 1 łyżka'],
+        ['~1 tsp','ok. 1 łyżeczka'],
+        ['a small handful','mała garść'],
+        ['Calorie-dense — healthy fats, keep to a small portion (~1–2 tbsp, 16–32 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1–2 łyżki, 16–32 g)'],
+        ['Calorie-dense — healthy fats, keep to a small portion (~1–2 tbsp, 15–30 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1–2 łyżki, 15–30 g)'],
+        ['Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, 13 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżka, 13 g)'],
+        ['Calorie-dense — healthy fats, keep to a small portion (~1 tbsp, 14 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżka, 14 g)'],
+        ['Calorie-dense — healthy fats, keep to a small portion (~1 tsp, 5 g)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (ok. 1 łyżeczka, 5 g)'],
+        ['Calorie-dense — healthy fats, keep to a small portion (up to 30 g, ≈1–2 tbsp)','Kaloryczne — zdrowe tłuszcze, trzymaj się małej porcji (do 30 g, ok. 1–2 łyżki)'],
+        ['Calorie-dense — naturally sugary, keep to a small handful (~30 g)','Kaloryczne — naturalnie słodkie, trzymaj się małej garści (ok. 30 g)'],
+        ['moderate · ≤','umiarkowany · ≤'],
+        ['Not enough information for a safe portion size','Za mało danych, żeby podać bezpieczną porcję']
+      );
+    }
+  }catch(e){}
+
+  window.V162={
+    tagCap:tagCap,
+    portionPhrase:portionPhrase,
+    ibsWhyOf:ibsWhyOf,
+    pcosWhyOf:pcosWhyOf,
+    ibsAmtOf:ibsAmtOf,
+    pcosAmtOf:pcosAmtOf,
+    unitOf:unitOf,
+    tbspG:tbspG,
+    isLiqName:isLiqName
+  };
+})();
+
 </script>
 
 </body></html>
