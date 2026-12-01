@@ -579,7 +579,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v163 · 30 Nov 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v164 · 1 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -603,7 +603,7 @@ document.addEventListener('change',function(ev){var e=ev.target,D=e.dataset,i;
  else if(D.ht!=null){i=+D.ht;S.habits[i].type=e.value;if(e.value==='bool')S.habits[i].target=1;save();render()}
  else if(D.htg!=null){i=S.habits[+D.htg];i.target=n(e.value);i.step=i.target>=1000?1000:i.target>=20?5:i.target>=5?1:i.target>=2?0.5:0.25;save()}
  else if(D.hu!=null){S.habits[+D.hu].unit=e.value;save()}
- else if(e.id==='imp'&&e.files[0]){var fr=new FileReader();fr.onload=function(){try{var x=JSON.parse(fr.result);if(!x.habits||!x.targets)throw 0;x.days=x.days||{};var ph=x.photos;delete x.photos;S=x;load2();save();applyTheme();render();toast('Data imported');importPhotos(ph).then(loadBg).then(render)}catch(_){toast('Invalid backup file')}};fr.readAsText(e.files[0])}
+ else if(e.id==='imp'&&e.files[0]){var fr=new FileReader();fr.onload=function(){try{var x=JSON.parse(fr.result);if(!x.habits||!x.targets)throw 0;x.days=x.days||{};var ph=x.photos;delete x.photos;var tpx=x.trainerProfile;delete x.trainerProfile;if(tpx&&window.V164)V164.importProfile(tpx);S=x;load2();save();applyTheme();render();toast('Data imported');importPhotos(ph).then(loadBg).then(render)}catch(_){toast('Invalid backup file')}};fr.readAsText(e.files[0])}
 });
 function shareReport(){var t=reportText(cur);
  if(navigator.share){navigator.share({title:'AT Fitness report',text:t}).catch(function(){})}
@@ -1846,7 +1846,7 @@ function bodyReport(days){var pts=days.filter(function(d){return ci(d)&&n(ci(d).
  return'<div class="card full"><h2>Body & check-ins</h2>'+(pts.length?'<h3>Body weight'+(pts.length>1?' · '+sgn(pts[pts.length-1].v-pts[0].v,' kg'):'')+'</h3>'+svgLine(pts):'<p class="mu">No weights logged.</p>')+
  (ch?'<h3 style="margin-top:12px">Measurement changes ('+dl(first)+' → '+dl(last)+')</h3><table>'+ch+'</table>':'')+(fa?'<h3 style="margin-top:12px">How you felt · averages</h3>'+fa:'')+'</div>'}
 function doExport(){var inc=confirm('Include progress photos in the backup?\n\nOK = include photos (file can be large)\nCancel = data only, no photos');
- var go=function(ph){ui().lastExport=iso(new Date());ui().bkSnooze=null;save();var o=JSON.parse(JSON.stringify(S));if(ph)o.photos=ph;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='atfitness-backup-'+iso(new Date())+(ph?'-with-photos':'')+'.json';document.body.appendChild(a);a.click();a.remove()};
+ var go=function(ph){ui().lastExport=iso(new Date());ui().bkSnooze=null;save();var o=JSON.parse(JSON.stringify(S));if(ph)o.photos=ph;try{if(window.V164&&localStorage.getItem(V164.KEY))o.trainerProfile=V164.exportProfile()}catch(_e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='atfitness-backup-'+iso(new Date())+(ph?'-with-photos':'')+'.json';document.body.appendChild(a);a.click();a.remove()};
  if(inc)pAll().then(go).catch(function(){toast('Could not read photos – exporting data only');go(null)});else go(null)}
 function importPhotos(ph){if(!ph)return Promise.resolve();return Promise.all(Object.keys(ph).map(function(k){return pPut(k,ph[k])})).then(function(){thumbsLoaded={};toast('Photos imported')}).catch(function(){toast('Could not import photos')})}
 
@@ -2574,7 +2574,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v163</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v164</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4887,7 +4887,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v163 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v164 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -8025,8 +8025,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  if(D.ptas){var cid=PT.sel,pay,nm2;if(D.ptas==='train'){var P=plans()[+(document.getElementById('ptap')||{}).value];if(!P)return;nm2=P.name;pay={routines:P.R.map(function(r){return{name:r.name.replace(/^✨ .* · (?=(Mon|Tue|Wed|Thu|Fri|Sat|Sun) – )/,''),ex:r.ex}})}}else{var Dd=(S.plans||[]).filter(function(d){return!d.gut})[+(document.getElementById('ptad')||{}).value];if(!Dd)return;nm2=Dd.name||'Diet plan';pay=JSON.parse(JSON.stringify(Dd))}
   sb().from('trainer_assignments').insert({trainer_id:me(),client_id:cid,kind:D.ptas,name:nm2.slice(0,120),payload:pay}).then(function(r){if(r.error)return toast(err(r));toast('Sent to '+nm(cid)+' ✓');load(true)});return}},true);
 /* ---------- Settings entry ---------- */
-function setCard(){var sub=!on()?'Sign in to use':isTrainer()?'Trainer profile on · '+myClients().length+' client'+(myClients().length===1?'':'s'):myCoachLinks().length?'Coached by '+myCoachLinks().map(function(l){return nm(l.trainer_id)}).join(', '):'Coach clients or connect to your trainer';
- return COLL.html('ptset','🧑‍🏫 Personal trainer','<div class="pacc"><button class="ck'+(isTrainer()?' on':'')+'" data-ptt="1" aria-label="Trainer profile"'+(on()?'':' disabled')+'>'+(isTrainer()?'✓':'')+'</button><span><b>Trainer profile</b><br><small class="mu">Invite clients, see what they choose to share, and assign plans.</small></span></div><button class="pri" data-ptgo="1" style="width:100%;margin-top:8px">Open Coaching ›</button>',{cls:'card',domId:'ptsetc',sub:sub})}
+function setCard(){var sub=!on()?(typeof LANG!=='undefined'&&LANG==='pl'?'Profil trenera działa offline · zaloguj się, aby prowadzić klientów':'Trainer profile works offline · sign in to coach clients'):isTrainer()?'Trainer profile on · '+myClients().length+' client'+(myClients().length===1?'':'s'):myCoachLinks().length?'Coached by '+myCoachLinks().map(function(l){return nm(l.trainer_id)}).join(', '):'Coach clients or connect to your trainer';
+ return COLL.html('ptset','🧑‍🏫 Personal trainer','<div class="pacc"><button class="ck'+(isTrainer()?' on':'')+'" data-ptt="1" aria-label="Trainer profile"'+(on()?'':' disabled')+'>'+(isTrainer()?'✓':'')+'</button><span><b>Trainer profile</b><br><small class="mu">Invite clients, see what they choose to share, and assign plans.</small></span></div><div class="g2" style="margin-top:8px"><button class="pri" data-ptgo="1">Open Coaching ›</button><button data-tpgo="1">'+(typeof LANG!=='undefined'&&LANG==='pl'?'Profil trenera ›':'Trainer profile ›')+'</button></div>',{cls:'card',domId:'ptsetc',sub:sub})}
 var _rs=rSettings;rSettings=function(){var r=_rs.apply(this,arguments);try{var el=document.getElementById('t-settings');if(el&&!el.querySelector('#ptsetc'))el.insertAdjacentHTML('afterbegin',setCard());if(on()&&!PT.ld&&!PT.busy)load().then(function(){if(tab==='settings'){var o=document.getElementById('ptsetc');if(o){var o2=document.createElement('div');o2.innerHTML=setCard();o.replaceWith(o2.firstChild)}}})}catch(e){}return r};
 /* ---------- invite link + background ---------- */
 try{var m=/[?&]pt=([A-Za-z0-9]{8})/.exec(location.search);if(m){localStorage.setItem(PKEY,m[1].toUpperCase());history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
@@ -8052,7 +8052,7 @@ setInterval(function(){try{var pc=localStorage.getItem(PKEY);if(pc&&on()&&tab!==
 function on(){try{return!!(window.CLOUD&&CLOUD.S&&CLOUD.S.user&&CLOUD.S.sb)}catch(e){return false}}
 window.ptSetLoad=function(force){if(!on()||busy||(!force&&Date.now()-t0<10*60e3))return;busy=1;t0=Date.now();CLOUD.S.sb.from('trainer_profiles').select('user_id,bio').eq('active',true).limit(2000).then(function(r){busy=0;if(r.error)return;var n={},ch=false;(r.data||[]).forEach(function(x){n[x.user_id]={bio:x.bio||''}});var a=Object.keys(n),b=Object.keys(PTSET);if(a.length!==b.length||a.some(function(k){return!PTSET[k]||PTSET[k].bio!==n[k].bio}))ch=true;window.PTSET=n;if(ch&&tab==='comm'&&typeof rComm==='function')rComm()},function(){busy=0})};
 var _rd=render;render=function(){var r=_rd.apply(this,arguments);try{ptSetLoad();var el=document.getElementById('t-pt');if(el)el.classList.toggle('pttr',!!(window.PT&&PT.tp&&PT.tp.active&&(PT.v==='home'||PT.v==='client')))}catch(e){}return r};
-var _rp=window.rPT;if(_rp)window.rPT=function(){var r=_rp.apply(this,arguments);try{var el=document.getElementById('t-pt');if(el){el.classList.toggle('pttr',!!(PT.tp&&PT.tp.active&&(PT.v==='home'||PT.v==='client')));if(PT.tp&&PT.tp.active&&PT.v==='home'&&!el.querySelector('[data-cl=ptprof]')){var b=document.createElement('div');b.innerHTML=COLL.html('ptprof','🏅 Trainer profile','<label for="ptbio">Specialties / certification</label><input id="ptbio" maxlength="120" placeholder="e.g. Strength & pre/postnatal · REPS Level 3" value="'+esc(PT.tp.bio||'')+'"><button class="sm pri" data-ptbio="1" style="width:100%;margin-top:8px">Save</button><p class="mu" style="font-size:12px;margin:8px 0 0">Shown on your Community profile with your PT ✓ badge.</p>',{cls:'card full',sub:PT.tp.bio?PT.tp.bio:'Add your specialties'});el.insertBefore(b.firstChild,el.firstChild)}}}catch(e){}return r};
+var _rp=window.rPT;if(_rp)window.rPT=function(){var r=_rp.apply(this,arguments);try{var el=document.getElementById('t-pt');if(el){el.classList.toggle('pttr',!!(PT.tp&&PT.tp.active&&(PT.v==='home'||PT.v==='client')));if(PT.tp&&PT.tp.active&&PT.v==='home'&&!el.querySelector('[data-cl=ptprof]')){var b=document.createElement('div');b.innerHTML=COLL.html('ptprof','🏅 '+(typeof LANG!=='undefined'&&LANG==='pl'?'Profil trenera':'Trainer profile'),window.V164?V164.entryBody():'',{cls:'card full',sub:window.V164?V164.entrySub():''});el.insertBefore(b.firstChild,el.firstChild)}}}catch(e){}return r};
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-k10req],[data-ptbio]');if(!b)return;ev.stopPropagation();ev.preventDefault();
  if(b.dataset.ptbio){var v=(document.getElementById('ptbio')||{}).value||'';v=v.trim().slice(0,120);CLOUD.S.sb.from('trainer_profiles').update({bio:v||null}).eq('user_id',CLOUD.S.user.id).then(function(r){if(r.error)return toast('Could not save');PT.tp.bio=v;if(PTSET[CLOUD.S.user.id])PTSET[CLOUD.S.user.id].bio=v;toast('Trainer profile saved ✓');rPT()});return}
  if(b.dataset.k10req){if(window.K9dm){K9dm(b.dataset.k10req);toast('Say hi and ask for an invite code to start coaching')}}},true);
@@ -14955,6 +14955,301 @@ window.V161={st:function(){return CS},reset:function(){CS=ld();return CS},on:on,
       var u=location.origin+location.pathname;if(location.href===u)location.reload();else location.replace(u);return true})}
   window.atResetAll=function(opt){opt=opt||{};if(!opt.force&&!confirm(msg()))return false;return run()};
   window.V163={resetAll:window.atResetAll,isAppKey:isApp,confirmText:msg,appKeys:function(){return keysOf(localStorage)},sessionKeys:function(){return keysOf(sessionStorage)},dbs:DBS.slice()};
+})();
+</script>
+<style>
+/* v164: Trainer profile studio */
+.tpw{--tpa:#4FA8C7;max-width:1180px;margin:0 auto;min-width:0;width:100%}
+.tpw *{box-sizing:border-box}
+.tpbar{display:flex;align-items:center;gap:10px;margin:2px 0 12px;flex-wrap:wrap}.tpbar h2{margin:0;flex:1 1 auto;font-size:20px;min-width:0}
+.tpst{font-size:12px;color:var(--mu);white-space:nowrap}.tpst.dirty{color:var(--warn)}
+.tps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.tpl,.tpr{min-width:0}
+@media(min-width:900px){.tps{grid-template-columns:340px minmax(0,1fr);gap:18px}.tpl{position:sticky;top:66px}}
+.tpc{background:var(--card);border:1px solid var(--t2,rgba(127,127,127,.18));border-radius:16px;padding:16px;margin:0 0 14px;min-width:0;overflow-wrap:anywhere}
+.tpc h3{margin:0 0 10px;font-size:16px;line-height:1.3}.tpc h4{margin:14px 0 6px;font-size:14px}
+.tpc p{margin:0 0 8px;line-height:1.45}
+.tpmu{color:var(--mu);font-size:13px}
+.tpdisc{font-size:12px;color:var(--mu);line-height:1.45;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--t1);border:1px solid var(--t3)}
+.tpme{display:flex;gap:12px;align-items:center;min-width:0}.tpme>div{min-width:0;flex:1}
+.tpme b{display:block;font-size:17px;line-height:1.25}.tpme small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.tpav{width:64px;height:64px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:800;font-size:22px;color:var(--tx);background:color-mix(in srgb,var(--tpa) 32%,var(--card));box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--tpa)}
+.tpav.xl{width:104px;height:104px;font-size:34px}
+.tpbadge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.6;white-space:nowrap;color:var(--tx);background:color-mix(in srgb,var(--tpa) 26%,var(--card));border:1px solid var(--tpa);vertical-align:middle;margin-left:6px}
+.tpbarp{height:8px;border-radius:99px;background:var(--t2,rgba(127,127,127,.2));overflow:hidden;margin:6px 0 4px}.tpbarp i{display:block;height:100%;background:var(--tpa);border-radius:99px}
+.tpck{list-style:none;margin:8px 0 0;padding:0}.tpck li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;border-top:1px solid var(--t2,rgba(127,127,127,.15))}.tpck li:first-child{border-top:0}.tpck li span:first-child{flex:0 0 18px;text-align:center;font-weight:800}.tpck li.ok{color:var(--mu)}.tpck li.ok span:first-child{color:var(--tpa)}
+.tpdet summary{cursor:pointer;font-size:13px;font-weight:700;min-height:32px;display:flex;align-items:center;color:var(--tx)}
+.tpseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--t1);border:1px solid var(--t3);margin:0 0 14px}
+.tpseg button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--tx);font-weight:700;font-size:14px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+.tpseg button.on{background:var(--tpa);color:#04121a}
+.tptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tpt{background:var(--t1);border:1px solid var(--t3);border-radius:14px;padding:12px;min-width:0}.tpt b{display:block;font-size:24px;line-height:1.2}.tpt small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.tpqa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpqa button{min-height:46px;font-size:14px;white-space:normal;line-height:1.2;padding:6px 8px}
+@media(min-width:700px){.tptiles,.tpqa{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tpcl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-radius:12px;background:var(--t1);border:1px solid var(--t3);margin:0 0 6px;min-height:52px;color:var(--tx)}
+.tpcl .tpav{width:38px;height:38px;font-size:15px;box-shadow:none}.tpcl span.n{flex:1;min-width:0}.tpcl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpcl small{display:block;color:var(--mu);font-size:12px}
+.tpempty{text-align:center;padding:18px 10px;color:var(--mu);font-size:14px;border:1px dashed var(--t3);border-radius:12px}
+.tpchips{display:flex;flex-wrap:wrap;gap:6px}
+.tpchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;min-height:34px;font-size:13px;font-weight:600;border:1px solid var(--t3);background:var(--t1);color:var(--tx);max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left;box-shadow:none}
+button.tpchip{cursor:pointer}.tpchip.on{background:color-mix(in srgb,var(--tpa) 28%,var(--card));border-color:var(--tpa)}
+.tpchip .x{font-weight:800;opacity:.75}
+.tpf label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}.tpf label small{font-weight:400;color:var(--mu)}
+.tpf input,.tpf select,.tpf textarea{width:100%;max-width:100%}
+.tpf textarea{background:var(--card2);color:var(--tx);border:1px solid var(--t3);border-radius:10px;padding:8px 10px;font:inherit;min-height:96px;resize:vertical}
+.tpf .bad{border-color:var(--bad)!important}
+.tperr{color:var(--bad);font-size:12px;margin-top:4px}
+.tpcount{float:right;font-weight:400;color:var(--mu);font-size:12px}
+.tpg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}
+.tpg3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:0 8px}
+.tpitem{border:1px solid var(--t3);border-radius:12px;padding:4px 10px 10px;margin:0 0 8px;background:var(--t1);position:relative}
+.tpitem .tprm{position:absolute;top:6px;right:6px;min-height:30px;padding:0 10px}
+.tpitem .tpg2,.tpitem .tpg3{margin-right:0}
+.tpadd{display:flex;gap:8px;margin-top:8px}.tpadd input{flex:1;min-width:0}.tpadd button{flex:0 0 auto}
+.tptog{display:flex;gap:8px;flex-wrap:wrap}
+.tpacc{display:flex;gap:10px;flex-wrap:wrap}.tpacc button{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:2px solid transparent;box-shadow:none}.tpacc button.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--card) inset}
+.tpsave{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.tpsave button{flex:1 1 160px;min-height:48px}
+.tpphoto{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tpphoto .b{display:flex;gap:8px;flex-wrap:wrap}
+/* public card */
+.tppub{padding:0;overflow:hidden}
+.tphero{padding:22px 16px 16px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--tpa) 30%,transparent),transparent 92%)}
+.tphero .tpav{margin:0 auto 10px}
+.tphero h3{font-size:22px;margin:0;text-transform:none;letter-spacing:0;color:var(--tx)}.tphero .br{color:var(--mu);font-size:14px;margin-top:2px}.tphero .hl{margin:8px auto 0;max-width:520px;font-size:15px;line-height:1.4}
+.tpmeta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.tppb{padding:4px 16px 16px}
+.tppb h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:16px 0 8px}
+.tpcert{padding:8px 0;border-top:1px solid var(--t2,rgba(127,127,127,.15));font-size:14px}.tpcert:first-of-type{border-top:0}.tpcert small{display:block;color:var(--mu);font-size:12px}
+.tppk{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}@media(min-width:700px){.tppk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tppkc{border:1px solid var(--t3);border-radius:14px;padding:12px;background:var(--t1);min-width:0}.tppkc b{display:block}.tppkc .pr{font-size:20px;font-weight:800;margin:4px 0;color:var(--tx)}.tppkc .pr small{font-size:12px;font-weight:600;color:var(--mu)}.tppkc p{font-size:13px;color:var(--mu);margin:0}
+.tplinks{display:flex;flex-wrap:wrap;gap:8px}.tplinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--t3);background:var(--t1);color:var(--tx);text-decoration:none;font-weight:600;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpreqb{display:block;width:100%;min-height:48px;margin-top:16px;border-radius:12px;font-weight:800;background:var(--tpa);color:#04121a;border:0}
+.tphint{margin-top:16px;text-align:center;font-size:13px;color:var(--mu)}
+</style>
+<script>
+/* v164: Trainer profile studio — Trainerize-style dashboard, profile editor and "how clients see it" preview.
+   Local-first: one versioned JSON object in localStorage 'tt_trainer_prof_v1' (no new database tables yet).
+   Reuses the v109 coaching state (window.PT), v109 invite/assign/message buttons (data-pt*) and the v110 Request-coaching flow (data-k10req). */
+(function(){
+var KEY='tt_trainer_prof_v1',VER=1,MAXP=512;
+function pl(){return typeof LANG!=='undefined'&&LANG==='pl'}
+function T(en,p){return pl()?p:en}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function on(){try{return!!(window.CLOUD&&CLOUD.S&&CLOUD.S.user&&CLOUD.S.sb)}catch(e){return false}}
+function me(){return on()?CLOUD.S.user.id:null}
+function P(){return window.PT||{}}
+function isTr(){var p=P();return!!(on()&&p.tp&&p.tp.active)}
+function lab(L,id){for(var i=0;i<L.length;i++)if(L[i][0]===id)return pl()?L[i][2]:L[i][1];return id}
+var SPEC=[['strength','Strength','Siła'],['hypertrophy','Muscle building','Budowa mięśni'],['fat_loss','Fat loss','Redukcja tkanki tłuszczowej'],['powerlifting','Powerlifting','Trójbój siłowy'],['mobility','Mobility','Mobilność'],['conditioning','Conditioning','Kondycja'],['nutrition','Nutrition coaching','Coaching żywieniowy'],['return','Return to training','Powrót do treningu'],['sport','Sport performance','Przygotowanie sportowe'],['beginners','Beginners','Początkujący'],['older','Older adults','Osoby starsze'],['habits','Habits & lifestyle','Nawyki i styl życia']];
+var STY=[['one2one','1:1 sessions','Treningi 1:1'],['small_group','Small group','Małe grupy'],['online_prog','Online programming','Plany online'],['hybrid','Hybrid (online + in person)','Hybrydowo (online + na żywo)'],['checkins','Weekly check-ins','Cotygodniowe podsumowania'],['home','Home workouts','Treningi w domu'],['gym','Gym-based','Na siłowni']];
+var WHO=[['men','Men','Mężczyźni'],['women','Women','Kobiety'],['her','Her (cycle-aware)','Her (z uwzględnieniem cyklu)'],['preg','Pregnancy','Ciąża'],['post','Postpartum','Po porodzie'],['ibs','IBS / gut issues','IBS / problemy jelitowe'],['pcos','PCOS / PMOS','PCOS / PMOS'],['endo','Endometriosis','Endometrioza'],['teens','Teens (16+)','Nastolatki (16+)'],['over50','Over 50','Po 50. roku życia']];
+var HEALTH={preg:1,post:1,ibs:1,pcos:1,endo:1};
+var LNG=[['en','English','Angielski'],['pl','Polish','Polski'],['ga','Irish','Irlandzki'],['es','Spanish','Hiszpański'],['pt','Portuguese','Portugalski'],['uk','Ukrainian','Ukraiński'],['lt','Lithuanian','Litewski'],['ro','Romanian','Rumuński']];
+var PER=[['session','per session','za sesję'],['week','per week','tygodniowo'],['month','per month','miesięcznie'],['package','per package','za pakiet']];
+var CUR=['EUR','GBP','PLN','USD'];
+var ACC=[['#4FA8C7','Teal','Morski'],['#22c55e','Green','Zielony'],['#f97316','Orange','Pomarańczowy'],['#ec4899','Pink','Różowy'],['#a855f7','Purple','Fioletowy'],['#eab308','Gold','Złoty']];
+var LIM={displayName:60,brand:60,headline:120,bio:600,location:80,availability:200,custom:30,certName:80,certIssuer:80,pkgName:60,pkgDesc:200,chips:12,certs:10,pkgs:6,langs:8};
+function blank(){return{v:VER,updatedAt:null,photo:null,displayName:'',brand:'',headline:'',bio:'',specialties:[],specialtiesCustom:[],years:null,certs:[],online:false,inPerson:false,location:'',languages:[],languagesCustom:[],styles:[],coaches:[],links:{instagram:'',website:'',email:''},packages:[],availability:'',testimonials:[],accent:ACC[0][0]}}
+function ids(L){return L.map(function(x){return x[0]})}
+function str(v,n){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n)}
+function txt(v,n){return String(v==null?'':v).replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,n)}
+function pick(a,L){a=Array.isArray(a)?a:[];var ok=ids(L),o=[];a.forEach(function(x){if(ok.indexOf(x)>=0&&o.indexOf(x)<0)o.push(x)});return o}
+function cust(a,n){a=Array.isArray(a)?a:[];var o=[];a.forEach(function(x){x=str(x,LIM.custom);if(x&&o.map(function(y){return y.toLowerCase()}).indexOf(x.toLowerCase())<0)o.push(x)});return o.slice(0,n)}
+function uid(){return'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+/* normalise any object into the v1 shape (used on load, import and before save) */
+function norm(x){var b=blank();if(!x||typeof x!=='object')return b;
+ b.updatedAt=typeof x.updatedAt==='string'?x.updatedAt:null;
+ b.photo=typeof x.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(x.photo)&&x.photo.length<1.5e6?x.photo:null;
+ b.displayName=str(x.displayName,LIM.displayName);b.brand=str(x.brand,LIM.brand);b.headline=str(x.headline,LIM.headline);b.bio=txt(x.bio,LIM.bio);
+ b.specialties=pick(x.specialties,SPEC);b.specialtiesCustom=cust(x.specialtiesCustom,LIM.chips);
+ var y=x.years===''||x.years==null?null:Math.round(+x.years);b.years=isFinite(y)&&y!=null&&y>=0&&y<=60?y:null;
+ b.certs=(Array.isArray(x.certs)?x.certs:[]).slice(0,LIM.certs).map(function(c){c=c||{};var yr=c.year===''||c.year==null?null:Math.round(+c.year);return{id:typeof c.id==='string'?c.id:uid(),name:str(c.name,LIM.certName),issuer:str(c.issuer,LIM.certIssuer),year:isFinite(yr)?yr:null}});
+ b.online=!!x.online;b.inPerson=!!x.inPerson;b.location=str(x.location,LIM.location);
+ b.languages=pick(x.languages,LNG);b.languagesCustom=cust(x.languagesCustom,LIM.langs);b.styles=pick(x.styles,STY);b.coaches=pick(x.coaches,WHO);
+ var l=x.links||{};b.links={instagram:str(l.instagram,200),website:str(l.website,300),email:str(l.email,254)};
+ b.packages=(Array.isArray(x.packages)?x.packages:[]).slice(0,LIM.pkgs).map(function(p){p=p||{};var pr=p.price===''||p.price==null?null:+p.price;return{id:typeof p.id==='string'?p.id:uid(),name:str(p.name,LIM.pkgName),price:isFinite(pr)&&pr!=null?Math.round(pr*100)/100:null,currency:CUR.indexOf(p.currency)>=0?p.currency:'EUR',per:ids(PER).indexOf(p.per)>=0?p.per:'session',desc:txt(p.desc,LIM.pkgDesc)}});
+ b.availability=txt(x.availability,LIM.availability);
+ b.testimonials=(Array.isArray(x.testimonials)?x.testimonials:[]).filter(function(t){return t&&t.text}).slice(0,50).map(function(t){return{id:String(t.id||uid()),clientId:t.clientId||null,name:str(t.name,60),text:txt(t.text,500),date:str(t.date,30),approved:!!t.approved}});
+ b.accent=ids(ACC).indexOf(x.accent)>=0?x.accent:ACC[0][0];return b}
+function load(){try{return norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return blank()}}
+function has(){try{return!!localStorage.getItem(KEY)}catch(e){return false}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+/* ---------- validation ---------- */
+function vInsta(v){v=String(v||'').trim();if(!v)return{v:''};var m=/^@?([A-Za-z0-9._]{1,30})$/.exec(v);if(m)return{v:'https://www.instagram.com/'+m[1]};
+ var u;try{u=new URL(/^[a-z]+:\/\//i.test(v)?v:'https://'+v)}catch(e){return{e:T('Enter an Instagram handle like @name or an instagram.com link.','Wpisz nazwę na Instagramie, np. @nazwa, albo link instagram.com.')}}
+ if(u.protocol!=='https:')return{e:T('Links must use https://','Linki muszą zaczynać się od https://')};
+ var h=u.hostname.replace(/^www\./,''),p=/^\/([A-Za-z0-9._]{1,30})\/?$/.exec(u.pathname);if(h!=='instagram.com'||!p)return{e:T('Enter an Instagram handle like @name or an instagram.com link.','Wpisz nazwę na Instagramie, np. @nazwa, albo link instagram.com.')};return{v:'https://www.instagram.com/'+p[1]}}
+function vWeb(v){v=String(v||'').trim();if(!v)return{v:''};if(/^http:\/\//i.test(v))return{e:T('Use a secure https:// link.','Użyj bezpiecznego linku https://.')};
+ if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^https:\/\//i.test(v))return{e:T('Only https:// website links are allowed.','Dozwolone są tylko linki https://.')};
+ if(/\s/.test(v))return{e:T('Website links can’t contain spaces.','Link nie może zawierać spacji.')};
+ var u;try{u=new URL(/^https:\/\//i.test(v)?v:'https://'+v)}catch(e){return{e:T('That doesn’t look like a website address.','To nie wygląda na adres strony.')}}
+ if(u.protocol!=='https:'||u.username||u.password||!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname)||!/\.[a-z]{2,}$/i.test(u.hostname))return{e:T('That doesn’t look like a website address.','To nie wygląda na adres strony.')};return{v:u.href}}
+function vMail(v){v=String(v||'').trim();if(!v)return{v:''};if(v.length>254||!/^[^\s@<>"]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v))return{e:T('Enter a valid email address.','Wpisz poprawny adres e-mail.')};return{v:v.toLowerCase()}}
+function validate(src){var p=norm(src),e={},ry=new Date().getFullYear();
+ if(!p.displayName)e.displayName=T('Add the name clients will see.','Dodaj imię i nazwisko widoczne dla klientów.');
+ if(String(src.bio||'').trim().length>LIM.bio)e.bio=T('Keep your bio under 600 characters.','Opis może mieć maksymalnie 600 znaków.');
+ if(src.years!==''&&src.years!=null&&(!(+src.years>=0&&+src.years<=60)||isNaN(+src.years)))e.years=T('Enter 0–60 years.','Wpisz od 0 do 60 lat.');
+ var l=src.links||{},a=vInsta(l.instagram),b=vWeb(l.website),c=vMail(l.email);if(a.e)e['links.instagram']=a.e;else p.links.instagram=a.v;if(b.e)e['links.website']=b.e;else p.links.website=b.v;if(c.e)e['links.email']=c.e;else p.links.email=c.v;
+ (src.certs||[]).forEach(function(c0,i){var cn=p.certs[i];if(!cn)return;if(!cn.name)e['certs.'+i+'.name']=T('Add the certificate name, or remove this row.','Dodaj nazwę certyfikatu albo usuń ten wiersz.');if(c0.year!==''&&c0.year!=null&&!(+c0.year>=1950&&+c0.year<=ry))e['certs.'+i+'.year']=T('Year between 1950 and ','Rok od 1950 do ')+ry+'.'});
+ (src.packages||[]).forEach(function(p0,i){var pk=p.packages[i];if(!pk)return;if(!pk.name)e['packages.'+i+'.name']=T('Add a package name, or remove this row.','Dodaj nazwę pakietu albo usuń ten wiersz.');if(p0.price!==''&&p0.price!=null&&!(+p0.price>=0&&+p0.price<=100000))e['packages.'+i+'.price']=T('Enter a price from 0 to 100,000, or leave it empty.','Wpisz cenę od 0 do 100 000 albo zostaw puste.')});
+ return{ok:!Object.keys(e).length,errs:e,clean:p}}
+/* ---------- completeness ---------- */
+function checks(p){return[
+ ['photo',T('Add a profile photo','Dodaj zdjęcie profilowe'),!!p.photo],
+ ['name',T('Add your name','Dodaj imię i nazwisko'),!!p.displayName],
+ ['headline',T('Write a headline','Napisz nagłówek'),!!p.headline],
+ ['bio',T('Write a bio (80+ characters)','Napisz opis (min. 80 znaków)'),String(p.bio||'').trim().length>=80],
+ ['spec',T('Pick your specialties','Wybierz specjalizacje'),(p.specialties.length+p.specialtiesCustom.length)>0],
+ ['certs',T('Add a certification','Dodaj certyfikat'),p.certs.some(function(c){return c.name})],
+ ['where',T('Say where you coach','Napisz, gdzie prowadzisz treningi'),p.online||(p.inPerson&&!!p.location)],
+ ['who',T('Choose who you coach','Wybierz, kogo trenujesz'),p.coaches.length>0],
+ ['langs',T('Add languages','Dodaj języki'),(p.languages.length+p.languagesCustom.length)>0],
+ ['pkgs',T('Add a package or price','Dodaj pakiet lub cenę'),p.packages.some(function(k){return k.name})],
+ ['contact',T('Add a contact link','Dodaj link kontaktowy'),!!(p.links.instagram||p.links.website||p.links.email)],
+ ['avail',T('Add your availability','Dodaj dostępność'),!!p.availability]]}
+function pctOf(p){var c=checks(p),d=c.filter(function(x){return x[2]}).length;return Math.round(d/c.length*100)}
+/* ---------- photo: centre-crop square, ≤512 px JPEG data URL ---------- */
+function resize(src,max){max=max||MAXP;return new Promise(function(res,rej){var url=typeof src==='string'?src:URL.createObjectURL(src),im=new Image();
+ im.onload=function(){try{var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(w,h),o=Math.min(max,s),cv=document.createElement('canvas');cv.width=o;cv.height=o;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o,o);x.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,o,o);
+  var q=.85,d=cv.toDataURL('image/jpeg',q);while(d.length>220000&&q>.45){q-=.1;d=cv.toDataURL('image/jpeg',q)}if(typeof src!=='string')URL.revokeObjectURL(url);res(d)}catch(e){rej(e)}};
+ im.onerror=function(){if(typeof src!=='string')URL.revokeObjectURL(url);rej(new Error('bad image'))};im.src=url})}
+/* ---------- state ---------- */
+var ST={sub:'dash',D:null,dirty:false,errs:{},q:''};
+function draft(){if(!ST.D)ST.D=load();return ST.D}
+function save(){var r=validate(ST.D||load());ST.errs=r.errs;if(!r.ok){rr();toast(T('Check the highlighted fields','Sprawdź zaznaczone pola'));setTimeout(function(){var f=document.querySelector('.tpw .bad');if(f){f.scrollIntoView({block:'center'});try{f.focus()}catch(e){}}},60);return false}
+ var p=r.clean;p.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){toast(T('Not saved — this device is out of storage. Try a smaller photo.','Nie zapisano — brak miejsca na urządzeniu. Spróbuj mniejszego zdjęcia.'));return false}
+ ST.D=clone(p);ST.dirty=false;ST.errs={};
+ /* signed-in trainers: the headline is also the short bio on the Community PT badge (existing trainer_profiles.bio, 120 chars) */
+ if(isTr()){var hb=p.headline.slice(0,120),me_=me();CLOUD.S.sb.from('trainer_profiles').update({bio:hb||null}).eq('user_id',me_).then(function(x){if(x&&x.error)return;try{P().tp.bio=hb;if(window.PTSET&&PTSET[me_])PTSET[me_].bio=hb}catch(e){}},function(){})}
+ toast(T('Trainer profile saved ✓','Profil trenera zapisany ✓'));rr();return true}
+function exportProfile(){var p=norm(has()?load():draft());return{schema:'atfitness.trainer_profile',v:VER,exportedAt:new Date().toISOString(),profile:p}}
+function importProfile(o){if(!o||typeof o!=='object')return false;var p=o.profile&&o.schema==='atfitness.trainer_profile'?o.profile:o;if(typeof p!=='object')return false;try{localStorage.setItem(KEY,JSON.stringify(norm(p)));ST.D=null;ST.dirty=false;return true}catch(e){return false}}
+function rr(){var y=scrollY;if(typeof window.rPT==='function')window.rPT();scrollTo(0,y)}
+function ini(n){n=String(n||'').trim();if(!n)return'PT';var w=n.split(/\s+/);return((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function av(p,cls){return p.photo?'<img class="tpav'+(cls?' '+cls:'')+'" src="'+p.photo+'" alt="'+E(p.displayName||T('Trainer photo','Zdjęcie trenera'))+'">':'<span class="tpav'+(cls?' '+cls:'')+'" aria-hidden="true">'+E(ini(p.displayName))+'</span>'}
+function money(v,c){if(v==null)return T('Ask for price','Cena do uzgodnienia');try{return new Intl.NumberFormat(pl()?'pl-PL':'en-IE',{style:'currency',currency:c,maximumFractionDigits:v%1?2:0}).format(v)}catch(e){return v+' '+c}}
+function nmOf(id){var p=(P().pr||{})[id]||{};return p.display_name||p.username||T('Member','Użytkownik')}
+/* ---------- dashboard data (real cloud state only) ---------- */
+function dash(){var p=P(),u=me(),o={signed:on(),trainer:isTr(),loaded:!!p.ld,clients:[],plans:0,waiting:0,invites:0};if(!o.signed)return o;
+ o.clients=(p.links||[]).filter(function(l){return l.trainer_id===u}).map(function(l){var pr=(p.pr||{})[l.client_id]||{};return{id:l.client_id,name:nmOf(l.client_id),user:pr.username?'@'+pr.username:'',since:(l.created_at||'').slice(0,10)}});
+ var A=(p.asg||[]).filter(function(a){return a.trainer_id===u});o.plans=A.length;o.waiting=A.filter(function(a){return a.status==='sent'}).length;o.invites=(p.inv||[]).filter(function(i){return i.trainer_id===u}).length;return o}
+/* ---------- views ---------- */
+function chipSet(field,L,sel){return'<div class="tpchips">'+L.map(function(x){var o=sel.indexOf(x[0])>=0;return'<button type="button" class="tpchip'+(o?' on':'')+'" data-tpchip="'+field+'|'+x[0]+'" aria-pressed="'+o+'">'+(o?'✓ ':'')+E(pl()?x[2]:x[1])+'</button>'}).join('')+'</div>'}
+function custSet(field,arr,ph){return(arr.length?'<div class="tpchips" style="margin-top:6px">'+arr.map(function(x,i){return'<button type="button" class="tpchip on" data-tprm="'+field+'|'+i+'" aria-label="'+E(T('Remove','Usuń')+' '+x)+'">'+E(x)+' <span class="x">✕</span></button>'}).join('')+'</div>':'')+'<div class="tpadd"><input id="tpin-'+field+'" maxlength="'+LIM.custom+'" placeholder="'+E(ph)+'" aria-label="'+E(ph)+'"><button type="button" class="sm" data-tpadd="'+field+'">'+T('Add','Dodaj')+'</button></div>'}
+function err(k){return ST.errs[k]?'<div class="tperr" role="alert">'+E(ST.errs[k])+'</div>':''}
+function inp(k,v,o){o=o||{};return'<input id="tpf-'+k.replace(/\./g,'-')+'" data-tpf="'+k+'" value="'+E(v==null?'':v)+'"'+(o.max?' maxlength="'+o.max+'"':'')+(o.type?' type="'+o.type+'"':'')+(o.ph?' placeholder="'+E(o.ph)+'"':'')+(o.im?' inputmode="'+o.im+'"':'')+(o.al?' aria-label="'+E(o.al)+'"':'')+(ST.errs[k]?' class="bad" aria-invalid="true"':'')+'>'+err(k)}
+function lb(k,t,extra){return'<label for="tpf-'+k.replace(/\./g,'-')+'">'+t+(extra||'')+'</label>'}
+function meCard(p){var d=dash(),pc=pctOf(p),c=checks(p),next=c.filter(function(x){return!x[2]})[0];
+ return'<div class="tpc"><div class="tpme">'+av(p)+'<div><b>'+E(p.displayName||T('Your name','Twoje imię'))+(d.trainer?'<span class="tpbadge">PT ✓</span>':'')+'</b><small>'+E(p.brand||p.headline||T('Add a headline so clients know what you do.','Dodaj nagłówek, żeby klienci wiedzieli, czym się zajmujesz.'))+'</small></div></div>'+
+ '<p class="tpmu" style="margin:10px 0 0">'+(d.trainer?T('Saved on this device. Your headline also shows on your Community profile.','Zapisano na tym urządzeniu. Nagłówek widać też na Twoim profilu w Społeczności.'):T('Kept on this device only. Clients can’t see this profile yet.','Przechowywany tylko na tym urządzeniu. Klienci jeszcze nie widzą tego profilu.'))+'</p></div>'+
+ '<div class="tpc" id="tpcomp"><h3>'+T('Profile completeness','Kompletność profilu')+' · <span id="tppct">'+pc+'%</span></h3><div class="tpbarp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></div>'+
+ '<p class="tpmu" style="margin:6px 0 0">'+(next?T('Next: ','Następny krok: ')+E(next[1]):T('All done — your profile is complete.','Gotowe — profil jest kompletny.'))+'</p>'+
+ '<details class="tpdet"'+(innerWidth>=900?' open':'')+'><summary>'+T('Checklist','Lista kontrolna')+' ('+c.filter(function(x){return x[2]}).length+'/'+c.length+')</summary><ul class="tpck">'+c.map(function(x){return'<li class="'+(x[2]?'ok':'')+'" data-tpck="'+x[0]+'"><span>'+(x[2]?'✓':'○')+'</span><span>'+E(x[1])+'</span></li>'}).join('')+'</ul></details></div>'}
+function vDash(p){var d=dash(),h='',dash_='–';
+ h+='<div class="tpc"><h3>'+T('Overview','Podsumowanie')+'</h3><div class="tptiles">'+
+  tile(d.signed?d.clients.length:dash_,T('Active clients','Aktywni klienci'))+tile(d.signed?d.plans:dash_,T('Plans sent','Wysłane plany')+(d.waiting?' · '+d.waiting+' '+T('waiting','czeka'):''))+tile(d.signed?d.invites:dash_,T('Pending invites','Oczekujące zaproszenia'))+tile(pctOf(p)+'%',T('Profile complete','Profil uzupełniony'))+'</div>'+
+  (!d.signed?'<p class="tpmu" style="margin:10px 0 0">'+T('Client numbers appear here when you sign in. Nothing is made up.','Liczby klientów pojawią się tu po zalogowaniu. Nic nie jest zmyślone.')+'</p>':'')+'</div>';
+ var dis=!d.trainer?' disabled':'';
+ h+='<div class="tpc"><h3>'+T('Quick actions','Szybkie akcje')+'</h3><div class="tpqa">'+
+  (d.trainer?'<button class="pri" data-pti="new">'+T('Create invite','Utwórz zaproszenie')+'</button>':'<button class="pri" disabled>'+T('Create invite','Utwórz zaproszenie')+'</button>')+
+  '<button data-tpqa="train"'+dis+'>'+T('Assign workout','Przypisz trening')+'</button><button data-tpqa="diet"'+dis+'>'+T('Assign diet','Przypisz dietę')+'</button><button data-tpqa="msg"'+dis+'>'+T('Message','Wiadomość')+'</button></div>'+
+  (!d.signed?'<p class="tpmu" style="margin:10px 0 8px">'+T('Sign in to invite clients, send plans and message them. Your profile works without an account.','Zaloguj się, aby zapraszać klientów, wysyłać plany i pisać wiadomości. Profil działa bez konta.')+'</p><button class="sm" data-go="acct" style="width:100%">'+T('Sign in','Zaloguj się')+'</button>':
+   !d.trainer?'<div class="pacc"><button class="ck" data-ptt="1" aria-label="'+T('Trainer profile','Profil trenera')+'"></button><span><b>'+T('I’m a personal trainer','Jestem trenerem personalnym')+'</b><br><small class="mu">'+T('Switch this on to invite and coach clients.','Włącz, aby zapraszać i prowadzić klientów.')+'</small></span></div>':'')+'</div>';
+ var L=d.clients,q=ST.q.toLowerCase();
+ h+='<div class="tpc" id="tpclients"><h3>'+T('Clients','Klienci')+(d.signed?' · '+L.length:'')+'</h3>'+
+  (L.length?'<input id="tpq" type="search" placeholder="'+T('Search clients','Szukaj klientów')+'" aria-label="'+T('Search clients','Szukaj klientów')+'" value="'+E(ST.q)+'" style="margin-bottom:8px">'+L.map(function(c){var hide=q&&(c.name+' '+c.user).toLowerCase().indexOf(q)<0;return'<button class="tpcl" data-ptc="'+E(c.id)+'" data-tpname="'+E((c.name+' '+c.user).toLowerCase())+'"'+(hide?' hidden':'')+'><span class="tpav" aria-hidden="true">'+E(ini(c.name))+'</span><span class="n"><b>'+E(c.name)+'</b><small>'+E(c.user)+(c.since?(c.user?' · ':'')+T('client since ','klient od ')+E(fmtD(c.since)):'')+'</small></span><span aria-hidden="true">›</span></button>'}).join('')+'<p class="tpempty" id="tpqnone" hidden>'+T('No clients match.','Brak pasujących klientów.')+'</p>':
+  '<div class="tpempty">'+(!d.signed?T('No clients on this device. Sign in and create an invite to add your first client.','Brak klientów na tym urządzeniu. Zaloguj się i utwórz zaproszenie, aby dodać pierwszego klienta.'):!d.loaded?T('Loading clients…','Ładowanie klientów…'):d.trainer?T('No clients yet. Create an invite and send the code or link to your client.','Nie masz jeszcze klientów. Utwórz zaproszenie i wyślij kod lub link klientowi.'):T('Switch on “I’m a personal trainer” to start coaching clients.','Włącz „Jestem trenerem personalnym”, aby zacząć prowadzić klientów.'))+'</div>')+'</div>';
+ return h}
+function tile(v,l){return'<div class="tpt"><b>'+E(v)+'</b><small>'+E(l)+'</small></div>'}
+function fmtD(d){try{return new Date(d+'T12:00:00').toLocaleDateString(pl()?'pl-PL':'en-IE',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
+function vEdit(p){var h='<div class="tpf">';
+ h+='<div class="tpc"><h3>'+T('Photo','Zdjęcie')+'</h3><div class="tpphoto">'+av(p,'xl')+'<div class="b"><button type="button" class="sm pri" data-tpphoto="1">'+(p.photo?T('Change photo','Zmień zdjęcie'):T('Upload photo','Dodaj zdjęcie'))+'</button>'+(p.photo?'<button type="button" class="sm" data-tpphotodel="1">'+T('Remove','Usuń')+'</button>':'')+'</div></div><input type="file" id="tpphoto" accept="image/*" hidden><p class="tpmu" style="margin:8px 0 0">'+T('Square crop, resized to 512 px on this device. Without a photo clients see your initials.','Kadr kwadratowy, zmniejszony do 512 px na tym urządzeniu. Bez zdjęcia klienci widzą Twoje inicjały.')+'</p></div>';
+ h+='<div class="tpc"><h3>'+T('About you','O Tobie')+'</h3>'+lb('displayName',T('Display name','Wyświetlane imię i nazwisko'))+inp('displayName',p.displayName,{max:LIM.displayName,ph:T('e.g. Anna Kowalska','np. Anna Kowalska')})+
+  lb('brand',T('Business or brand name','Nazwa firmy lub marki'),' <small>'+T('optional','opcjonalnie')+'</small>')+inp('brand',p.brand,{max:LIM.brand,ph:T('e.g. Strong Start Coaching','np. Strong Start Coaching')})+
+  lb('headline',T('Headline','Nagłówek'),'<span class="tpcount" data-tpcnt="headline">'+p.headline.length+'/'+LIM.headline+'</span>')+inp('headline',p.headline,{max:LIM.headline,ph:T('e.g. Strength coach for busy parents · online and in Dublin','np. Trener siłowy dla zapracowanych rodziców · online i w Dublinie')})+
+  lb('bio',T('Bio','Opis'),'<span class="tpcount" data-tpcnt="bio">'+p.bio.length+'/'+LIM.bio+'</span>')+'<textarea id="tpf-bio" data-tpf="bio" maxlength="'+LIM.bio+'" rows="5" placeholder="'+E(T('How you coach, who you help and what clients can expect.','Jak trenujesz, komu pomagasz i czego mogą spodziewać się klienci.'))+'"'+(ST.errs.bio?' class="bad"':'')+'>'+E(p.bio)+'</textarea>'+err('bio')+
+  lb('years',T('Years of experience','Lata doświadczenia'))+inp('years',p.years==null?'':p.years,{type:'number',im:'numeric',ph:'0–60'})+'</div>';
+ h+='<div class="tpc"><h3>'+T('Specialties','Specjalizacje')+'</h3>'+chipSet('specialties',SPEC,p.specialties)+custSet('specialtiesCustom',p.specialtiesCustom,T('Add your own, e.g. Kettlebells','Dodaj własną, np. Kettlebells'))+
+  '<h4>'+T('Training styles','Styl pracy')+'</h4>'+chipSet('styles',STY,p.styles)+
+  '<h4>'+T('Who you coach','Kogo trenujesz')+'</h4>'+chipSet('coaches',WHO,p.coaches)+
+  (p.coaches.some(function(c){return HEALTH[c]})?'<p class="tpdisc">'+T('Pregnancy, postpartum and conditions like IBS, PCOS/PMOS or endometriosis need coaching within your qualifications. You support training and habits; you don’t diagnose or treat. Clients should follow their GP, midwife or specialist.','Ciąża, okres po porodzie i schorzenia takie jak IBS, PCOS/PMOS czy endometrioza wymagają pracy w zakresie Twoich kwalifikacji. Wspierasz trening i nawyki — nie diagnozujesz i nie leczysz. Klienci powinni stosować się do zaleceń lekarza, położnej lub specjalisty.')+'</p>':'')+'</div>';
+ h+='<div class="tpc"><h3>'+T('Certifications','Certyfikaty')+'</h3>'+p.certs.map(function(c,i){return'<div class="tpitem"><button type="button" class="sm dang tprm" data-tpcrm="'+i+'" aria-label="'+T('Remove certification','Usuń certyfikat')+'">✕</button>'+lb('certs.'+i+'.name',T('Certificate','Certyfikat'))+inp('certs.'+i+'.name',c.name,{max:LIM.certName,ph:T('e.g. Level 3 Personal Trainer','np. Trener personalny poziom 3')})+'<div class="tpg2"><div>'+lb('certs.'+i+'.issuer',T('Issued by','Wydany przez'))+inp('certs.'+i+'.issuer',c.issuer,{max:LIM.certIssuer,ph:T('e.g. REPs Ireland','np. REPs Ireland')})+'</div><div>'+lb('certs.'+i+'.year',T('Year','Rok'))+inp('certs.'+i+'.year',c.year==null?'':c.year,{type:'number',im:'numeric',ph:'2024'})+'</div></div></div>'}).join('')+
+  (p.certs.length<LIM.certs?'<button type="button" class="sm" data-tpcadd="1" style="width:100%">+ '+T('Add certification','Dodaj certyfikat')+'</button>':'')+
+  '<p class="tpdisc">'+T('Credentials are self-declared by the trainer. AT Fitness does not check qualifications or insurance.','Kwalifikacje podaje sam trener. AT Fitness nie sprawdza kwalifikacji ani ubezpieczenia.')+'</p></div>';
+ h+='<div class="tpc"><h3>'+T('Where you coach','Gdzie trenujesz')+'</h3><div class="tptog"><button type="button" class="tpchip'+(p.online?' on':'')+'" data-tpbool="online" aria-pressed="'+p.online+'">'+(p.online?'✓ ':'')+T('Online','Online')+'</button><button type="button" class="tpchip'+(p.inPerson?' on':'')+'" data-tpbool="inPerson" aria-pressed="'+p.inPerson+'">'+(p.inPerson?'✓ ':'')+T('In person','Na żywo')+'</button></div>'+
+  lb('location',T('Location','Lokalizacja'),' <small>'+T('town or area, not your home address','miasto lub okolica, nie adres domowy')+'</small>')+inp('location',p.location,{max:LIM.location,ph:T('e.g. Dublin 8 · Flyefit Smithfield','np. Dublin 8 · Flyefit Smithfield')})+
+  '<h4>'+T('Languages','Języki')+'</h4>'+chipSet('languages',LNG,p.languages)+custSet('languagesCustom',p.languagesCustom,T('Another language','Inny język'))+'</div>';
+ h+='<div class="tpc"><h3>'+T('Packages and prices','Pakiety i ceny')+'</h3><p class="tpmu">'+T('Shown on your profile for information. Clients don’t pay through AT Fitness.','Widoczne na profilu tylko informacyjnie. Klienci nie płacą przez AT Fitness.')+'</p>'+p.packages.map(function(k,i){return'<div class="tpitem"><button type="button" class="sm dang tprm" data-tpprm="'+i+'" aria-label="'+T('Remove package','Usuń pakiet')+'">✕</button>'+lb('packages.'+i+'.name',T('Package name','Nazwa pakietu'))+inp('packages.'+i+'.name',k.name,{max:LIM.pkgName,ph:T('e.g. Online coaching','np. Coaching online')})+
+  '<div class="tpg3"><div>'+lb('packages.'+i+'.price',T('Price','Cena'))+inp('packages.'+i+'.price',k.price==null?'':k.price,{type:'number',im:'decimal',ph:'60'})+'</div><div><label for="tpf-packages-'+i+'-currency">'+T('Currency','Waluta')+'</label><select id="tpf-packages-'+i+'-currency" data-tpf="packages.'+i+'.currency">'+CUR.map(function(c){return'<option'+(c===k.currency?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div><div><label for="tpf-packages-'+i+'-per">'+T('Billing','Rozliczenie')+'</label><select id="tpf-packages-'+i+'-per" data-tpf="packages.'+i+'.per">'+PER.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===k.per?' selected':'')+'>'+E(pl()?x[2]:x[1])+'</option>'}).join('')+'</select></div></div>'+
+  lb('packages.'+i+'.desc',T('What’s included','Co obejmuje'),' <small>'+T('optional','opcjonalnie')+'</small>')+inp('packages.'+i+'.desc',k.desc,{max:LIM.pkgDesc,ph:T('e.g. Custom plan, weekly check-in, chat support','np. Indywidualny plan, cotygodniowe podsumowanie, czat')})+'</div>'}).join('')+
+  (p.packages.length<LIM.pkgs?'<button type="button" class="sm" data-tppadd="1" style="width:100%">+ '+T('Add package','Dodaj pakiet')+'</button>':'')+'</div>';
+ h+='<div class="tpc"><h3>'+T('Contact and availability','Kontakt i dostępność')+'</h3>'+lb('links.instagram','Instagram')+inp('links.instagram',p.links.instagram,{max:200,ph:'@yourname'})+lb('links.website',T('Website','Strona internetowa'))+inp('links.website',p.links.website,{max:300,type:'url',ph:'https://'})+lb('links.email',T('Contact email','E-mail kontaktowy'))+inp('links.email',p.links.email,{max:254,type:'email',ph:T('you@example.com','ty@przyklad.pl')})+
+  lb('availability',T('Availability','Dostępność'),'<span class="tpcount" data-tpcnt="availability">'+p.availability.length+'/'+LIM.availability+'</span>')+inp('availability',p.availability,{max:LIM.availability,ph:T('e.g. Mon–Fri 6–9 am and evenings · 2 spots open','np. pon–pt 6–9 i wieczory · 2 wolne miejsca')})+'</div>';
+ h+='<div class="tpc"><h3>'+T('Accent colour','Kolor akcentu')+'</h3><div class="tpacc">'+ACC.map(function(a){var o=a[0]===p.accent;return'<button type="button" data-tpacc="'+a[0]+'" class="'+(o?'on':'')+'" style="background:'+a[0]+'" aria-pressed="'+o+'" aria-label="'+E(pl()?a[2]:a[1])+'" title="'+E(pl()?a[2]:a[1])+'"></button>'}).join('')+'</div></div>';
+ h+='<div class="tpsave"><button class="pri" data-tpsave="1">'+T('Save profile','Zapisz profil')+'</button><button data-tpsub="prev">'+T('See how clients see it','Zobacz, jak widzą to klienci')+'</button></div><div class="tpsave" style="margin-top:-6px"><button class="sm" data-tpexp="1">'+T('Download profile (JSON)','Pobierz profil (JSON)')+'</button></div></div>';
+ return h}
+/* public card: owner = trainer user id (for the real Request coaching flow); preview = the trainer looking at their own card */
+function card(p,o){o=o||{};var meta=[];if(p.years!=null)meta.push(p.years+' '+(pl()?(p.years===1?'rok doświadczenia':(p.years%10>=2&&p.years%10<=4&&(p.years%100<10||p.years%100>=20)?'lata doświadczenia':'lat doświadczenia')):(p.years===1?'year experience':'years experience')));if(p.online)meta.push(T('Online','Online'));if(p.inPerson)meta.push(T('In person','Na żywo')+(p.location?' · '+p.location:''));else if(p.location)meta.push(p.location);
+ var sp=p.specialties.map(function(x){return lab(SPEC,x)}).concat(p.specialtiesCustom),la=p.languages.map(function(x){return lab(LNG,x)}).concat(p.languagesCustom),ch=function(a){return'<div class="tpchips">'+a.map(function(x){return'<span class="tpchip">'+E(x)+'</span>'}).join('')+'</div>'};
+ var h='<div class="tpc tppub" id="tppub" style="--tpa:'+p.accent+'"><div class="tphero">'+av(p,'xl')+'<h3>'+E(p.displayName||T('Your name','Twoje imię'))+'<span class="tpbadge">PT ✓</span></h3>'+(p.brand?'<div class="br">'+E(p.brand)+'</div>':'')+(p.headline?'<p class="hl">'+E(p.headline)+'</p>':'')+(meta.length?'<div class="tpmeta">'+meta.map(function(m){return'<span class="tpchip">'+E(m)+'</span>'}).join('')+'</div>':'')+'</div><div class="tppb">';
+ if(p.bio)h+='<h4>'+T('About','O mnie')+'</h4><p style="white-space:pre-line">'+E(p.bio)+'</p>';
+ if(sp.length)h+='<h4>'+T('Specialties','Specjalizacje')+'</h4>'+ch(sp);
+ if(p.coaches.length)h+='<h4>'+T('Who I coach','Kogo trenuję')+'</h4>'+ch(p.coaches.map(function(x){return lab(WHO,x)}));
+ if(p.styles.length)h+='<h4>'+T('How I work','Jak pracuję')+'</h4>'+ch(p.styles.map(function(x){return lab(STY,x)}));
+ if(la.length)h+='<h4>'+T('Languages','Języki')+'</h4>'+ch(la);
+ var cs=p.certs.filter(function(c){return c.name});if(cs.length)h+='<h4>'+T('Certifications','Certyfikaty')+'</h4>'+cs.map(function(c){return'<div class="tpcert"><b>'+E(c.name)+'</b>'+(c.issuer||c.year?'<small>'+E([c.issuer,c.year].filter(Boolean).join(' · '))+'</small>':'')+'</div>'}).join('')+'<p class="tpdisc">'+T('Self-declared by the trainer. AT Fitness does not check qualifications.','Podane przez trenera. AT Fitness nie sprawdza kwalifikacji.')+'</p>';
+ var pk=p.packages.filter(function(k){return k.name});if(pk.length)h+='<h4>'+T('Packages','Pakiety')+'</h4><div class="tppk">'+pk.map(function(k){return'<div class="tppkc"><b>'+E(k.name)+'</b><div class="pr">'+E(money(k.price,k.currency))+(k.price!=null?' <small>'+E(lab(PER,k.per))+'</small>':'')+'</div>'+(k.desc?'<p>'+E(k.desc)+'</p>':'')+'</div>'}).join('')+'</div><p class="tpmu" style="margin-top:6px;font-size:12px">'+T('Prices are set by the trainer. Payment is arranged directly with them, not through AT Fitness.','Ceny ustala trener. Płatność uzgadniasz bezpośrednio z nim, nie przez AT Fitness.')+'</p>';
+ if(p.availability)h+='<h4>'+T('Availability','Dostępność')+'</h4><p>'+E(p.availability)+'</p>';
+ var L=[];if(p.links.instagram)L.push(['Instagram',p.links.instagram]);if(p.links.website)L.push([T('Website','Strona'),p.links.website]);if(p.links.email)L.push([T('Email','E-mail'),'mailto:'+p.links.email]);
+ if(L.length)h+='<h4>'+T('Contact','Kontakt')+'</h4><div class="tplinks">'+L.map(function(x){return'<a href="'+E(x[1])+'" target="_blank" rel="noopener noreferrer">'+E(x[0])+'</a>'}).join('')+'</div>';
+ var tm=(p.testimonials||[]).filter(function(t){return t.approved});h+='<h4>'+T('Client reviews','Opinie klientów')+'</h4>'+(tm.length?tm.map(function(t){return'<div class="tpcert">“'+E(t.text)+'”<small>'+E(t.name)+'</small></div>'}).join(''):'<div class="tpempty">'+T('No reviews yet. Clients will be able to leave one after coaching.','Brak opinii. Klienci będą mogli je dodać po współpracy.')+'</div>');
+ if(!on())h+='<p class="tphint">'+T('Sign in to AT Fitness to request coaching.','Zaloguj się do AT Fitness, aby poprosić o współpracę.')+'</p>';
+ else if(o.preview||!o.owner||o.owner===me())h+='<button class="tpreqb" data-tpreq="1">'+T('Request coaching','Poproś o współpracę')+'</button>';
+ else h+='<button class="tpreqb k10req" data-k10req="'+E(o.owner)+'">'+T('Request coaching','Poproś o współpracę')+'</button>';
+ return h+'</div></div>'}
+function vPrev(p){return(ST.dirty?'<p class="tpdisc" style="margin:0 0 10px">'+T('Showing unsaved changes. Save in Edit profile to keep them.','Widzisz niezapisane zmiany. Zapisz je w Edytuj profil.')+'</p>':'')+'<p class="tpmu" style="margin:0 0 10px">'+T('This is how clients will see your profile when profiles go public.','Tak klienci zobaczą Twój profil, gdy profile staną się publiczne.')+'</p>'+card(p,{preview:true})}
+function studio(){var p=draft(),s=ST.sub;
+ return'<div class="full tpw" style="--tpa:'+p.accent+'"><div class="tpbar"><button class="sm" data-tpback="1">‹ '+T('Coaching','Coaching')+'</button><span style="flex:1 1 auto"></span><span class="tpst'+(ST.dirty?' dirty':'')+'" id="tpst">'+(ST.dirty?T('Unsaved changes','Niezapisane zmiany'):has()?T('Saved on this device','Zapisano na tym urządzeniu'):T('Not saved yet','Jeszcze nie zapisano'))+'</span></div>'+
+ '<div class="tps"><aside class="tpl">'+meCard(p)+'</aside><div class="tpr"><div class="tpseg" role="tablist">'+[['dash',T('Dashboard','Pulpit')],['edit',T('Edit profile','Edytuj profil')],['prev',T('Client view','Widok klienta')]].map(function(x){return'<button role="tab" data-tpsub="'+x[0]+'" class="'+(s===x[0]?'on':'')+'" aria-selected="'+(s===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ (s==='edit'?vEdit(p):s==='prev'?vPrev(p):vDash(p))+'</div></div></div>'}
+/* entry card body for the Coaching home (replaces the v110 one-line bio card; same data-cl id 'ptprof') */
+function entryBody(){var p=load();return'<div class="tpme" style="--tpa:'+p.accent+'">'+av(p)+'<div><b>'+E(p.displayName||T('Set up your trainer profile','Utwórz profil trenera'))+'</b><small>'+E(p.headline||T('Photo, bio, specialties, certifications and packages.','Zdjęcie, opis, specjalizacje, certyfikaty i pakiety.'))+'</small></div></div><button class="pri" data-tpgo="1" style="width:100%;margin-top:10px">'+T('Open trainer profile','Otwórz profil trenera')+' ›</button>'}
+function entrySub(){return has()?pctOf(load())+'% '+T('complete','uzupełnione'):T('Not set up yet','Jeszcze nie utworzony')}
+function open(sub){ST.sub=sub||ST.sub||'dash';if(typeof window.ptGo==='function')window.ptGo('tp');else{P().v='tp';tab='pt';render()}}
+/* ---------- render hook ---------- */
+var _r=window.rPT;window.rPT=function(){var el=document.getElementById('t-pt');if(el&&window.PT&&PT.v==='tp'){el.classList.remove('pttr');el.innerHTML=studio();try{var t=document.querySelector('#secbar .apptl');if(t)t.textContent=T('Trainer profile','Profil trenera')}catch(e){}return}
+ var r=_r?_r.apply(this,arguments):undefined;try{if(el&&!el.querySelector('[data-tpgo]')){
+  if(!on()){var g=el.querySelector('.card');if(g)g.insertAdjacentHTML('beforeend','<div class="tpdisc" style="margin-top:12px"><b>'+T('Personal trainer?','Jesteś trenerem personalnym?')+'</b> '+T('Set up your trainer profile now. It’s saved on this device until you sign in.','Utwórz profil trenera już teraz. Zostanie zapisany na tym urządzeniu do czasu zalogowania.')+'<button class="sm" data-tpgo="1" style="width:100%;margin-top:8px">'+T('Open trainer profile','Otwórz profil trenera')+' ›</button></div>')}
+  else if(!isTr()){var b=el.querySelector('[data-ptt]'),c=b&&b.closest('.card');if(c)c.insertAdjacentHTML('beforeend','<button class="sm" data-tpgo="1" style="width:100%;margin-top:10px">'+T('Set up trainer profile','Utwórz profil trenera')+' ›</button>')}}}catch(e){}return r};
+/* ---------- events ---------- */
+function setPath(o,k,v){var a=k.split('.'),x=o;for(var i=0;i<a.length-1;i++){x=x[/^\d+$/.test(a[i])?+a[i]:a[i]];if(!x)return}x[a[a.length-1]]=v}
+function dirty(){ST.dirty=true;var s=document.getElementById('tpst');if(s){s.textContent=T('Unsaved changes','Niezapisane zmiany');s.classList.add('dirty')}}
+function onField(e){var t=e.target;if(!t||!t.dataset||!t.dataset.tpf)return;var k=t.dataset.tpf;setPath(draft(),k,t.value);if(ST.errs[k]){delete ST.errs[k];t.classList.remove('bad');var n=t.nextElementSibling;if(n&&n.classList.contains('tperr'))n.remove()}var c=document.querySelector('[data-tpcnt="'+k+'"]');if(c)c.textContent=t.value.length+'/'+LIM[k];dirty()}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='tpq'){ST.q=e.target.value;var q=ST.q.toLowerCase().trim(),n=0;document.querySelectorAll('#tpclients .tpcl').forEach(function(b){var m=!q||b.dataset.tpname.indexOf(q)>=0;b.hidden=!m;if(m)n++});var z=document.getElementById('tpqnone');if(z)z.hidden=n>0;return}onField(e)});
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.tagName==='SELECT')onField(e);if(t&&t.id==='tpphoto'&&t.files&&t.files[0]){var f=t.files[0];if(!/^image\//.test(f.type))return toast(T('Choose an image file','Wybierz plik graficzny'));resize(f).then(function(d){draft().photo=d;dirty();rr();toast(T('Photo added — remember to save','Dodano zdjęcie — pamiętaj, aby zapisać'))},function(){toast(T('Could not read that image','Nie udało się odczytać obrazu'))})}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&/^tpin-/.test(e.target.id||'')){e.preventDefault();var b=document.querySelector('[data-tpadd="'+e.target.id.slice(5)+'"]');if(b)b.click()}});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-tpgo],[data-tpback],[data-tpsub],[data-tpchip],[data-tpadd],[data-tprm],[data-tpbool],[data-tpcadd],[data-tpcrm],[data-tppadd],[data-tpprm],[data-tpacc],[data-tpsave],[data-tpexp],[data-tpphoto],[data-tpphotodel],[data-tpreq],[data-tpqa]');if(!b)return;var D=b.dataset,p;ev.stopPropagation();ev.preventDefault();
+ if(D.tpgo){open('dash');return}
+ if(D.tpback){if(typeof window.ptGo==='function')window.ptGo('home');return}
+ if(D.tpsub){ST.sub=D.tpsub;rr();if(D.tpsub==='prev'||b.closest('.tpsave'))scrollTo(0,0);return}
+ p=draft();
+ if(D.tpchip){var a=D.tpchip.split('|'),L=p[a[0]],i=L.indexOf(a[1]);if(i>=0)L.splice(i,1);else{if(a[0]==='specialties'&&L.length+p.specialtiesCustom.length>=LIM.chips)return toast(T('Up to 12 specialties','Maksymalnie 12 specjalizacji'));L.push(a[1])}dirty();rr();return}
+ if(D.tpadd){var f=D.tpadd,el=document.getElementById('tpin-'+f),v=str(el&&el.value,LIM.custom);if(!v)return toast(T('Type a name first','Najpierw wpisz nazwę'));var arr=p[f],mx=f==='specialtiesCustom'?LIM.chips-p.specialties.length:LIM.langs;if(arr.map(function(x){return x.toLowerCase()}).indexOf(v.toLowerCase())>=0)return toast(T('Already added','Już dodano'));if(arr.length>=mx)return toast(T('That’s the maximum for this list','To maksimum dla tej listy'));arr.push(v);dirty();rr();var n2=document.getElementById('tpin-'+f);if(n2)n2.focus();return}
+ if(D.tprm){var r=D.tprm.split('|');p[r[0]].splice(+r[1],1);dirty();rr();return}
+ if(D.tpbool){p[D.tpbool]=!p[D.tpbool];dirty();rr();return}
+ if(D.tpcadd){p.certs.push({id:uid(),name:'',issuer:'',year:null});dirty();rr();return}
+ if(D.tpcrm){p.certs.splice(+D.tpcrm,1);ST.errs={};dirty();rr();return}
+ if(D.tppadd){p.packages.push({id:uid(),name:'',price:null,currency:'EUR',per:'session',desc:''});dirty();rr();return}
+ if(D.tpprm){p.packages.splice(+D.tpprm,1);ST.errs={};dirty();rr();return}
+ if(D.tpacc){p.accent=D.tpacc;dirty();rr();return}
+ if(D.tpsave){save();return}
+ if(D.tpexp){var o=exportProfile(),a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a2.download='atfitness-trainer-profile.json';document.body.appendChild(a2);a2.click();a2.remove();return}
+ if(D.tpphoto){var fi=document.getElementById('tpphoto');if(fi)fi.click();return}
+ if(D.tpphotodel){p.photo=null;dirty();rr();return}
+ if(D.tpreq){toast(T('Preview: clients tap this to message you and ask for an invite code.','Podgląd: klienci klikają tutaj, aby napisać do Ciebie i poprosić o kod zaproszenia.'));return}
+ if(D.tpqa){var d=dash();if(!d.trainer)return;if(!d.clients.length)return toast(T('Add a client first — create an invite.','Najpierw dodaj klienta — utwórz zaproszenie.'));
+  if(d.clients.length===1){var cid=d.clients[0].id;if(D.tpqa==='msg'){if(window.K9dm)K9dm(cid)}else window.ptGo('client',cid);return}
+  toast(T('Pick a client below.','Wybierz klienta poniżej.'));var q=document.getElementById('tpq');if(q){q.scrollIntoView({block:'center'});q.focus()}return}},true);
+window.V164={KEY:KEY,version:VER,blank:blank,normalize:norm,load:load,validate:validate,checks:checks,completeness:pctOf,resizePhoto:resize,exportProfile:exportProfile,importProfile:importProfile,renderCard:card,entryBody:entryBody,entrySub:entrySub,open:open,state:ST,lists:{specialties:SPEC,styles:STY,coaches:WHO,languages:LNG,per:PER,currencies:CUR,accents:ACC},limits:LIM};
 })();
 </script>
 
