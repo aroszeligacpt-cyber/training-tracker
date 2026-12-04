@@ -579,7 +579,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v165 · 2 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v166 · 4 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -603,7 +603,7 @@ document.addEventListener('change',function(ev){var e=ev.target,D=e.dataset,i;
  else if(D.ht!=null){i=+D.ht;S.habits[i].type=e.value;if(e.value==='bool')S.habits[i].target=1;save();render()}
  else if(D.htg!=null){i=S.habits[+D.htg];i.target=n(e.value);i.step=i.target>=1000?1000:i.target>=20?5:i.target>=5?1:i.target>=2?0.5:0.25;save()}
  else if(D.hu!=null){S.habits[+D.hu].unit=e.value;save()}
- else if(e.id==='imp'&&e.files[0]){var fr=new FileReader();fr.onload=function(){try{var x=JSON.parse(fr.result);if(!x.habits||!x.targets)throw 0;x.days=x.days||{};var ph=x.photos;delete x.photos;var tpx=x.trainerProfile;delete x.trainerProfile;if(tpx&&window.V164)V164.importProfile(tpx);S=x;load2();save();applyTheme();render();toast('Data imported');importPhotos(ph).then(loadBg).then(render)}catch(_){toast('Invalid backup file')}};fr.readAsText(e.files[0])}
+ else if(e.id==='imp'&&e.files[0]){var fr=new FileReader();fr.onload=function(){try{var x=JSON.parse(fr.result);if(!x.habits||!x.targets)throw 0;x.days=x.days||{};var ph=x.photos;delete x.photos;var tpx=x.trainerProfile;delete x.trainerProfile;if(tpx&&window.V164)V164.importProfile(tpx);var tnx=x.trainerNotes;delete x.trainerNotes;try{if(tnx&&typeof tnx==='object'&&!Array.isArray(tnx))localStorage.setItem('tt_trainer_notes_v1',JSON.stringify(tnx))}catch(_e){}S=x;load2();save();applyTheme();render();toast('Data imported');importPhotos(ph).then(loadBg).then(render)}catch(_){toast('Invalid backup file')}};fr.readAsText(e.files[0])}
 });
 function shareReport(){var t=reportText(cur);
  if(navigator.share){navigator.share({title:'AT Fitness report',text:t}).catch(function(){})}
@@ -1846,7 +1846,7 @@ function bodyReport(days){var pts=days.filter(function(d){return ci(d)&&n(ci(d).
  return'<div class="card full"><h2>Body & check-ins</h2>'+(pts.length?'<h3>Body weight'+(pts.length>1?' · '+sgn(pts[pts.length-1].v-pts[0].v,' kg'):'')+'</h3>'+svgLine(pts):'<p class="mu">No weights logged.</p>')+
  (ch?'<h3 style="margin-top:12px">Measurement changes ('+dl(first)+' → '+dl(last)+')</h3><table>'+ch+'</table>':'')+(fa?'<h3 style="margin-top:12px">How you felt · averages</h3>'+fa:'')+'</div>'}
 function doExport(){var inc=confirm('Include progress photos in the backup?\n\nOK = include photos (file can be large)\nCancel = data only, no photos');
- var go=function(ph){ui().lastExport=iso(new Date());ui().bkSnooze=null;save();var o=JSON.parse(JSON.stringify(S));if(ph)o.photos=ph;try{if(window.V164&&localStorage.getItem(V164.KEY))o.trainerProfile=V164.exportProfile()}catch(_e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='atfitness-backup-'+iso(new Date())+(ph?'-with-photos':'')+'.json';document.body.appendChild(a);a.click();a.remove()};
+ var go=function(ph){ui().lastExport=iso(new Date());ui().bkSnooze=null;save();var o=JSON.parse(JSON.stringify(S));if(ph)o.photos=ph;try{if(window.V164&&localStorage.getItem(V164.KEY))o.trainerProfile=V164.exportProfile()}catch(_e){}try{var tn=localStorage.getItem('tt_trainer_notes_v1');if(tn)o.trainerNotes=JSON.parse(tn)}catch(_e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='atfitness-backup-'+iso(new Date())+(ph?'-with-photos':'')+'.json';document.body.appendChild(a);a.click();a.remove()};
  if(inc)pAll().then(go).catch(function(){toast('Could not read photos – exporting data only');go(null)});else go(null)}
 function importPhotos(ph){if(!ph)return Promise.resolve();return Promise.all(Object.keys(ph).map(function(k){return pPut(k,ph[k])})).then(function(){thumbsLoaded={};toast('Photos imported')}).catch(function(){toast('Could not import photos')})}
 
@@ -2574,7 +2574,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v165</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v166</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4887,7 +4887,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v165 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v166 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -6384,7 +6384,7 @@ function phStep(j,me,st){var id=j[1],k=phKey(id),path=me+'/'+id+'.jpg';
  if(j[0]==='ldel')return PHS.del(k).then(function(){try{delete thumbs[k]}catch(e){}var m=phm();delete m[id];setPhm(m)});
  return st.download(j[2].path||path).then(function(r){if(r.error)throw r.error;return b2d(r.data)}).then(function(full){return resize(dataToFile(full),240,.7).then(function(th){return PHS.put(k,{full:full,thumb:th})})}).then(function(){var m=phm();m[id]={up:j[2].updated_at||now()};setPhm(m);try{thumbsLoaded[id.slice(0,10)]=0}catch(e){}if(typeof tab!=='undefined'&&tab==='checkin')render()})}
 /* ---- earlier versions ---- */
-function klbl(k){return k===MK?tr2('Training, meals & weight','Trening, posiłki i waga'):/^tt_her|^atf_cyclesync/.test(k)?tr2('Her & cycle','Her i cykl'):/^tt_pcos/.test(k)?'PCOS':/^tt_gut/.test(k)?tr2('Gut','Jelita'):/^tt_trainer_prof/.test(k)?tr2('Trainer profile','Profil trenera'):/^tt_(week_diet|gen)_/.test(k)?tr2('Diet & workout plans','Plany diety i treningu'):/^tt_scan/.test(k)?tr2('Scan history','Historia skanów'):tr2('Settings & other','Ustawienia i inne')}
+function klbl(k){return k===MK?tr2('Training, meals & weight','Trening, posiłki i waga'):/^tt_her|^atf_cyclesync/.test(k)?tr2('Her & cycle','Her i cykl'):/^tt_pcos/.test(k)?'PCOS':/^tt_gut/.test(k)?tr2('Gut','Jelita'):/^tt_trainer_/.test(k)?tr2('Trainer profile & notes','Profil trenera i notatki'):/^tt_(week_diet|gen)_/.test(k)?tr2('Diet & workout plans','Plany diety i treningu'):/^tt_scan/.test(k)?tr2('Scan history','Historia skanów'):tr2('Settings & other','Ustawienia i inne')}
 function when(t){var d=new Date(t),n=new Date(),hm=d.toLocaleTimeString(lc(),{hour:'2-digit',minute:'2-digit'}),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);if(d.toDateString()===n.toDateString())return tr2('today','dziś')+' '+hm;if(d.toDateString()===y.toDateString())return tr2('yesterday','wczoraj')+' '+hm;return d.toLocaleDateString(lc(),{day:'numeric',month:'short'})+', '+hm}
 function restoreLatest(){fetchAll(null).then(function(rows){var r2=rows.filter(function(r){return syncable(r.key)&&!emptyVal(dec(r))});if(!r2.length)return toast(tr2('No backup in your account yet','Brak kopii na koncie'));var nt=r2.reduce(function(a,r){return r.updated_at>a?r.updated_at:a},'');
  confirmSheet(tr2('Restore latest backup?','Przywrócić najnowszą kopię?'),tr2('This replaces the data on this phone with your account backup (','To zastąpi dane na tym telefonie kopią z konta (')+r2.length+tr2(' items, last change ',' elementów, ostatnia zmiana ')+when(nt)+tr2('). Items that are empty in the cloud won’t erase anything here.','). Puste elementy w chmurze niczego tu nie usuną.'),tr2('Restore','Przywróć'),function(){applyRows(r2,true);setMeta({uid:S.user.id,pull:maxSync(rows),last:now(),dirty:0});reloadSoon(tr2('Restored from your account ✓','Przywrócono z konta ✓'))})}).catch(function(e){toast(tr2('Restore failed: ','Przywracanie nie powiodło się: ')+E(e))})}
@@ -8017,6 +8017,7 @@ function load(force){if(!on())return Promise.resolve();if(PT.busy&&!force)return
 function myCoachLinks(){return on()?PT.links.filter(function(l){return l.client_id===me()}):[]}
 function myClients(){return on()?PT.links.filter(function(l){return l.trainer_id===me()}):[]}
 function isTrainer(){return!!(PT.tp&&PT.tp.active)}
+window.PTX={met:function(c){return met(c)},myClients:function(){return myClients()},myCoachLinks:function(){return myCoachLinks()},nm:function(i){return nm(i)},un:function(i){return un(i)},load:function(f){return load(f)},plans:function(){return plans()},mine:function(){return mine()},shareTxt:function(x){return shareTxt(x)},areas:function(){return ALL},her:function(){return HER}};
 /* ---------- client: build shared summaries ---------- */
 function rng(n){var a=[],t=todayIso();for(var i=n-1;i>=0;i--)a.push(add(t,-i));return a}
 function vol(w){return w.ex.reduce(function(a,e){return a+e.sets.filter(sd).reduce(function(b,z){return b+(n(z.w)||0)*(n(z.r)||0)},0)},0)}
@@ -8056,11 +8057,13 @@ function vHome(){var h='';if(PT.err)h+='<div class="card full ptwarn">⚠️ '+E
   var list=cl.length?cl.map(function(l){var m=met(l.client_id);return'<button class="ptcli" data-ptc="'+l.client_id+'"><span class="ptav">'+E(nm(l.client_id).slice(0,1).toUpperCase())+'</span><span class="ptci"><b>'+E(nm(l.client_id))+'</b><small>Last active '+ago(m.last)+'</small></span><span class="ptst"><b>'+pct(m.adh)+'</b><small>adherence</small></span><span class="ptst"><b>'+(m.score!=null?m.score:'–')+'</b><small>score</small></span></button>'}).join(''):'<p class="mu" style="margin:0">No clients yet — create an invite above.</p>';
   h+=row('ptclients','👥 Clients',list,{cls:'card full',open:true,sub:cl.length+' client'+(cl.length===1?'':'s')})}
  // client side
- var my='';if(pend.length)my+='<div class="ptnew">📬 '+pend.length+' new plan'+(pend.length===1?'':'s')+' from your trainer</div>'+pend.map(asgCard).join('');
+ h+=mine()+trCard();
+ return h}
+function mine(){var h='',co=myCoachLinks(),pend=PT.asg.filter(function(a){return a.client_id===me()&&a.status==='sent'});var my='';if(pend.length)my+='<div class="ptnew">📬 '+pend.length+' new plan'+(pend.length===1?'':'s')+' from your trainer</div>'+pend.map(asgCard).join('');
  my+=co.map(function(l){return'<div class="ptco"><div class="ptco1"><span class="ptav">'+E(nm(l.trainer_id).slice(0,1).toUpperCase())+'</span><span class="ptci"><b>'+E(nm(l.trainer_id))+'</b><small>'+shareTxt(l.share)+'</small></span></div><div class="ptrow2"><button class="sm" data-ptsh="'+l.id+'">🔒 Sharing</button><button class="sm" data-ptdm="'+l.trainer_id+'">💬 Message</button><button class="sm dang" data-ptend="'+l.id+'">End</button></div></div>'}).join('');
  my+='<div class="ptjoin"><input id="ptcode" maxlength="8" placeholder="Invite code" autocapitalize="characters" aria-label="Invite code"><button class="sm pri" data-ptjoin="1">Connect</button></div>';
- h+=row('ptmine','🤝 My trainer',my,{cls:'card full',open:!!pend.length||!isTrainer(),sub:co.length?co.map(function(l){return nm(l.trainer_id)}).join(', ')+(pend.length?' · '+pend.length+' new':''):'Connect with an invite code'});
- if(!isTrainer())h+='<div class="card full"><div class="pacc"><button class="ck" data-ptt="1" aria-label="Trainer profile"></button><span><b>I’m a personal trainer</b><br><small class="mu">Switch on a trainer profile to invite and coach clients. You can also change this in Settings.</small></span></div></div>';
+ h+=row('ptmine','🤝 My trainer',my,{cls:'card full',open:!!pend.length||!isTrainer(),sub:co.length?co.map(function(l){return nm(l.trainer_id)}).join(', ')+(pend.length?' · '+pend.length+' new':''):'Connect with an invite code'});return h}
+function trCard(){var h='';if(!isTrainer())h+='<div class="card full"><div class="pacc"><button class="ck" data-ptt="1" aria-label="Trainer profile"></button><span><b>I’m a personal trainer</b><br><small class="mu">Switch on a trainer profile to invite and coach clients. You can also change this in Settings.</small></span></div></div>';
  return h}
 function shareTxt(s){var k=Object.keys(s||{}).filter(function(x){return s[x]});if(!k.length)return'Sharing nothing';return'Sharing '+k.map(function(x){var a=ALL.filter(function(z){return z[0]===x})[0];return a?a[1].replace(/^\S+ /,''):x}).join(', ')}
 function asgCard(a){var p=a.payload||{},det=a.kind==='train'?(p.routines||[]).length+' workouts':(p.res&&p.res.kcal?Math.round(p.res.kcal)+' kcal/day':'diet plan');
@@ -8096,7 +8099,7 @@ window.rPT=function(){var el=document.getElementById('t-pt');if(!el)return;var g
 function go(v,sel){PT.v=v;if(sel!==undefined)PT.sel=sel;tab='pt';render();scrollTo(0,0)}window.ptGo=go;
 /* ---------- actions ---------- */
 function code8(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var a=new Uint8Array(8);crypto.getRandomValues(a);for(var i=0;i<8;i++)s+=c[a[i]%c.length];return s}
-function setTrainer(v){if(!on()){go('home');return}var q=PT.tp?sb().from('trainer_profiles').update({active:v}).eq('user_id',me()):sb().from('trainer_profiles').insert({user_id:me(),active:v});q.then(function(r){if(r.error)return toast(err(r));toast(v?'Trainer profile on':'Trainer profile off');load(true).then(function(){render()})})}
+function setTrainer(v){if(!on()){go('home');return}var q=PT.tp?sb().from('trainer_profiles').update({active:v}).eq('user_id',me()):sb().from('trainer_profiles').insert({user_id:me(),active:v});q.then(function(r){if(r.error)return toast(err(r));toast(v?'Trainer profile on':'Trainer profile off');var fromSet=v&&tab==='settings';load(true).then(function(){if(fromSet){go('home')}else render()})})}
 function openInvite(c){PT.acc={code:c,sel:{},ok:false};go('accept');sb().rpc('trainer_invite_info',{p_code:c}).then(function(r){if(r.error||!r.data)PT.acc.err=err(r)||'Invite not found.';else if(!r.data.valid)PT.acc.err='This invite has expired or was already used.';else if(r.data.trainer_id===me())PT.acc.err='That is your own invite — send it to your client.';else PT.acc.info=r.data;if(tab==='pt')rPT()})}
 function applyAsg(a){var p=a.payload||{};if(a.kind==='train'){var ids=[];(p.routines||[]).forEach(function(r){var id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.routines.push({id:id,name:r.name,ex:JSON.parse(JSON.stringify(r.ex||[]))});ids.push(id)});var tid='pt'+Date.now().toString(36);S.tplans=S.tplans||[];S.tplans.unshift({id:tid,name:a.name,date:todayIso(),routines:ids,added:true,pt:1});S.wplan={t:'tp',id:tid}}
  else{var d=JSON.parse(JSON.stringify(p));d.id='d'+Date.now().toString(36);d.name=a.name;delete d.gut;S.plans=S.plans||[];S.plans.unshift(d);S.dietDef=d.id}save()}
@@ -15127,7 +15130,7 @@ button.tpchip{cursor:pointer}.tpchip.on{background:color-mix(in srgb,var(--tpa) 
    Local-first: one versioned JSON object in localStorage 'tt_trainer_prof_v1' (no new database tables yet).
    Reuses the v109 coaching state (window.PT), v109 invite/assign/message buttons (data-pt*) and the v110 Request-coaching flow (data-k10req). */
 (function(){
-var KEY='tt_trainer_prof_v1',VER=1,MAXP=512;
+var KEY='tt_trainer_prof_v1',VER=1,MAXP=512,PKG_HIDDEN=true;
 function pl(){return typeof LANG!=='undefined'&&LANG==='pl'}
 function T(en,p){return pl()?p:en}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
@@ -15145,7 +15148,7 @@ var PER=[['session','per session','za sesję'],['week','per week','tygodniowo'],
 var CUR=['EUR','GBP','PLN','USD'];
 var ACC=[['#4FA8C7','Teal','Morski'],['#22c55e','Green','Zielony'],['#f97316','Orange','Pomarańczowy'],['#ec4899','Pink','Różowy'],['#a855f7','Purple','Fioletowy'],['#eab308','Gold','Złoty']];
 var LIM={displayName:60,brand:60,headline:120,bio:600,location:80,availability:200,custom:30,certName:80,certIssuer:80,pkgName:60,pkgDesc:200,chips:12,certs:10,pkgs:6,langs:8};
-function blank(){return{v:VER,updatedAt:null,photo:null,displayName:'',brand:'',headline:'',bio:'',specialties:[],specialtiesCustom:[],years:null,certs:[],online:false,inPerson:false,location:'',languages:[],languagesCustom:[],styles:[],coaches:[],links:{instagram:'',website:'',email:''},packages:[],availability:'',testimonials:[],accent:ACC[0][0]}}
+function blank(){return{v:VER,updatedAt:null,photo:null,displayName:'',brand:'',headline:'',bio:'',specialties:[],specialtiesCustom:[],years:null,certs:[],online:false,inPerson:false,location:'',languages:[],languagesCustom:[],styles:[],coaches:[],links:{instagram:'',website:'',email:''},packages:[],availability:'',testimonials:[],accent:ACC[0][0],slug:'',published:false}}
 function ids(L){return L.map(function(x){return x[0]})}
 function str(v,n){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n)}
 function txt(v,n){return String(v==null?'':v).replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,n)}
@@ -15166,7 +15169,9 @@ function norm(x){var b=blank();if(!x||typeof x!=='object')return b;
  b.packages=(Array.isArray(x.packages)?x.packages:[]).slice(0,LIM.pkgs).map(function(p){p=p||{};var pr=p.price===''||p.price==null?null:+p.price;return{id:typeof p.id==='string'?p.id:uid(),name:str(p.name,LIM.pkgName),price:isFinite(pr)&&pr!=null?Math.round(pr*100)/100:null,currency:CUR.indexOf(p.currency)>=0?p.currency:'EUR',per:ids(PER).indexOf(p.per)>=0?p.per:'session',desc:txt(p.desc,LIM.pkgDesc)}});
  b.availability=txt(x.availability,LIM.availability);
  b.testimonials=(Array.isArray(x.testimonials)?x.testimonials:[]).filter(function(t){return t&&t.text}).slice(0,50).map(function(t){return{id:String(t.id||uid()),clientId:t.clientId||null,name:str(t.name,60),text:txt(t.text,500),date:str(t.date,30),approved:!!t.approved}});
- b.accent=ids(ACC).indexOf(x.accent)>=0?x.accent:ACC[0][0];return b}
+ b.accent=ids(ACC).indexOf(x.accent)>=0?x.accent:ACC[0][0];
+ /* v166: website address + publish switch (trainer_profiles.slug / published) */
+ b.slug=String(x.slug==null?'':x.slug).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);b.published=!!x.published;return b}
 function load(){try{return norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){return blank()}}
 function has(){try{return!!localStorage.getItem(KEY)}catch(e){return false}}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -15188,6 +15193,8 @@ function validate(src){var p=norm(src),e={},ry=new Date().getFullYear();
  var l=src.links||{},a=vInsta(l.instagram),b=vWeb(l.website),c=vMail(l.email);if(a.e)e['links.instagram']=a.e;else p.links.instagram=a.v;if(b.e)e['links.website']=b.e;else p.links.website=b.v;if(c.e)e['links.email']=c.e;else p.links.email=c.v;
  (src.certs||[]).forEach(function(c0,i){var cn=p.certs[i];if(!cn)return;if(!cn.name)e['certs.'+i+'.name']=T('Add the certificate name, or remove this row.','Dodaj nazwę certyfikatu albo usuń ten wiersz.');if(c0.year!==''&&c0.year!=null&&!(+c0.year>=1950&&+c0.year<=ry))e['certs.'+i+'.year']=T('Year between 1950 and ','Rok od 1950 do ')+ry+'.'});
  (src.packages||[]).forEach(function(p0,i){var pk=p.packages[i];if(!pk)return;if(!pk.name)e['packages.'+i+'.name']=T('Add a package name, or remove this row.','Dodaj nazwę pakietu albo usuń ten wiersz.');if(p0.price!==''&&p0.price!=null&&!(+p0.price>=0&&+p0.price<=100000))e['packages.'+i+'.price']=T('Enter a price from 0 to 100,000, or leave it empty.','Wpisz cenę od 0 do 100 000 albo zostaw puste.')});
+ if(p.slug&&!/^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/.test(p.slug))e.slug=T('Use 3–40 letters, numbers or dashes, starting and ending with a letter or number.','Użyj 3–40 liter, cyfr lub myślników; na początku i na końcu litera lub cyfra.');
+ if(p.published&&!p.slug)e.slug=T('Choose a website address before publishing.','Przed publikacją wybierz adres strony.');
  return{ok:!Object.keys(e).length,errs:e,clean:p}}
 /* ---------- completeness ---------- */
 function checks(p){return[
@@ -15200,7 +15207,6 @@ function checks(p){return[
  ['where',T('Say where you coach','Napisz, gdzie prowadzisz treningi'),p.online||(p.inPerson&&!!p.location)],
  ['who',T('Choose who you coach','Wybierz, kogo trenujesz'),p.coaches.length>0],
  ['langs',T('Add languages','Dodaj języki'),(p.languages.length+p.languagesCustom.length)>0],
- ['pkgs',T('Add a package or price','Dodaj pakiet lub cenę'),p.packages.some(function(k){return k.name})],
  ['contact',T('Add a contact link','Dodaj link kontaktowy'),!!(p.links.instagram||p.links.website||p.links.email)],
  ['avail',T('Add your availability','Dodaj dostępność'),!!p.availability]]}
 function pctOf(p){var c=checks(p),d=c.filter(function(x){return x[2]}).length;return Math.round(d/c.length*100)}
@@ -15216,7 +15222,8 @@ function save(){var r=validate(ST.D||load());ST.errs=r.errs;if(!r.ok){rr();toast
  var p=r.clean;p.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){toast(T('Not saved — this device is out of storage. Try a smaller photo.','Nie zapisano — brak miejsca na urządzeniu. Spróbuj mniejszego zdjęcia.'));return false}
  ST.D=clone(p);ST.dirty=false;ST.errs={};
  /* signed-in trainers: the headline is also the short bio on the Community PT badge (existing trainer_profiles.bio, 120 chars) */
- if(isTr()){var hb=p.headline.slice(0,120),me_=me();CLOUD.S.sb.from('trainer_profiles').update({bio:hb||null}).eq('user_id',me_).then(function(x){if(x&&x.error)return;try{P().tp.bio=hb;if(window.PTSET&&PTSET[me_])PTSET[me_].bio=hb}catch(e){}},function(){})}
+ /* v166: signed-in trainers save the whole profile to their account (trainer_profiles + trainer-photos) */
+ if(isTr()&&window.V166){V166.push(p).then(function(ok){toast(ok?T('Trainer profile saved to your account ✓','Profil trenera zapisany na koncie ✓'):T('Saved on this device. Not saved to your account yet. Try again online.','Zapisano na urządzeniu. Jeszcze nie na koncie. Spróbuj ponownie online.'));rr()});rr();return true}
  toast(T('Trainer profile saved ✓','Profil trenera zapisany ✓'));rr();return true}
 function exportProfile(){var p=norm(has()?load():draft());return{schema:'atfitness.trainer_profile',v:VER,exportedAt:new Date().toISOString(),profile:p}}
 function importProfile(o){if(!o||typeof o!=='object')return false;var p=o.profile&&o.schema==='atfitness.trainer_profile'?o.profile:o;if(typeof p!=='object')return false;try{localStorage.setItem(KEY,JSON.stringify(norm(p)));ST.D=null;ST.dirty=false;return true}catch(e){return false}}
@@ -15275,7 +15282,8 @@ function vEdit(p){var h='<div class="tpf">';
  h+='<div class="tpc"><h3>'+T('Where you coach','Gdzie trenujesz')+'</h3><div class="tptog"><button type="button" class="tpchip'+(p.online?' on':'')+'" data-tpbool="online" aria-pressed="'+p.online+'">'+(p.online?'✓ ':'')+T('Online','Online')+'</button><button type="button" class="tpchip'+(p.inPerson?' on':'')+'" data-tpbool="inPerson" aria-pressed="'+p.inPerson+'">'+(p.inPerson?'✓ ':'')+T('In person','Na żywo')+'</button></div>'+
   lb('location',T('Location','Lokalizacja'),' <small>'+T('town or area, not your home address','miasto lub okolica, nie adres domowy')+'</small>')+inp('location',p.location,{max:LIM.location,ph:T('e.g. Dublin 8 · Flyefit Smithfield','np. Dublin 8 · Flyefit Smithfield')})+
   '<h4>'+T('Languages','Języki')+'</h4>'+chipSet('languages',LNG,p.languages)+custSet('languagesCustom',p.languagesCustom,T('Another language','Inny język'))+'</div>';
- h+='<div class="tpc"><h3>'+T('Packages and prices','Pakiety i ceny')+'</h3><p class="tpmu">'+T('Shown on your profile for information. Clients don’t pay through AT Fitness.','Widoczne na profilu tylko informacyjnie. Klienci nie płacą przez AT Fitness.')+'</p>'+p.packages.map(function(k,i){return'<div class="tpitem"><button type="button" class="sm dang tprm" data-tpprm="'+i+'" aria-label="'+T('Remove package','Usuń pakiet')+'">✕</button>'+lb('packages.'+i+'.name',T('Package name','Nazwa pakietu'))+inp('packages.'+i+'.name',k.name,{max:LIM.pkgName,ph:T('e.g. Online coaching','np. Coaching online')})+
+ /* v166: Packages are hidden in the app for now (saved data is kept) */
+ if(!PKG_HIDDEN)h+='<div class="tpc"><h3>'+T('Packages and prices','Pakiety i ceny')+'</h3><p class="tpmu">'+T('Shown on your profile for information. Clients don’t pay through AT Fitness.','Widoczne na profilu tylko informacyjnie. Klienci nie płacą przez AT Fitness.')+'</p>'+p.packages.map(function(k,i){return'<div class="tpitem"><button type="button" class="sm dang tprm" data-tpprm="'+i+'" aria-label="'+T('Remove package','Usuń pakiet')+'">✕</button>'+lb('packages.'+i+'.name',T('Package name','Nazwa pakietu'))+inp('packages.'+i+'.name',k.name,{max:LIM.pkgName,ph:T('e.g. Online coaching','np. Coaching online')})+
   '<div class="tpg3"><div>'+lb('packages.'+i+'.price',T('Price','Cena'))+inp('packages.'+i+'.price',k.price==null?'':k.price,{type:'number',im:'decimal',ph:'60'})+'</div><div><label for="tpf-packages-'+i+'-currency">'+T('Currency','Waluta')+'</label><select id="tpf-packages-'+i+'-currency" data-tpf="packages.'+i+'.currency">'+CUR.map(function(c){return'<option'+(c===k.currency?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div><div><label for="tpf-packages-'+i+'-per">'+T('Billing','Rozliczenie')+'</label><select id="tpf-packages-'+i+'-per" data-tpf="packages.'+i+'.per">'+PER.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===k.per?' selected':'')+'>'+E(pl()?x[2]:x[1])+'</option>'}).join('')+'</select></div></div>'+
   lb('packages.'+i+'.desc',T('What’s included','Co obejmuje'),' <small>'+T('optional','opcjonalnie')+'</small>')+inp('packages.'+i+'.desc',k.desc,{max:LIM.pkgDesc,ph:T('e.g. Custom plan, weekly check-in, chat support','np. Indywidualny plan, cotygodniowe podsumowanie, czat')})+'</div>'}).join('')+
   (p.packages.length<LIM.pkgs?'<button type="button" class="sm" data-tppadd="1" style="width:100%">+ '+T('Add package','Dodaj pakiet')+'</button>':'')+'</div>';
@@ -15294,7 +15302,7 @@ function card(p,o){o=o||{};var meta=[];if(p.years!=null)meta.push(p.years+' '+(p
  if(p.styles.length)h+='<h4>'+T('How I work','Jak pracuję')+'</h4>'+ch(p.styles.map(function(x){return lab(STY,x)}));
  if(la.length)h+='<h4>'+T('Languages','Języki')+'</h4>'+ch(la);
  var cs=p.certs.filter(function(c){return c.name});if(cs.length)h+='<h4>'+T('Certifications','Certyfikaty')+'</h4>'+cs.map(function(c){return'<div class="tpcert"><b>'+E(c.name)+'</b>'+(c.issuer||c.year?'<small>'+E([c.issuer,c.year].filter(Boolean).join(' · '))+'</small>':'')+'</div>'}).join('')+'<p class="tpdisc">'+T('Self-declared by the trainer. AT Fitness does not check qualifications.','Podane przez trenera. AT Fitness nie sprawdza kwalifikacji.')+'</p>';
- var pk=p.packages.filter(function(k){return k.name});if(pk.length)h+='<h4>'+T('Packages','Pakiety')+'</h4><div class="tppk">'+pk.map(function(k){return'<div class="tppkc"><b>'+E(k.name)+'</b><div class="pr">'+E(money(k.price,k.currency))+(k.price!=null?' <small>'+E(lab(PER,k.per))+'</small>':'')+'</div>'+(k.desc?'<p>'+E(k.desc)+'</p>':'')+'</div>'}).join('')+'</div><p class="tpmu" style="margin-top:6px;font-size:12px">'+T('Prices are set by the trainer. Payment is arranged directly with them, not through AT Fitness.','Ceny ustala trener. Płatność uzgadniasz bezpośrednio z nim, nie przez AT Fitness.')+'</p>';
+ var pk=PKG_HIDDEN?[]:p.packages.filter(function(k){return k.name});if(pk.length)h+='<h4>'+T('Packages','Pakiety')+'</h4><div class="tppk">'+pk.map(function(k){return'<div class="tppkc"><b>'+E(k.name)+'</b><div class="pr">'+E(money(k.price,k.currency))+(k.price!=null?' <small>'+E(lab(PER,k.per))+'</small>':'')+'</div>'+(k.desc?'<p>'+E(k.desc)+'</p>':'')+'</div>'}).join('')+'</div><p class="tpmu" style="margin-top:6px;font-size:12px">'+T('Prices are set by the trainer. Payment is arranged directly with them, not through AT Fitness.','Ceny ustala trener. Płatność uzgadniasz bezpośrednio z nim, nie przez AT Fitness.')+'</p>';
  if(p.availability)h+='<h4>'+T('Availability','Dostępność')+'</h4><p>'+E(p.availability)+'</p>';
  var L=[];if(p.links.instagram)L.push(['Instagram',p.links.instagram]);if(p.links.website)L.push([T('Website','Strona'),p.links.website]);if(p.links.email)L.push([T('Email','E-mail'),'mailto:'+p.links.email]);
  if(L.length)h+='<h4>'+T('Contact','Kontakt')+'</h4><div class="tplinks">'+L.map(function(x){return'<a href="'+E(x[1])+'" target="_blank" rel="noopener noreferrer">'+E(x[0])+'</a>'}).join('')+'</div>';
@@ -15311,7 +15319,7 @@ function studio(){var p=draft(),s=ST.sub;
 /* entry card body for the Coaching home (replaces the v110 one-line bio card; same data-cl id 'ptprof') */
 function entryBody(){var p=load();return'<div class="tpme" style="--tpa:'+p.accent+'">'+av(p)+'<div><b>'+E(p.displayName||T('Set up your trainer profile','Utwórz profil trenera'))+'</b><small>'+E(p.headline||T('Photo, bio, specialties, certifications and packages.','Zdjęcie, opis, specjalizacje, certyfikaty i pakiety.'))+'</small></div></div><button class="pri" data-tpgo="1" style="width:100%;margin-top:10px">'+T('Open trainer profile','Otwórz profil trenera')+' ›</button>'}
 function entrySub(){return has()?pctOf(load())+'% '+T('complete','uzupełnione'):T('Not set up yet','Jeszcze nie utworzony')}
-function open(sub){ST.sub=sub||ST.sub||'dash';if(typeof window.ptGo==='function')window.ptGo('tp');else{P().v='tp';tab='pt';render()}}
+function open(sub){if(isTr()&&window.V166){V166.go('profile');return}ST.sub=sub||ST.sub||'dash';if(typeof window.ptGo==='function')window.ptGo('tp');else{P().v='tp';tab='pt';render()}}
 /* ---------- render hook ---------- */
 var _r=window.rPT;window.rPT=function(){var el=document.getElementById('t-pt');if(el&&window.PT&&PT.v==='tp'){el.classList.remove('pttr');el.innerHTML=studio();try{var t=document.querySelector('#secbar .apptl');if(t)t.textContent=T('Trainer profile','Profil trenera')}catch(e){}return}
  var r=_r?_r.apply(this,arguments):undefined;try{if(el&&!el.querySelector('[data-tpgo]')){
@@ -15346,8 +15354,482 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  if(D.tpqa){var d=dash();if(!d.trainer)return;if(!d.clients.length)return toast(T('Add a client first — create an invite.','Najpierw dodaj klienta — utwórz zaproszenie.'));
   if(d.clients.length===1){var cid=d.clients[0].id;if(D.tpqa==='msg'){if(window.K9dm)K9dm(cid)}else window.ptGo('client',cid);return}
   toast(T('Pick a client below.','Wybierz klienta poniżej.'));var q=document.getElementById('tpq');if(q){q.scrollIntoView({block:'center'});q.focus()}return}},true);
-window.V164={KEY:KEY,version:VER,blank:blank,normalize:norm,load:load,validate:validate,checks:checks,completeness:pctOf,resizePhoto:resize,exportProfile:exportProfile,importProfile:importProfile,renderCard:card,entryBody:entryBody,entrySub:entrySub,open:open,state:ST,lists:{specialties:SPEC,styles:STY,coaches:WHO,languages:LNG,per:PER,currencies:CUR,accents:ACC},limits:LIM};
+window.V164={KEY:KEY,version:VER,blank:blank,normalize:norm,load:load,validate:validate,checks:checks,completeness:pctOf,resizePhoto:resize,exportProfile:exportProfile,importProfile:importProfile,renderCard:card,entryBody:entryBody,vEdit:function(p){return vEdit(p)},vPrev:function(p){return vPrev(p)},draft:function(){return draft()},has:has,av:av,ini:ini,isDirty:function(){return ST.dirty},setSaved:function(p){try{localStorage.setItem(KEY,JSON.stringify(norm(p)));ST.D=null;ST.dirty=false;ST.errs={}}catch(e){}},errOf:function(k){return err(k)},PKG_HIDDEN:PKG_HIDDEN,entrySub:entrySub,open:open,state:ST,lists:{specialties:SPEC,styles:STY,coaches:WHO,languages:LNG,per:PER,currencies:CUR,accents:ACC},limits:LIM};
 })();
 </script>
 
+<style>
+/* v166: Trainer dashboard (Trainerize-style workspace for trainer accounts) */
+body.tdxon>header{display:none}
+body.tdxon main.wrap{max-width:none;margin:0;padding:0}
+body.tdxon .toast{z-index:100}
+#t-pt.tdon{display:block;border:0;padding:0;margin:0;border-radius:0}
+#t-pt.tdon::before{display:none!important}
+.tdx{--tdw:256px;min-height:100vh;color:var(--tx)}
+.tdx *{box-sizing:border-box}
+.tdx .i{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tdside{position:fixed;left:0;top:0;bottom:0;width:var(--tdw);overflow-y:auto;padding:16px 12px;background:var(--card);border-right:1px solid var(--t3,rgba(127,127,127,.2));display:flex;flex-direction:column;z-index:20}
+.tdbrand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
+.tdbrand img{width:34px;height:34px;border-radius:9px;flex:0 0 34px}
+.tdbrand b{display:block;font-size:16px;letter-spacing:.04em;line-height:1.1}.tdbrand small{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--ac)}
+.tdgrp{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--mu);margin:14px 10px 6px;text-transform:uppercase}
+.tdnav{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;margin:1px 0;border:0;border-radius:10px;background:transparent;color:var(--tx);font-size:14px;font-weight:600;text-align:left;box-shadow:none;cursor:pointer;position:relative}
+.tdnav:hover{background:var(--t1)}
+.tdnav.on{background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--tx)}
+.tdnav.on .i{color:var(--ac)}
+.tdnav .t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdn{min-width:20px;height:20px;padding:0 6px;border-radius:99px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;flex:0 0 auto}
+.tdn.r{background:#ef4444}
+.tdsfoot{margin-top:auto;padding-top:14px}
+.tdme{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--t1);border:1px solid var(--t3)}
+.tdme .tdmt{min-width:0;flex:1}.tdme b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdme small{display:block;font-size:11px;color:var(--mu)}
+.tdback{width:100%;margin-top:8px;min-height:40px}
+.tdav{width:36px;height:36px;border-radius:50%;flex:0 0 36px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;object-fit:cover}
+.tdav.l{width:56px;height:56px;flex-basis:56px;font-size:19px}
+.tdmain{margin-left:var(--tdw);padding:24px 28px 40px;min-width:0}
+.tdin{max-width:1500px;margin:0 auto;min-width:0}
+.tdin.nar{max-width:880px}
+.tdtop{display:none}
+.tdtabs{display:none}
+.tdhead{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+.tdhead>div{flex:1 1 auto;min-width:0}
+.tdhead h1{margin:0;font-size:26px;line-height:1.2}
+.tdhead p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.tdhead .pri{min-height:44px;padding:0 18px}
+.tdtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tdtile{display:block;text-align:left;width:100%;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--t3);color:var(--tx);box-shadow:none;min-width:0;cursor:pointer;min-height:0}
+.tdtile small{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdtile b{display:block;font-size:30px;line-height:1.15;margin:6px 0 2px;font-weight:800}
+.tdtile b.r{color:#f87171}
+.tdtile span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tdgrid .s2{grid-column:span 2}
+.tdcard{background:var(--card);border:1px solid var(--t3);border-radius:16px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.tdcard>h3,.tdpart>h3{text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;line-height:1.3}
+.tdcard>h3 .lk{margin-left:auto;font-size:13px;font-weight:700;color:var(--ac);background:none;border:0;box-shadow:none;padding:4px 0;min-height:0;cursor:pointer}
+.tdcnt{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--tx)}
+.tdsub{color:var(--mu);font-size:13px;margin:-6px 0 10px}
+.tdrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--t2,rgba(127,127,127,.15));min-width:0}
+.tdrow:first-of-type{border-top:0}
+.tdrow>.tdrb{flex:1 1 auto;min-width:0}
+.tdrow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdrow small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdrow .sm{flex:0 0 auto;min-height:36px;padding:0 14px}
+button.tdrow{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--t2,rgba(127,127,127,.15));border-radius:0;box-shadow:none;color:var(--tx);cursor:pointer;min-height:56px}
+button.tdrow:first-of-type{border-top:0}
+.tdchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tdchip{display:inline-block;flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;background:var(--t1);border:1px solid var(--t3);color:var(--tx)}
+.tdchip.cw{background:color-mix(in srgb,#f87171 18%,transparent);border-color:color-mix(in srgb,#f87171 45%,transparent)}
+.tdchip.ci{background:color-mix(in srgb,#60a5fa 18%,transparent);border-color:color-mix(in srgb,#60a5fa 45%,transparent)}
+.tdchip.cm{background:color-mix(in srgb,#fbbf24 16%,transparent);border-color:color-mix(in srgb,#fbbf24 45%,transparent)}
+.tdempty{text-align:center;padding:18px 12px;color:var(--mu);font-size:14px;border:1px dashed var(--t3);border-radius:12px;line-height:1.45}
+.tdempty .pri,.tdempty button{margin-top:10px}
+.tdqa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tdqa button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 10px;font-size:13px;font-weight:700;text-align:left;white-space:normal;line-height:1.2}
+.tdqa button .i{width:18px;height:18px;flex-basis:18px;color:var(--ac)}
+.tdleg{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 6px;font-size:12px;color:var(--mu)}
+.tdleg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.tdchart{width:100%;height:auto;display:block}
+.tdseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--t1);border:1px solid var(--t3);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.tdseg::-webkit-scrollbar{display:none}
+.tdseg button{flex:1 0 auto;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--tx);font-weight:700;font-size:13px;padding:0 12px;white-space:nowrap;box-shadow:none}
+.tdseg button.on{background:var(--ac);color:#fff}
+.tdsrch{width:100%;margin:0 0 10px}
+.tdcl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tdcl>div{flex:1 1 200px;min-width:0}
+.tdcl h2{margin:0;font-size:20px;line-height:1.25}
+.tdcl small{display:block;color:var(--mu);font-size:13px}
+.tdacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tdacts button{flex:1 1 140px;min-height:44px}
+.tdnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tdnums span{padding:10px;border-radius:12px;background:var(--t1);border:1px solid var(--t3);font-size:12px;color:var(--mu);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tdnums b{display:block;font-size:19px;color:var(--tx);white-space:nowrap}
+.tdstack>*{margin-bottom:14px}
+.tdpart{background:var(--card);border:1px solid var(--t3);border-radius:16px;padding:16px;min-width:0}
+.tdpart .ptrow4{display:flex;gap:6px}.tdpart .ptrow4 select{flex:1;min-width:0}
+.tdsh{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--t2,rgba(127,127,127,.15));font-size:14px}
+.tdsh:first-of-type{border-top:0}.tdsh small{color:var(--mu);white-space:nowrap}
+.tdsh small.on{color:#34d399;font-weight:700}
+.tdck{border:1px solid var(--t3);border-radius:14px;padding:12px;margin:0 0 10px;background:var(--t1)}
+.tdck>b{display:block;font-size:14px}.tdck>small{display:block;color:var(--mu);font-size:12px;margin-bottom:6px}
+.tdans{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin:6px 0}
+.tdans span{font-size:12px;color:var(--mu);padding:6px 8px;border-radius:9px;background:var(--card)}.tdans b{display:block;color:var(--tx);font-size:14px}
+.tdck p{margin:6px 0;font-size:14px;line-height:1.4}
+.tdck textarea,.tdnote{width:100%;min-height:80px;background:var(--card2);color:var(--tx);border:1px solid var(--t3);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+.tdck .pri{margin-top:8px;width:100%;min-height:42px}
+.tdrep{font-size:13px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ac) 12%,transparent);margin-top:6px}
+.tdsoon{text-align:center;padding:34px 18px}
+.tdsoon .i{width:40px;height:40px;color:var(--ac);margin:0 auto 10px;display:block}
+.tdsoon h2{margin:0 0 6px;font-size:20px}.tdsoon p{color:var(--mu);margin:0 auto 6px;max-width:460px;line-height:1.5;font-size:14px}
+.tdpill{display:inline-block;font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px;border:1px solid var(--ac);color:var(--tx);background:color-mix(in srgb,var(--ac) 18%,transparent);margin-bottom:10px}
+.tdstars{color:#fbbf24;letter-spacing:2px;font-size:14px}
+.tdpub label{display:block;font-size:13px;font-weight:700;margin:4px 0}
+.tdslug{display:flex;align-items:center;border:1px solid var(--t3);border-radius:10px;background:var(--card2);overflow:hidden}
+.tdslug span{padding:0 0 0 10px;color:var(--mu);font-size:13px;white-space:nowrap}
+.tdslug input{flex:1;min-width:0;border:0!important;background:transparent!important;padding-left:2px}
+.tdsync{font-size:12px;color:var(--mu);margin:8px 0 0}
+.tdmore{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.tdmore>div{width:100%;max-height:82vh;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.tdmore h3{margin:4px 6px 8px;font-size:15px}
+.tdmore .tdgrp{margin:12px 8px 4px}
+/* laptop: 2 columns */
+@media(max-width:1359px){.tdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tdgrid .s2{grid-column:span 2}}
+/* small laptop / tablet: icon rail */
+@media(max-width:1180px){.tdx{--tdw:72px}.tdside{padding:14px 8px;align-items:center}.tdbrand{padding:2px 0 10px}.tdbrand span,.tdnav .t,.tdgrp,.tdme .tdmt{display:none}
+ .tdgrp{display:block;height:1px;margin:10px 8px;background:var(--t3);font-size:0;width:40px}
+ .tdnav{justify-content:center;width:48px;padding:0}.tdnav .tdn{position:absolute;top:2px;right:0;min-width:16px;height:16px;font-size:9px;padding:0 4px}
+ .tdme{padding:6px;justify-content:center;background:none;border:0}.tdback{width:48px;padding:0;font-size:0}.tdback .i{display:block;margin:0 auto}
+ .tdmain{padding:20px 20px 36px}.tdtiles{gap:10px}.tdtile{padding:12px}.tdtile b{font-size:26px}}
+/* phone: top bar + bottom tabs */
+@media(max-width:760px){.tdside{display:none}.tdmain{margin-left:0;padding:12px 14px calc(84px + env(safe-area-inset-bottom))}
+ .tdtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--t3)}
+ .tdtop img{width:30px;height:30px;border-radius:8px}.tdtop b{flex:1 1 auto;font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdtop .sm{min-height:38px;padding:0 12px;flex:0 0 auto}
+ .tdtabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--t3);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .tdtabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:4px 0;border:0;background:none;box-shadow:none;color:var(--mu);font-size:11px;font-weight:700;position:relative}
+ .tdtabs button span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tdtabs button.on{color:var(--tx)}.tdtabs button.on .i{color:var(--ac)}
+ .tdtabs .tdn{position:absolute;top:0;left:calc(50% + 4px);min-width:16px;height:16px;font-size:9px;padding:0 4px}
+ .tdhead{margin-bottom:12px}.tdhead h1{font-size:22px}.tdhead .pri{display:none}
+ .tdtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tdtiles .tdtile:last-child{grid-column:span 2}
+ .tdtile b{font-size:26px}
+ .tdgrid{grid-template-columns:minmax(0,1fr)}.tdgrid .s2{grid-column:auto}
+ .tdnums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tdcard,.tdpart{padding:14px}
+ .tdmore .tdnav{justify-content:flex-start;width:100%;padding:0 10px}.tdmore .tdnav .t{display:block}.tdmore .tdnav .tdn{position:static;min-width:20px;height:20px;font-size:11px}
+ .tdmore .tdgrp{display:block;height:auto;width:auto;background:none;font-size:10px;margin:12px 8px 4px}.tdmore .tdback{width:100%;font-size:14px;padding:0 12px}}
+</style>
+<script>
+/* v166: Trainer dashboard — Trainerize-style workspace for trainer accounts.
+   Left panel (PC), icon rail (small laptop), bottom tabs + More sheet (phone). Real data only:
+   trainer_links / client_shares / trainer_assignments / trainer_invites (v109 PT state), trainer_checkins,
+   trainer_reviews, conversations + messages (v87). Trainer profile saved to trainer_profiles + trainer-photos.
+   Private client notes: localStorage tt_trainer_notes_v1 (this device + own backup only). No new tables. */
+(function(){
+function pl(){return typeof LANG!=='undefined'&&LANG==='pl'}
+function T(en,p){return pl()?p:en}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function on(){try{return!!(window.CLOUD&&CLOUD.S&&CLOUD.S.user&&CLOUD.S.sb)}catch(e){return false}}
+function me(){return on()?CLOUD.S.user.id:null}
+function sb(){return CLOUD.S.sb}
+function P(){return window.PT||{}}
+function X(){return window.PTX||{}}
+function isTr(){var p=P();return!!(on()&&p.tp&&p.tp.active&&window.PTX)}
+function pln(n,one,few,many){if(!pl())return n===1?one:few;var a=n%10,b=n%100;return n===1?one:(a>=2&&a<=4&&(b<12||b>14))?few:many}
+var I={
+dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/>',
+check:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+prog:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+food:'<path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 11v10M17 21V3c-2.2 1.2-3.2 3.6-3.2 7.5H17"/>',
+habit:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.4 2.4 5-5"/>',
+rep:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"/>',
+card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.6 14H3.5a2 2 0 0 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.6V3.5a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.4 10h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1 1z"/>',
+more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+clip:'<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+dots:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>'
+};
+function ic(k){return'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(I[k]||'')+'</svg>'}
+var NK='tt_trainer_notes_v1';
+var TD={sec:'dash',cid:null,ct:'ov',more:false,q:'',f:'all',mf:'all',cf:'todo',rf:'new',ck:[],rv:[],cv:[],ur:{},urc:0,ld:0,busy:0,rec:null,sync:null,ok:{}};
+function navL(){/* rebuilt each render so the language is always current */
+ return[[T('Coaching','Prowadzenie'),[['dash','dash',T('Dashboard','Pulpit')],['clients','clients',T('Clients','Klienci')],['msg','msg',T('Messages','Wiadomości')],['check','check',T('Check-ins','Check-iny')],['cal','cal',T('Calendar','Kalendarz')]]],
+ [T('Build','Tworzenie'),[['prog','prog',T('Programs','Programy')],['food','food',T('Meal plans','Plany posiłków')],['habit','habit',T('Habits','Nawyki')]]],
+ [T('Insights','Analizy'),[['rep','rep',T('Progress & reports','Postępy i raporty')],['star','rev',T('Reviews','Opinie')]]],
+ [T('Business','Firma'),[['globe','profile',T('Public profile','Profil publiczny')],['set','set',T('Settings & invites','Ustawienia i zaproszenia')]]]]}
+function secName(s){if(s==='client')return T('Client','Klient');var L=navL();for(var i=0;i<L.length;i++)for(var j=0;j<L[i][1].length;j++)if(L[i][1][j][1]===s)return L[i][1][j][2];return T('Dashboard','Pulpit')}
+/* ---------- helpers ---------- */
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dd(a,b){return Math.round((Date.parse(a+'T12:00:00')-Date.parse(b+'T12:00:00'))/864e5)}
+function addD(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+function ago(d){if(!d)return T('never','nigdy');var x=dd(today(),String(d).slice(0,10));return x<=0?T('today','dzisiaj'):x===1?T('yesterday','wczoraj'):x+' '+T('days ago','dni temu')}
+function fD(d,o){try{return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString(pl()?'pl-PL':'en-IE',o||{day:'numeric',month:'short'})}catch(e){return String(d)}}
+function pct(v){return v==null?'–':Math.round(v)+'%'}
+var COL=['#a855f7','#ec4899','#f97316','#22c55e','#3b82f6','#14b8a6','#eab308','#ef4444'];
+function colOf(id){var h=0;String(id).split('').forEach(function(c){h=(h*31+c.charCodeAt(0))>>>0});return COL[h%COL.length]}
+function ini(n){n=String(n||'').trim();if(!n)return'?';var w=n.split(/\s+/);return((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function nm(id){return X().nm?X().nm(id):T('Member','Użytkownik')}
+function un(id){return X().un?X().un(id):''}
+function avatar(id,cls){var p=(P().pr||{})[id]||{},n=nm(id);if(p.avatar_url&&/^https:\/\//.test(p.avatar_url))return'<img class="tdav'+(cls?' '+cls:'')+'" src="'+E(p.avatar_url)+'" alt="">';return'<span class="tdav'+(cls?' '+cls:'')+'" style="background:'+colOf(id)+'" aria-hidden="true">'+E(ini(n))+'</span>'}
+function clients(){return X().myClients?X().myClients():[]}
+function linkOf(cid){return clients().filter(function(l){return l.client_id===cid})[0]||null}
+function met(cid){try{return X().met(cid)||{}}catch(e){return{}}}
+function otherOf(c){var u=me();return c.user_a===u?c.user_b:c.user_a}
+function unreadFrom(id){var n=0;TD.cv.forEach(function(c){if(otherOf(c)===id)n+=TD.ur[c.id]||0});return n}
+function pendCk(cid){return TD.ck.filter(function(c){return!c.replied_at&&(!cid||c.client_id===cid)&&linkOf(c.client_id)})}
+function notes(){try{return JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(e){return{}}}
+function myName(){var p=window.V164?V164.load():null;var n=(p&&p.displayName)||'';if(!n){var pr=(P().pr||{})[me()]||{};n=pr.display_name||pr.username||''}return n}
+/* ---------- data (real cloud state only) ---------- */
+function load(force){if(!isTr())return Promise.resolve();if(TD.busy)return TD.busy;if(!force&&Date.now()-TD.ld<60e3)return Promise.resolve();var u=me();
+ var q=function(p){return Promise.resolve(p).then(function(r){return r||{}},function(){return{}})};
+ TD.busy=Promise.all([q(sb().from('trainer_checkins').select('*').eq('trainer_id',u).order('created_at',{ascending:false}).limit(200)),
+  q(sb().from('trainer_reviews').select('*').eq('trainer_id',u).order('created_at',{ascending:false}).limit(100)),
+  q(sb().from('conversations').select('id,user_a,user_b,last_message_at').order('last_message_at',{ascending:false}).limit(100)),
+  q(sb().from('messages').select('id,conversation_id,sender_id,created_at').is('read_at',null).neq('sender_id',u).limit(500))]).then(function(R){
+  TD.ok={ck:!R[0].error,rv:!R[1].error,cv:!R[2].error};TD.ck=R[0].data||[];TD.rv=R[1].data||[];TD.cv=(R[2].data||[]).filter(function(c){return c.user_a===u||c.user_b===u});
+  var ur={},n=0;(R[3].data||[]).forEach(function(m){ur[m.conversation_id]=(ur[m.conversation_id]||0)+1;n++});TD.ur=ur;TD.urc=n;
+  var pr=P().pr||{},need={};TD.cv.forEach(function(c){var o=otherOf(c);if(o&&!pr[o])need[o]=1});TD.ck.concat(TD.rv).forEach(function(c){if(c.client_id&&!pr[c.client_id])need[c.client_id]=1});var L=Object.keys(need);
+  return L.length?q(sb().from('profiles').select('id,username,display_name,avatar_url').in('id',L.slice(0,200))).then(function(r){(r.data||[]).forEach(function(p){pr[p.id]=p})}):null
+ }).then(function(){TD.ld=Date.now();TD.busy=0;if(active())rr()},function(){TD.ld=Date.now();TD.busy=0});return TD.busy}
+/* ---------- trainer profile <-> trainer_profiles (v165 columns) ---------- */
+function toRow(p){return{display_name:p.displayName||null,brand:p.brand||null,headline:p.headline||null,bio:(p.headline||'').slice(0,120)||null,bio_long:p.bio||null,
+ specialties:p.specialties||[],specialties_custom:p.specialtiesCustom||[],years:p.years==null?null:p.years,
+ certs:(p.certs||[]).filter(function(c){return c.name}).map(function(c){return{name:c.name,issuer:c.issuer||'',year:c.year==null?null:c.year}}),
+ online:!!p.online,in_person:!!p.inPerson,location:p.location||null,languages:p.languages||[],languages_custom:p.languagesCustom||[],styles:p.styles||[],coaches:p.coaches||[],
+ links:{instagram:(p.links||{}).instagram||'',website:(p.links||{}).website||'',email:(p.links||{}).email||''},availability:p.availability||null,accent:p.accent||null,
+ slug:p.slug||null,published:!!(p.published&&p.slug)}}
+var RK=['display_name','brand','headline','bio_long','specialties','specialties_custom','years','certs','online','in_person','location','languages','languages_custom','styles','coaches','links','availability','accent','slug','published'];
+function stab(v){if(Array.isArray(v))return'['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return'{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v==null||v===''?null:v)}
+function sig(r,photo){var o={};RK.forEach(function(k){var v=r[k];if(k==='certs'&&Array.isArray(v))v=v.map(function(c){return{name:c.name||'',issuer:c.issuer||'',year:c.year==null?null:c.year}});if(k==='links'){v=v||{};v={instagram:v.instagram||'',website:v.website||'',email:v.email||''}}o[k]=v});o.photo=!!photo;return stab(o)}
+function fromRow(r,L){return{v:1,updatedAt:r.updated_at||new Date().toISOString(),photo:L.photo,displayName:r.display_name||'',brand:r.brand||'',headline:r.headline||r.bio||'',bio:r.bio_long||'',
+ specialties:r.specialties||[],specialtiesCustom:r.specialties_custom||[],years:r.years,certs:r.certs||[],online:!!r.online,inPerson:!!r.in_person,location:r.location||'',languages:r.languages||[],languagesCustom:r.languages_custom||[],
+ styles:r.styles||[],coaches:r.coaches||[],links:r.links||{},packages:L.packages||[],availability:r.availability||'',testimonials:L.testimonials||[],accent:r.accent||L.accent,slug:r.slug||'',published:!!r.published}}
+function blobOf(d){return fetch(d).then(function(r){return r.blob()})}
+var lastPh=null;
+function push(p){if(!isTr())return Promise.resolve(false);var u=me(),path=u+'/profile.jpg',tp=P().tp||{},prev=tp.photo_path||null;
+ var ph=!p.photo?Promise.resolve(null):(p.photo===lastPh&&prev?Promise.resolve(prev):blobOf(p.photo).then(function(b){return sb().storage.from('trainer-photos').upload(path,b,{upsert:true,contentType:'image/jpeg',cacheControl:'60'})}).then(function(r){if(r&&r.error)throw r.error;lastPh=p.photo;return path}));
+ return ph.then(function(pp){var row=toRow(p);row.photo_path=p.photo?pp:null;
+  return sb().from('trainer_profiles').update(row).eq('user_id',u).select().maybeSingle().then(function(r){
+   if(r.error){var m=String(r.error.message||'')+' '+(r.error.code||'');TD.sync={at:Date.now(),ok:false,err:/23505|duplicate|slug_uq/i.test(m)?'slug':'x'};if(TD.sync.err==='slug')setTimeout(function(){toast(T('That website address is taken. Try another one.','Ten adres strony jest zajęty. Wybierz inny.'))},1900);return false}
+   if(r.data)Object.assign(tp,r.data);else Object.assign(tp,row);try{if(window.PTSET&&PTSET[u])PTSET[u].bio=row.bio||''}catch(e){}
+   if(!p.photo&&prev)try{sb().storage.from('trainer-photos').remove([prev]).then(function(){},function(){})}catch(e){}
+   TD.sync={at:Date.now(),ok:true};return true})}).catch(function(){TD.sync={at:Date.now(),ok:false,err:'x'};return false})}
+function pull(r,L){var o=fromRow(r,L);var done=function(){if(window.V164)V164.setSaved(o);TD.sync={at:Date.now(),ok:true,pulled:1};if(active())rr()};
+ if(!r.photo_path){o.photo=null;return done()}
+ var url='';try{url=sb().storage.from('trainer-photos').getPublicUrl(r.photo_path).data.publicUrl}catch(e){}
+ if(!url||!/^https?:/.test(url)||!window.V164)return done();
+ fetch(url+(url.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(r.updated_at||'')).then(function(x){if(!x.ok)throw 0;return x.blob()}).then(function(b){return V164.resizePhoto(b)}).then(function(d){o.photo=d;lastPh=d;done()},function(){done()})}
+function reconcile(){var u=me();if(!isTr()||!P().ld||TD.rec===u||!window.V164)return;TD.rec=u;var r=P().tp,has=V164.has(),L=V164.load();
+ var rs=sig(r,r.photo_path),ls=sig(toRow(L),L.photo);if(has&&rs===ls){TD.sync={at:Date.now(),ok:true};return}
+ var rt=Date.parse(r.updated_at||0)||0,lt=Date.parse(L.updatedAt||0)||0;
+ if(r.display_name&&(!has||rt>lt)){if(!V164.isDirty())pull(r,L);return}
+ if(has&&L.displayName)push(L).then(function(){if(active())rr()})}
+/* ---------- needs-attention rules (from what each client shares) ---------- */
+function reasons(l){var cid=l.client_id,m=met(cid),R=[],sh=l.share||{};
+ if(sh.train||sh.diet){var d=m.last?dd(today(),m.last):null;if(d==null)R.push(['log',T('Nothing logged yet','Jeszcze nic nie zapisano'),'cw']);else if(d>=4)R.push(['log',T('No logging ','Brak wpisów od ')+d+' '+T('days','dni'),'cw'])}
+ var u=unreadFrom(cid);if(u)R.push(['msg',u+' '+T('unread','nieprzeczyt.'),'ci']);
+ if(pendCk(cid).length)R.push(['ck',T('Check-in to review','Check-in do przejrzenia'),'ci']);
+ if(m.diet!=null&&m.dlog>=3&&m.diet<50)R.push(['diet',T('Calories off target','Kalorie poza celem'),'cm']);
+ var old=(P().asg||[]).filter(function(a){return a.trainer_id===me()&&a.client_id===cid&&a.status==='sent'&&dd(today(),String(a.created_at).slice(0,10))>=3});if(old.length)R.push(['plan',T('Plan not accepted yet','Plan jeszcze nieprzyjęty'),'cm']);
+ return R}
+function attn(){return clients().map(function(l){return{l:l,r:reasons(l)}}).filter(function(x){return x.r.length})}
+function actBtn(x){var cid=x.l.client_id,k=x.r[0][0];
+ if(k==='msg')return'<button class="sm" data-tddm="'+E(cid)+'">'+T('Reply','Odpisz')+'</button>';
+ if(k==='ck')return'<button class="sm" data-tdsec="check">'+T('Review','Przejrzyj')+'</button>';
+ if(k==='log')return'<button class="sm" data-tddm="'+E(cid)+'">'+T('Nudge','Napisz')+'</button>';
+ return'<button class="sm" data-tdcl="'+E(cid)+'">'+T('Open','Otwórz')+'</button>'}
+function chips(R){return'<div class="tdchips">'+R.map(function(r){return'<span class="tdchip '+r[2]+'">'+E(r[1])+'</span>'}).join('')+'</div>'}
+function avgAdh(){var v=clients().map(function(l){return met(l.client_id).adh}).filter(function(x){return x!=null});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:null}
+/* ---------- 12-week compliance (workouts vs weekly target, nutrition days on target, check-ins sent) ---------- */
+function monday(d){var x=new Date(d+'T12:00:00'),w=(x.getDay()+6)%7;return addD(d,-w)}
+function weeks(){var m=monday(today()),W=[];for(var i=11;i>=0;i--)W.push(addD(m,-7*i));return W}
+function series(){var W=weeks(),S={tr:[],di:[],ck:[]},sh=P().sh||{},L=clients(),t=today();
+ W.forEach(function(ws,wi){var we=addD(ws,6),span=wi===11?Math.max(1,dd(t,ws)+1):7,a=[],b=[],c=[];
+  L.forEach(function(l){var s=sh[l.client_id]||{},since=String(l.created_at||'').slice(0,10);if(since&&we<since)return;
+   var tr=s.train&&s.train.data;if(tr&&tr.days){var n=tr.days.filter(function(x){return x.d>=ws&&x.d<=we}).length,tgt=(tr.wkT||3)*(span/7);a.push(Math.min(100,n/Math.max(1,tgt)*100))}
+   var di=s.diet&&s.diet.data;if(di&&di.days){var ok=di.days.filter(function(x){return x.d>=ws&&x.d<=we&&x.tk&&Math.abs(x.kcal-x.tk)<=x.tk*0.1}).length;b.push(Math.min(100,ok/span*100))}
+   if(TD.ck.some(function(k){return k.client_id===l.client_id})&&wi<11)c.push(TD.ck.some(function(k){return k.client_id===l.client_id&&k.week_of>=ws&&k.week_of<=we})?100:0)});
+  var av=function(x){return x.length?x.reduce(function(p,q){return p+q},0)/x.length:null};S.tr.push(av(a));S.di.push(av(b));S.ck.push(av(c))});
+ return{W:W,S:S}}
+function chartW(){var w=innerWidth,side=w<=760?0:w<=1180?72:256,pad=w<=760?28:w<=1180?40:56,cw=Math.min(1500,w-side-pad),cc=w>=1360?(cw-28)/3*2+14:cw;return Math.max(280,Math.min(1100,Math.round(cc-32)))}
+function chart(){var D=series(),W=chartW(),H=W<500?170:210,P0=30,cols={tr:'#c084fc',di:'#34d399',ck:'#60a5fa'},lab={tr:T('Workouts','Treningi'),di:T('Nutrition','Żywienie'),ck:T('Check-ins','Check-iny')};
+ var keys=['tr','di','ck'].filter(function(k){return D.S[k].some(function(v){return v!=null})});if(!keys.length)return null;
+ var x=function(i){return P0+6+i*(W-P0-16)/11},y=function(v){return 10+(100-v)/100*(H-34)},g='';
+ [0,25,50,75,100].forEach(function(v){g+='<line x1="'+P0+'" x2="'+(W-6)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(P0-6)+'" y="'+(y(v)+4)+'" fill="currentColor" fill-opacity=".55" font-size="11" text-anchor="end">'+v+'</text>'});
+ var st=W<420?4:W<700?3:2;D.W.forEach(function(w,i){if(i%st===0)g+='<text x="'+x(i)+'" y="'+(H-6)+'" fill="currentColor" fill-opacity=".55" font-size="11" text-anchor="middle">'+E(fD(w))+'</text>'});
+ keys.forEach(function(k){var seg=[],cur=[];D.S[k].forEach(function(v,i){if(v==null){if(cur.length)seg.push(cur);cur=[]}else cur.push(x(i).toFixed(1)+','+y(v).toFixed(1))});if(cur.length)seg.push(cur);
+  seg.forEach(function(s){g+=s.length>1?'<polyline points="'+s.join(' ')+'" fill="none" stroke="'+cols[k]+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>':'<circle cx="'+s[0].split(',')[0]+'" cy="'+s[0].split(',')[1]+'" r="3" fill="'+cols[k]+'"/>'})});
+ return'<div class="tdleg">'+keys.map(function(k){return'<span><i style="background:'+cols[k]+'"></i>'+lab[k]+'</span>'}).join('')+'</div><svg class="tdchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(T('Client compliance, last 12 weeks','Realizacja planu przez klientów, ostatnie 12 tygodni'))+'">'+g+'</svg>'}
+/* ---------- recent activity (from what clients share) ---------- */
+function activity(){var A=[],sh=P().sh||{};clients().forEach(function(l){var s=sh[l.client_id]||{},cid=l.client_id;
+ var tr=s.train&&s.train.data;if(tr&&tr.days)tr.days.slice(-3).forEach(function(x){A.push({d:x.d,cid:cid,t:x.sets?T('Logged a workout · ','Zapisał(a) trening · ')+x.sets+' '+T('sets','serii'):T('Logged cardio','Zapisał(a) cardio')})});
+ var we=s.weight&&s.weight.data;if(we&&we.days&&we.days.length){var w=we.days[we.days.length-1];A.push({d:w.d,cid:cid,t:T('Weighed in · ','Ważenie · ')+w.w+' kg'})}});
+ TD.ck.slice(0,10).forEach(function(c){if(linkOf(c.client_id))A.push({d:String(c.created_at).slice(0,10),cid:c.client_id,t:T('Sent a check-in','Wysłał(a) check-in')})});
+ return A.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0}).slice(0,6)}
+/* ---------- view pieces ---------- */
+function card(title,body,o){o=o||{};return'<section class="tdcard'+(o.cls?' '+o.cls:'')+'"'+(o.id?' id="'+o.id+'"':'')+'><h3>'+title+(o.cnt?' <span class="tdcnt">'+o.cnt+'</span>':'')+(o.lk?'<button class="lk" data-tdsec="'+o.lk[0]+'">'+o.lk[1]+'</button>':'')+'</h3>'+body+'</section>'}
+function tile(sec,label,val,sub,red){return'<button class="tdtile" data-tdsec="'+sec+'"><small>'+E(label)+'</small><b'+(red?' class="r"':'')+'>'+E(val)+'</b><span>'+E(sub)+'</span></button>'}
+function head(t,sub,btn){return'<div class="tdhead"><div><h1>'+E(t)+'</h1>'+(sub?'<p>'+E(sub)+'</p>':'')+'</div>'+(btn||'')+'</div>'}
+function invBtn(){return'<button class="pri" data-tdsec="set">'+T('Invite client','Zaproś klienta')+'</button>'}
+function noClients(){return'<div class="tdempty">'+T('No clients yet. Invite your first client. They choose what to share with you and can stop any time.','Nie masz jeszcze klientów. Zaproś pierwszego klienta. To on decyduje, co Ci udostępnia, i może to w każdej chwili zakończyć.')+'</div>'}
+function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return'<span class="tdstars" aria-label="'+n+'/5">'+s+'</span>'}
+function vDash(){var L=clients(),A=attn(),ck=pendCk(),av=avgAdh(),h=new Date().getHours(),n=myName().split(/\s+/)[0],inv=(P().inv||[]).filter(function(i){return i.trainer_id===me()}).length;
+ var g=h<12?T('Good morning','Dzień dobry'):h<18?T('Good afternoon','Dzień dobry'):T('Good evening','Dobry wieczór');
+ var urConv=TD.cv.filter(function(c){return TD.ur[c.id]}).length,oldest=ck.length?ck.reduce(function(a,b){return a.created_at<b.created_at?a:b}).created_at:null;
+ var o=head(g+(n?', '+n:''),fD(today(),{weekday:'long',day:'numeric',month:'long'})+' · '+L.length+' '+pln(L.length,T('active client','aktywny klient'),T('active clients','aktywnych klientów'),'aktywnych klientów'));
+ o+='<div class="tdtiles">'+tile('clients',T('Active clients','Aktywni klienci'),L.length,inv?inv+' '+pln(inv,T('open invite','otwarte zaproszenie'),T('open invites','otwarte zaproszenia'),'otwartych zaproszeń'):T('Invite to add more','Zaproś kolejnych'))+
+  tile('clients',T('Need attention','Wymaga uwagi'),A.length,L.length?T('of ','z ')+L.length+' '+pln(L.length,T('client','klienta'),T('clients','klientów'),'klientów'):T('No clients yet','Brak klientów'),A.length>0)+
+  tile('check',T('Check-ins to review','Check-iny do przejrzenia'),ck.length,oldest?T('oldest ','najstarszy ')+ago(oldest):T('All caught up','Wszystko przejrzane'))+
+  tile('msg',T('Unread messages','Nowe wiadomości'),TD.urc,urConv?T('in ','w ')+urConv+' '+pln(urConv,T('chat','rozmowie'),T('chats','rozmowach'),'rozmowach'):T('Inbox clear','Brak nowych'))+
+  tile('rep',T('Avg compliance','Średnia realizacja'),pct(av),av==null?T('Shows when clients share','Pojawi się po udostępnieniu'):T('Last 4 weeks','Ostatnie 4 tygodnie'))+'</div>';
+ var at=!L.length?noClients():A.length?A.slice(0,6).map(function(x){var cid=x.l.client_id;return'<div class="tdrow">'+avatar(cid)+'<div class="tdrb"><b>'+E(nm(cid))+'</b>'+chips(x.r)+'</div>'+actBtn(x)+'</div>'}).join(''):'<div class="tdempty">'+T('Everyone is on track. Nothing needs you right now.','Wszyscy są na dobrej drodze. Teraz nic nie wymaga Twojej uwagi.')+'</div>';
+ var cq=ck.slice().sort(function(a,b){return a.created_at<b.created_at?-1:1}).slice(0,4);
+ var ckh=cq.length?cq.map(function(c){return'<div class="tdrow">'+avatar(c.client_id)+'<div class="tdrb"><b>'+E(nm(c.client_id))+'</b><small>'+T('Week of ','Tydzień od ')+E(fD(c.week_of))+' · '+E(ago(c.created_at))+'</small></div><button class="sm" data-tdsec="check">'+T('Review','Przejrzyj')+'</button></div>'}).join(''):'<div class="tdempty">'+T('No check-ins waiting.','Brak check-inów do przejrzenia.')+'</div>';
+ var qa='<div class="tdqa"><button data-tdsec="set">'+ic('plus')+T('Invite client','Zaproś klienta')+'</button><button data-tdsec="msg">'+ic('msg')+T('Messages','Wiadomości')+'</button><button data-tdsec="clients">'+ic('prog')+T('Assign a plan','Przypisz plan')+'</button><button data-tdsec="profile">'+ic('globe')+T('Edit profile','Edytuj profil')+'</button></div>';
+ var ch=chart();
+ var pend=TD.rv.filter(function(r){return!r.approved});
+ var rvh=pend.length?pend.slice(0,2).map(function(r){return'<div class="tdrow"><div class="tdrb">'+stars(r.rating)+'<small>'+E((r.body||'').slice(0,90))+'</small><small>'+E(r.show_name||nm(r.client_id))+' · '+E(ago(r.created_at))+'</small></div></div>'}).join(''):'<div class="tdempty">'+T('No new reviews.','Brak nowych opinii.')+'</div>';
+ var ac=activity();var ach=ac.length?ac.map(function(a){return'<div class="tdrow">'+avatar(a.cid)+'<div class="tdrb"><b>'+E(nm(a.cid))+'</b><small>'+E(a.t)+' · '+E(ago(a.d))+'</small></div></div>'}).join(''):'<div class="tdempty">'+T('Client activity shows here when clients share training, diet or weight with you.','Aktywność klientów pojawi się tutaj, gdy udostępnią Ci trening, dietę lub wagę.')+'</div>';
+ o+='<div class="tdgrid">'+card(T('Needs attention','Wymaga uwagi'),at,{cnt:A.length,lk:L.length?['clients',T('All clients','Wszyscy klienci')]:null})+
+  card(T('Check-ins to review','Check-iny do przejrzenia'),ckh,{cnt:ck.length,lk:['check',T('Open queue','Otwórz kolejkę')]})+
+  card(T('Quick actions','Szybkie akcje'),qa)+
+  card(T('Client compliance','Realizacja planu przez klientów')+' <small class="mu" style="font-weight:600">'+T('last 12 weeks','ostatnie 12 tygodni')+'</small>',ch||'<div class="tdempty">'+T('The chart fills in as clients share training and diet with you.','Wykres wypełni się, gdy klienci udostępnią Ci trening i dietę.')+'</div>',{cls:'s2'})+
+  card(T('New reviews','Nowe opinie'),rvh,{cnt:pend.length,lk:['rev',T('All','Wszystkie')]})+
+  card(T('Recent activity','Ostatnia aktywność'),ach,{cls:'s2'})+'</div>';
+ return o}
+/* ---------- clients ---------- */
+function shareSum(l){var s=l.share||{},A=X().areas?X().areas():[],k=A.filter(function(a){return s[a[0]]});return k.length?T('Shares: ','Udostępnia: ')+k.map(function(a){return areaName(a[0])}).join(', '):T('Shares nothing yet','Jeszcze nic nie udostępnia')}
+function areaName(k){return({train:T('Training','Trening'),diet:T('Diet','Dieta'),weight:T('Weight & progress','Waga i postępy'),month:T('Monthly score','Wynik miesięczny'),her_cycle:T('Cycle','Cykl'),her_preg:T('Pregnancy / postpartum','Ciąża / po porodzie'),her_cond:T('Endo / PCOS','Endo / PCOS')})[k]||k}
+function vClients(){var L=clients(),A=attn(),ids={};A.forEach(function(x){ids[x.l.client_id]=x.r});var f=TD.f==='attn'?L.filter(function(l){return ids[l.client_id]}):L;
+ var o=head(T('Clients','Klienci'),L.length+' '+pln(L.length,T('client','klient'),T('clients','klientów'),'klientów')+' · '+A.length+' '+T('need attention','wymaga uwagi'),invBtn());
+ if(!L.length)return o+noClients();
+ o+='<div class="tdseg" role="tablist"><button role="tab" data-tdf="all" class="'+(TD.f!=='attn'?'on':'')+'" aria-selected="'+(TD.f!=='attn')+'">'+T('All','Wszyscy')+' · '+L.length+'</button><button role="tab" data-tdf="attn" class="'+(TD.f==='attn'?'on':'')+'" aria-selected="'+(TD.f==='attn')+'">'+T('Needs attention','Wymaga uwagi')+' · '+A.length+'</button></div>';
+ o+='<input id="tdq" class="tdsrch" type="search" placeholder="'+E(T('Search clients','Szukaj klientów'))+'" aria-label="'+E(T('Search clients','Szukaj klientów'))+'" value="'+E(TD.q)+'">';
+ var q=TD.q.toLowerCase().trim();
+ o+='<div class="tdcard" id="tdcls">'+(f.length?f.map(function(l){var cid=l.client_id,m=met(cid),key=(nm(cid)+' '+un(cid)).toLowerCase();return'<button class="tdrow" data-tdcl="'+E(cid)+'" data-tdname="'+E(key)+'"'+(q&&key.indexOf(q)<0?' hidden':'')+'>'+avatar(cid)+'<div class="tdrb"><b>'+E(nm(cid))+'</b><small>'+T('Last active ','Ostatnio aktywny ')+E(ago(m.last))+' · '+T('adherence ','realizacja ')+pct(m.adh)+'</small>'+(ids[cid]?chips(ids[cid]):'')+'</div><span aria-hidden="true">›</span></button>'}).join('')+'<div class="tdempty" id="tdqnone" hidden>'+T('No clients match.','Brak pasujących klientów.')+'</div>':'<div class="tdempty">'+T('Nobody needs attention right now.','Teraz nikt nie wymaga uwagi.')+'</div>')+'</div>';
+ return o}
+function spark(D){if(!D.length)return'';var W=300,H=70,v=D.map(function(x){return x.w}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),r=mx-mn||1;var pts=D.map(function(x,i){return(D.length===1?W/2:i/(D.length-1)*W).toFixed(1)+','+(H-6-(x.w-mn)/r*(H-12)).toFixed(1)}).join(' ');return'<svg class="tdchart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:70px" role="img" aria-label="'+E(T('Weight trend','Trend wagi'))+'"><polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'}
+function locked(){return'<div class="tdempty">🔒 '+T('Not shared by this client.','Klient tego nie udostępnia.')+'</div>'}
+function part(t,b,sub){return'<div class="tdpart"><h3>'+t+'</h3>'+(sub?'<p class="tdsub">'+sub+'</p>':'')+b+'</div>'}
+function ckCard(c,reply){var a=c.answers||{},F=[['weight',T('Weight','Waga'),' kg'],['sleep',T('Sleep','Sen'),''],['energy',T('Energy','Energia'),'/5'],['stress',T('Stress','Stres'),'/5'],['adherence',T('Plan followed','Realizacja planu'),'/5']];
+ var ans=F.filter(function(f){return a[f[0]]!=null&&a[f[0]]!==''}).map(function(f){return'<span>'+f[1]+'<b>'+E(a[f[0]])+f[2]+'</b></span>'}).join('');
+ var o='<div class="tdck"><b>'+E(nm(c.client_id))+'</b><small>'+T('Week of ','Tydzień od ')+E(fD(c.week_of,{day:'numeric',month:'long'}))+' · '+T('sent ','wysłano ')+E(ago(c.created_at))+((c.photo_paths||[]).length?' · '+c.photo_paths.length+' '+pln(c.photo_paths.length,T('photo','zdjęcie'),T('photos','zdjęcia'),'zdjęć'):'')+'</small>'+(ans?'<div class="tdans">'+ans+'</div>':'');
+ if(a.wins)o+='<p><b>'+T('Wins','Sukcesy')+':</b> '+E(String(a.wins).slice(0,600))+'</p>';if(a.struggles)o+='<p><b>'+T('Struggles','Trudności')+':</b> '+E(String(a.struggles).slice(0,600))+'</p>';
+ if(c.replied_at)o+='<div class="tdrep"><b>'+T('Your reply','Twoja odpowiedź')+':</b> '+E(c.reply||'')+'</div>';
+ else if(reply)o+='<label for="tdr-'+E(c.id)+'" class="mu" style="font-size:12px">'+T('Reply to ','Odpowiedz: ')+E(nm(c.client_id))+'</label><textarea id="tdr-'+E(c.id)+'" maxlength="2000" placeholder="'+E(T('Feedback for the week ahead','Wskazówki na kolejny tydzień'))+'"></textarea><button class="pri" data-tdreply="'+E(c.id)+'">'+T('Send reply','Wyślij odpowiedź')+'</button>';
+ return o+'</div>'}
+function vClient(){var cid=TD.cid,l=linkOf(cid);if(!l){TD.sec='clients';return vClients()}var s=(P().sh||{})[cid]||{},m=met(cid),pr=(P().pr||{})[cid]||{},ct=TD.ct;P().sel=cid;
+ var o='<button class="sm" data-tdsec="clients" style="margin:0 0 12px">‹ '+T('Clients','Klienci')+'</button>';
+ o+='<div class="tdcard" style="margin-bottom:14px"><div class="tdcl">'+avatar(cid,'l')+'<div><h2>'+E(nm(cid))+'</h2><small>'+E([un(cid),l.created_at?T('client since ','klient od ')+fD(l.created_at,{day:'numeric',month:'short',year:'numeric'}):''].filter(Boolean).join(' · '))+'</small><small>'+E(shareSum(l))+'</small></div></div>'+
+  '<div class="tdacts"><button class="pri" data-ptdm="'+E(cid)+'">'+T('Message','Wiadomość')+'</button><button data-tdct="plans">'+T('Assign plan','Przypisz plan')+'</button><button class="dang" data-ptend="'+E(l.id)+'">'+T('End coaching','Zakończ współpracę')+'</button></div></div>';
+ var TB=[['ov',T('Overview','Przegląd')],['tr',T('Training','Trening')],['nu',T('Nutrition','Żywienie')],['ck',T('Check-ins','Check-iny')],['plans',T('Plans','Plany')],['notes',T('Notes','Notatki')]];
+ o+='<div class="tdseg" role="tablist">'+TB.map(function(t){return'<button role="tab" data-tdct="'+t[0]+'" class="'+(ct===t[0]?'on':'')+'" aria-selected="'+(ct===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><div class="tdstack">';
+ var tr=s.train&&s.train.data,di=s.diet&&s.diet.data,we=s.weight&&s.weight.data,mo=s.month&&s.month.data;
+ if(ct==='ov'){o+='<div class="tdpart"><div class="tdnums"><span><b>'+pct(m.adh)+'</b>'+T('adherence','realizacja')+'</span><span><b>'+(m.score!=null?m.score:'–')+'</b>'+T('monthly score','wynik miesiąca')+'</span><span><b>'+(m.ses!=null?m.ses:'–')+'</b>'+T('sessions, 4 wk','treningi, 4 tyg.')+'</span><span><b>'+E(ago(m.last))+'</b>'+T('last active','ostatnio aktywny')+'</span></div></div>';
+  var wd=we?(we.days||[]).slice(-60):[];
+  o+=part(T('Weight trend','Trend wagi'),we?(wd.length?spark(wd)+'<div class="tdsh"><small>'+E(fD(wd[0].d))+': <b>'+wd[0].w+' kg</b></small><small>'+E(fD(wd[wd.length-1].d))+': <b>'+wd[wd.length-1].w+' kg</b></small></div>':'<div class="tdempty">'+T('No weigh-ins yet.','Brak pomiarów wagi.')+'</div>'):locked());
+  var A=X().areas?X().areas():[];o+=part(T('What ','Co ')+E(nm(cid))+T(' shares',' udostępnia'),A.map(function(a){var y=!!(l.share||{})[a[0]];return'<div class="tdsh"><span>'+E(areaName(a[0]))+'</span><small class="'+(y?'on':'')+'">'+(y?T('Shared','Udostępnione'):T('Not shared','Nieudostępnione'))+'</small></div>'}).join(''),T('The client chooses this and can change it any time. Her areas are off unless they switch them on.','Klient sam o tym decyduje i może to zmienić w każdej chwili. Obszary Her są wyłączone, dopóki ich nie włączy.'));
+  var lc=TD.ck.filter(function(c){return c.client_id===cid})[0];if(lc)o+=part(T('Latest check-in','Ostatni check-in'),ckCard(lc,true));}
+ if(ct==='tr')o+=part(T('Workouts logged','Zapisane treningi'),tr?((tr.days||[]).slice(-14).reverse().map(function(x){return'<div class="tdsh"><span>'+E(fD(x.d,{weekday:'short',day:'numeric',month:'short'}))+' · '+E((x.ex||[]).slice(0,3).join(', ')||T('Cardio','Cardio'))+'</span><small>'+x.sets+' '+T('sets','serii')+(x.cm?' · '+x.cm+' min':'')+'</small></div>'}).join('')||'<div class="tdempty">'+T('No workouts in the last 90 days.','Brak treningów w ostatnich 90 dniach.')+'</div>'):locked(),tr?(m.ses||0)+' '+T('sessions in 4 weeks','treningów w 4 tygodnie')+' · '+pct(m.trn)+' '+T('of target','celu'):'');
+ if(ct==='nu'){o+=part(T('Calories vs target','Kalorie a cel'),di?((di.days||[]).slice(-14).reverse().map(function(x){var ok=x.tk&&Math.abs(x.kcal-x.tk)<=x.tk*0.1;return'<div class="tdsh"><span>'+(ok?'✅ ':'▫️ ')+E(fD(x.d,{weekday:'short',day:'numeric'}))+'</span><small>'+x.kcal+(x.tk?'/'+x.tk:'')+' kcal · '+T('P ','B ')+x.p+' g</small></div>'}).join('')||'<div class="tdempty">'+T('No food logged recently.','Brak zapisanych posiłków.')+'</div>'):locked(),di?pct(m.diet)+' '+T('of logged days on target (±10%)','zapisanych dni w celu (±10%)'):'');
+  if(mo&&mo.months&&mo.months[0])o+=part(T('Monthly score','Wynik miesięczny'),mo.months.map(function(x){return'<div class="tdsh"><span>'+E(new Date(x.m+'-15T12:00:00').toLocaleDateString(pl()?'pl-PL':'en-IE',{month:'long',year:'numeric'}))+'</span><small><b>'+x.score+'/100</b></small></div>'}).join(''))}
+ if(ct==='ck'){var C=TD.ck.filter(function(c){return c.client_id===cid});o+=C.length?C.slice(0,12).map(function(c){return ckCard(c,true)}).join(''):'<div class="tdempty">'+T('No check-ins from this client yet.','Brak check-inów od tego klienta.')+'</div>'}
+ if(ct==='plans'){var PL=X().plans?X().plans():[],D=((window.S&&S.plans)||[]).filter(function(d){return!d.gut}),sent=(P().asg||[]).filter(function(a){return a.client_id===cid&&a.trainer_id===me()});
+  o+=part(T('Assign a plan','Przypisz plan'),'<label for="ptap">'+T('Training plan','Plan treningowy')+'</label><div class="ptrow4"><select id="ptap">'+(PL.length?PL.map(function(p,i){return'<option value="'+i+'">'+E(p.name)+' · '+p.R.length+' '+pln(p.R.length,T('workout','trening'),T('workouts','treningi'),'treningów')+'</option>'}).join(''):'<option value="">'+T('No plans yet. Make one in Workout Creator.','Brak planów. Utwórz plan w Kreatorze treningów.')+'</option>')+'</select><button class="sm pri" data-ptas="train"'+(PL.length?'':' disabled')+'>'+T('Send','Wyślij')+'</button></div>'+
+   '<label for="ptad" style="margin-top:10px;display:block">'+T('Diet plan','Plan diety')+'</label><div class="ptrow4"><select id="ptad">'+(D.length?D.map(function(d,i){return'<option value="'+i+'">'+E(d.name||T('Diet plan','Plan diety'))+(d.res&&d.res.kcal?' · '+Math.round(d.res.kcal)+' kcal':'')+'</option>'}).join(''):'<option value="">'+T('No diet plans yet.','Brak planów diety.')+'</option>')+'</select><button class="sm pri" data-ptas="diet"'+(D.length?'':' disabled')+'>'+T('Send','Wyślij')+'</button></div>',T('From your Workout Creator and diet plans. The client accepts before it becomes active.','Z Twojego Kreatora treningów i planów diety. Klient musi je zaakceptować.'));
+  o+=part(T('Sent','Wysłane'),sent.length?sent.slice(0,12).map(function(a){return'<div class="tdsh"><span>'+(a.kind==='train'?'🏋️ ':'🥗 ')+E(a.name)+'</span><small>'+({sent:T('⏳ waiting','⏳ czeka'),accepted:T('✓ accepted','✓ przyjęty'),declined:T('✕ declined','✕ odrzucony')})[a.status]+'</small></div>'}).join(''):'<div class="tdempty">'+T('Nothing sent yet.','Jeszcze nic nie wysłano.')+'</div>')}
+ if(ct==='notes'){var N=notes()[cid]||{};o+=part(T('Private notes','Prywatne notatki'),'<textarea id="tdnote" class="tdnote" data-cid="'+E(cid)+'" maxlength="4000" rows="8" placeholder="'+E(T('Injuries, preferences, goals, what you agreed…','Kontuzje, preferencje, cele, ustalenia…'))+'">'+E(N.t||'')+'</textarea><p class="tdsync" id="tdnst">'+(N.u?T('Saved ','Zapisano ')+E(ago(N.u)):'')+'</p>',T('Only you see these. Saved on this device and in your own backup. Never shared with the client.','Widzisz je tylko Ty. Zapisane na tym urządzeniu i w Twojej kopii zapasowej. Nigdy nie są udostępniane klientowi.'))}
+ return o+'</div>'}
+/* ---------- messages (existing v87 direct messages; one chat system) ---------- */
+function vMsg(){var u=me(),C=TD.cv.filter(function(c){return otherOf(c)}),isC=function(id){return!!linkOf(id)};
+ var f=TD.mf==='unread'?C.filter(function(c){return TD.ur[c.id]}):TD.mf==='cl'?C.filter(function(c){return isC(otherOf(c))}):C;
+ var o=head(T('Messages','Wiadomości'),TD.urc+' '+T('unread','nieprzeczytanych'));
+ o+='<div class="tdseg" role="tablist">'+[['all',T('All','Wszystkie')],['unread',T('Unread','Nieprzeczytane')],['cl',T('Clients','Klienci')]].map(function(x){return'<button role="tab" data-tdmf="'+x[0]+'" class="'+(TD.mf===x[0]?'on':'')+'" aria-selected="'+(TD.mf===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+ o+='<div class="tdcard">'+(f.length?f.map(function(c){var id=otherOf(c),n=TD.ur[c.id]||0;return'<button class="tdrow" data-tddm="'+E(id)+'">'+avatar(id)+'<div class="tdrb"><b>'+E(nm(id))+(isC(id)?' <span class="tdchip">'+T('Client','Klient')+'</span>':'')+'</b><small>'+E(c.last_message_at?ago(c.last_message_at):'')+'</small></div>'+(n?'<span class="tdn">'+n+'</span>':'')+'<span aria-hidden="true">›</span></button>'}).join(''):'<div class="tdempty">'+(TD.ok.cv===false?T('Messages aren’t available right now.','Wiadomości są teraz niedostępne.'):T('No conversations here yet. Message a client from their page.','Brak rozmów. Napisz do klienta z jego strony.'))+'</div>')+'</div>';
+ o+='<p class="tdsync" style="margin-top:12px">'+ic('clients')+' '+T('Small-group chats (for example 3 clients training together) are coming soon.','Czaty dla małych grup (np. 3 klientów trenujących razem) już wkrótce.')+'</p>';
+ return o}
+/* ---------- check-ins ---------- */
+function vCheck(){var A=TD.ck.filter(function(c){return linkOf(c.client_id)}),todo=A.filter(function(c){return!c.replied_at}).sort(function(a,b){return a.created_at<b.created_at?-1:1}),done=A.filter(function(c){return c.replied_at});
+ var o=head(T('Check-ins','Check-iny'),todo.length+' '+T('to review','do przejrzenia'));
+ o+='<div class="tdseg" role="tablist"><button role="tab" data-tdcf="todo" class="'+(TD.cf!=='done'?'on':'')+'" aria-selected="'+(TD.cf!=='done')+'">'+T('To review','Do przejrzenia')+' · '+todo.length+'</button><button role="tab" data-tdcf="done" class="'+(TD.cf==='done'?'on':'')+'" aria-selected="'+(TD.cf==='done')+'">'+T('Replied','Z odpowiedzią')+' · '+done.length+'</button></div>';
+ var L=TD.cf==='done'?done:todo;
+ o+=L.length?L.slice(0,30).map(function(c){return ckCard(c,true)}).join(''):'<div class="tdempty">'+(TD.cf==='done'?T('No replied check-ins yet.','Brak check-inów z odpowiedzią.'):T('No check-ins to review. When clients send their weekly check-in, it appears here for you to reply.','Brak check-inów do przejrzenia. Gdy klienci wyślą cotygodniowy check-in, pojawi się tutaj do odpowiedzi.'))+'</div>';
+ return o}
+/* ---------- reviews ---------- */
+function vRev(){var pend=TD.rv.filter(function(r){return!r.approved}),ok=TD.rv.filter(function(r){return r.approved}),L=TD.rf==='ok'?ok:pend;
+ var o=head(T('Reviews','Opinie'),T('Approved reviews can show on your public profile.','Zatwierdzone opinie mogą pojawić się na Twoim profilu publicznym.'));
+ o+='<div class="tdseg" role="tablist"><button role="tab" data-tdrf="new" class="'+(TD.rf!=='ok'?'on':'')+'" aria-selected="'+(TD.rf!=='ok')+'">'+T('To approve','Do zatwierdzenia')+' · '+pend.length+'</button><button role="tab" data-tdrf="ok" class="'+(TD.rf==='ok'?'on':'')+'" aria-selected="'+(TD.rf==='ok')+'">'+T('Approved','Zatwierdzone')+' · '+ok.length+'</button></div>';
+ o+=L.length?L.map(function(r){return'<div class="tdck">'+stars(r.rating)+'<p>'+E(r.body||'')+'</p><small>'+E(r.show_name||nm(r.client_id))+' · '+E(fD(r.created_at,{day:'numeric',month:'short',year:'numeric'}))+'</small><div class="tdacts">'+(r.approved?'<button data-tdrv="'+E(r.id)+'" data-ok="0">'+T('Hide','Ukryj')+'</button>':'<button class="pri" data-tdrv="'+E(r.id)+'" data-ok="1">'+T('Approve','Zatwierdź')+'</button>')+'</div></div>'}).join(''):'<div class="tdempty">'+(TD.rf==='ok'?T('No approved reviews yet.','Brak zatwierdzonych opinii.'):T('No reviews to approve. Reviews from your clients appear here first, and only show publicly after you approve them.','Brak opinii do zatwierdzenia. Opinie klientów najpierw trafiają tutaj i są publiczne dopiero po Twoim zatwierdzeniu.'))+'</div>';
+ return o}
+/* ---------- coming soon ---------- */
+function soon(icon,t,body,extra){return'<div class="tdcard tdsoon">'+ic(icon)+'<span class="tdpill">'+T('Coming soon','Już wkrótce')+'</span><h2>'+E(t)+'</h2><p>'+E(body)+'</p>'+(extra?'<p>'+extra+'</p>':'')+'</div>'}
+function vSoon(s){
+ if(s==='cal')return head(T('Calendar','Kalendarz'))+soon('cal',T('Session booking','Rezerwacja sesji'),T('Book 1:1, video and small-group sessions, move or cancel them, and clients see their booked sessions in the app.','Rezerwuj sesje 1:1, wideo i w małych grupach, przenoś je lub odwołuj, a klienci zobaczą swoje sesje w aplikacji.'));
+ if(s==='prog')return head(T('Programs','Programy'))+soon('prog',T('Program library','Biblioteka programów'),T('Save programs once and assign them to several clients at a time.','Zapisz program raz i przypisuj go kilku klientom naraz.'),E(T('For now, build workouts in Workout Creator and send them from a client’s Plans tab.','Na razie twórz treningi w Kreatorze treningów i wysyłaj je z zakładki Plany klienta.')));
+ if(s==='food')return head(T('Meal plans','Plany posiłków'))+soon('food',T('Meal plan library','Biblioteka planów posiłków'),T('Keep your meal plans in one place and assign them to clients in bulk.','Trzymaj plany posiłków w jednym miejscu i przypisuj je wielu klientom.'),E(T('For now, create a diet plan in Diet and send it from a client’s Plans tab.','Na razie utwórz plan w Diecie i wyślij go z zakładki Plany klienta.')));
+ if(s==='habit')return head(T('Habits','Nawyki'))+soon('habit',T('Habit coaching','Prowadzenie nawyków'),T('Set daily habits for clients, like water, steps or sleep, and see who keeps them.','Ustal klientom codzienne nawyki, np. wodę, kroki lub sen, i sprawdzaj, kto ich pilnuje.'));
+ return head(T('Progress & reports','Postępy i raporty'))+soon('rep',T('Trainer reports','Raporty trenera'),T('Monthly reports across all your clients: compliance, results and check-ins.','Miesięczne raporty dla wszystkich klientów: realizacja planu, wyniki i check-iny.'),E(T('For now, see the compliance chart on your dashboard and each client’s page.','Na razie zobacz wykres realizacji na pulpicie i stronę każdego klienta.')))}
+/* ---------- public profile (v164 editor + website address / publish) ---------- */
+function vProfile(){if(!window.V164)return'';var p=V164.draft(),st=V164.state,sub=st.sub==='prev'?'prev':'edit',sy=TD.sync;
+ var o=head(T('Public profile','Profil publiczny'),T('What clients see about you.','To, co klienci widzą o Tobie.'));
+ o+='<div class="tdseg" role="tablist"><button role="tab" data-tpsub="edit" class="'+(sub==='edit'?'on':'')+'" aria-selected="'+(sub==='edit')+'">'+T('Edit profile','Edytuj profil')+'</button><button role="tab" data-tpsub="prev" class="'+(sub==='prev'?'on':'')+'" aria-selected="'+(sub==='prev')+'">'+T('Client view','Widok klienta')+'</button></div>';
+ var stx=V164.isDirty()?T('Unsaved changes','Niezapisane zmiany'):sy&&sy.ok?T('Saved to your account','Zapisano na koncie'):sy&&!sy.ok?T('Not saved to your account yet','Jeszcze nie zapisano na koncie'):V164.has()?T('Saved on this device','Zapisano na tym urządzeniu'):T('Not saved yet','Jeszcze nie zapisano');
+ if(sub==='edit'){o+='<div class="tpw tpf" style="--tpa:'+E(p.accent)+';max-width:none"><div class="tpc tdpub"><h3>'+T('Website page','Strona w serwisie')+'</h3>'+
+  '<label for="tpf-slug">'+T('Your address','Twój adres')+'</label><div class="tdslug"><span>atfitnessapp.com/t/</span><input id="tpf-slug" data-tpf="slug" maxlength="40" autocapitalize="off" spellcheck="false" value="'+E(p.slug||'')+'" placeholder="'+E(T('your-name','twoje-imie'))+'"'+(st.errs&&st.errs.slug?' class="bad" aria-invalid="true"':'')+'></div>'+(V164.errOf?V164.errOf('slug'):'')+
+  '<div class="pacc" style="margin-top:10px"><button type="button" class="ck'+(p.published?' on':'')+'" data-tpbool="published" aria-pressed="'+!!p.published+'" aria-label="'+E(T('Publish','Publikuj'))+'">'+(p.published?'✓':'')+'</button><span><b>'+T('Publish my profile','Opublikuj mój profil')+'</b><br><small class="mu">'+T('Trainer pages on the website are coming soon. Publishing now reserves your address.','Strony trenerów w serwisie już wkrótce. Publikacja teraz rezerwuje Twój adres.')+'</small></span></div>'+
+  '<p class="tdsync" id="tpst">'+E(stx)+'</p></div></div>'+V164.vEdit(p)}
+ else o+=V164.vPrev(p);
+ return'<div class="tpw" style="--tpa:'+E(p.accent)+';max-width:none">'+o+'</div>'}
+/* ---------- settings & invites ---------- */
+function mineH(){var u=me(),co=X().myCoachLinks?X().myCoachLinks():[],pend=(P().asg||[]).filter(function(a){return a.client_id===u&&a.status==='sent'}),h='';
+ h+=pend.map(function(a){return'<div class="tdrow"><div class="tdrb"><b>'+(a.kind==='train'?'🏋️ ':'🥗 ')+E(a.name)+'</b><small>'+T('from ','od ')+E(nm(a.trainer_id))+'</small></div></div><div class="tdacts" style="margin:0 0 8px"><button class="sm pri" data-ptacc="'+E(a.id)+'">'+T('Accept','Akceptuj')+'</button><button class="sm" data-ptdec="'+E(a.id)+'">'+T('Decline','Odrzuć')+'</button></div>'}).join('');
+ h+=co.map(function(l){return'<div class="tdrow">'+avatar(l.trainer_id)+'<div class="tdrb"><b>'+E(nm(l.trainer_id))+'</b><small>'+E(shareSum(l))+'</small></div></div><div class="tdacts" style="margin:0 0 8px"><button class="sm" data-ptsh="'+E(l.id)+'">'+T('Sharing','Udostępnianie')+'</button><button class="sm" data-ptdm="'+E(l.trainer_id)+'">'+T('Message','Wiadomość')+'</button><button class="sm dang" data-ptend="'+E(l.id)+'">'+T('End','Zakończ')+'</button></div>'}).join('');
+ return h+'<div class="ptjoin" style="margin-top:8px"><input id="ptcode" maxlength="8" placeholder="'+E(T('Invite code','Kod zaproszenia'))+'" autocapitalize="characters" aria-label="'+E(T('Invite code','Kod zaproszenia'))+'"><button class="sm pri" data-ptjoin="1">'+T('Connect','Połącz')+'</button></div>'}
+function vSet(){var u=me(),I=(P().inv||[]).filter(function(i){return i.trainer_id===u});
+ var o=head(T('Settings & invites','Ustawienia i zaproszenia'));
+ o+=card(T('Invite a client','Zaproś klienta'),'<p class="tdsub" style="margin:0 0 10px">'+T('Send a code or link. Your client chooses what to share and can stop any time. Invites last 14 days.','Wyślij kod lub link. Klient wybiera, co udostępnia, i może to w każdej chwili zakończyć. Zaproszenie jest ważne 14 dni.')+'</p><button class="pri" data-pti="new" style="width:100%">'+T('Create invite','Utwórz zaproszenie')+'</button>'+
+  I.map(function(i){var url=location.origin+location.pathname+'?pt='+i.code;return'<div class="tdrow"><div class="tdrb"><b class="ptcode">'+E(i.code)+'</b><small>'+T('expires ','wygasa ')+E(fD(i.expires_at))+'</small></div><button class="sm" data-ptcopy="'+E(url)+'">'+T('Copy link','Kopiuj link')+'</button><button class="sm" data-ptshare="'+E(url)+'" data-code="'+E(i.code)+'">'+T('Share','Udostępnij')+'</button><button class="sm dang" data-ptidel="'+E(i.code)+'" aria-label="'+E(T('Delete invite','Usuń zaproszenie'))+'">✕</button></div>'}).join(''),{cnt:I.length});
+ o+='<div style="height:14px"></div>'+card(T('Your own trainer','Twój własny trener'),'<p class="tdsub" style="margin:0 0 10px">'+T('If you are coached by someone else, connect with their invite code here.','Jeśli sam(a) masz trenera, połącz się tutaj jego kodem zaproszenia.')+'</p>'+mineH());
+ o+='<div style="height:14px"></div>'+card(T('Trainer mode','Tryb trenera'),'<p class="tdsub" style="margin:0 0 10px">'+T('To switch trainer mode off, go to Settings › Personal trainer in the app.','Aby wyłączyć tryb trenera, przejdź w aplikacji do Ustawienia › Trener personalny.')+'</p><button data-go="settings" style="width:100%">'+T('Open app settings','Otwórz ustawienia aplikacji')+'</button>');
+ return o}
+/* ---------- shell ---------- */
+function badge(s){var n=s==='msg'?TD.urc:s==='check'?pendCk().length:s==='rev'?TD.rv.filter(function(r){return!r.approved}).length:0;return n?'<span class="tdn'+(s==='check'?' r':'')+'">'+(n>99?'99+':n)+'</span>':''}
+function navBtn(it,cur){var s=it[1],o=s===cur||(cur==='client'&&s==='clients');return'<button class="tdnav'+(o?' on':'')+'" data-tdsec="'+s+'" title="'+E(it[2])+'"'+(o?' aria-current="page"':'')+'>'+ic(it[0])+'<span class="t">'+E(it[2])+'</span>'+badge(s)+'</button>'}
+function body(s){return s==='dash'?vDash():s==='clients'?vClients():s==='client'?vClient():s==='msg'?vMsg():s==='check'?vCheck():s==='rev'?vRev():s==='profile'?vProfile():s==='set'?vSet():vSoon(s)}
+function shell(){var s=TD.sec,L=navL(),pp=window.V164?V164.load():null,nmx=myName()||T('Trainer','Trener');
+ var me_=(pp&&pp.photo)?'<img class="tdav" src="'+pp.photo+'" alt="">':'<span class="tdav" style="background:'+colOf(me()||'x')+'" aria-hidden="true">'+E(ini(nmx))+'</span>';
+ var side='<aside class="tdside" aria-label="'+E(T('Trainer menu','Menu trenera'))+'"><div class="tdbrand"><img src="icon-192.png" alt=""><span><b>AT FITNESS</b><small>COACH</small></span></div>'+
+  L.map(function(g){return'<div class="tdgrp">'+E(g[0])+'</div>'+g[1].map(function(it){return navBtn(it,s)}).join('')}).join('')+
+  '<div class="tdsfoot"><div class="tdme">'+me_+'<span class="tdmt"><b>'+E(nmx)+'</b><small>'+T('Personal trainer','Trener personalny')+'</small></span></div><button class="sm tdback" data-go="home" title="'+E(T('Back to my app','Wróć do aplikacji'))+'">'+ic('back')+' '+T('Back to my app','Wróć do aplikacji')+'</button></div></aside>';
+ var top='<div class="tdtop"><button class="sm" data-go="home" aria-label="'+E(T('Back to my app','Wróć do aplikacji'))+'">‹ '+T('App','Aplikacja')+'</button><b>'+E(secName(s))+'</b><img src="icon-192.png" alt=""></div>';
+ var TABS=[['dash','dash',T('Home','Start')],['clients','clients',T('Clients','Klienci')],['msg','msg',T('Inbox','Skrzynka')],['check','check',T('Check-ins','Check-iny')]],inTab=TABS.some(function(t){return t[1]===s||(s==='client'&&t[1]==='clients')});
+ var tabs='<nav class="tdtabs" aria-label="'+E(T('Trainer menu','Menu trenera'))+'">'+TABS.map(function(t){var o=t[1]===s||(s==='client'&&t[1]==='clients');return'<button data-tdsec="'+t[1]+'" class="'+(o?'on':'')+'"'+(o?' aria-current="page"':'')+'>'+ic(t[0])+'<span>'+E(t[2])+'</span>'+badge(t[1])+'</button>'}).join('')+'<button data-tdmore="1" class="'+(!inTab?'on':'')+'" aria-haspopup="dialog">'+ic('more')+'<span>'+T('More','Więcej')+'</span>'+badge('rev')+'</button></nav>';
+ var more='';if(TD.more){var keep={dash:1,clients:1,msg:1,check:1};more='<div class="tdmore" data-tdmoreclose="1" role="dialog" aria-modal="true" aria-label="'+E(T('More','Więcej'))+'"><div><h3>'+T('More','Więcej')+'</h3>'+L.map(function(g){var it=g[1].filter(function(x){return!keep[x[1]]});return it.length?'<div class="tdgrp">'+E(g[0])+'</div>'+it.map(function(x){return navBtn(x,s)}).join(''):''}).join('')+'<button class="sm tdback" data-go="home">‹ '+T('Back to my app','Wróć do aplikacji')+'</button></div></div>'}
+ var nar=s!=='dash';
+ return'<div class="tdx" data-sec="'+s+'">'+side+top+'<main class="tdmain"><div class="tdin'+(nar?' nar':'')+'">'+body(s)+'</div></main>'+tabs+more+'</div>'}
+function want(){var p=P();return tab==='pt'&&isTr()&&(p.v==='home'||p.v==='client'||p.v==='tp')}
+function active(){return!!document.querySelector('#t-pt .tdx')}
+function rr(){var y=scrollY;if(typeof window.rPT==='function')window.rPT();scrollTo(0,y)}
+function goSec(s,cid){TD.sec=s;TD.more=false;if(cid){TD.cid=cid;TD.ct='ov'}var p=P();p.v='home';if(tab!=='pt'){tab='pt';render()}else window.rPT();scrollTo(0,0);load()}
+/* ---------- render hooks ---------- */
+var _r=window.rPT;window.rPT=function(){var el=document.getElementById('t-pt'),p=P();
+ if(el&&want()){if(p.v==='client'&&p.sel){TD.sec='client';if(TD.cid!==p.sel){TD.cid=p.sel;TD.ct='ov'}}if(p.v==='tp')TD.sec='profile';p.v='home';
+  reconcile();el.classList.add('tdon');el.classList.remove('pttr');el.innerHTML=shell();document.body.classList.add('tdxon');load();return}
+ if(el)el.classList.remove('tdon');document.body.classList.remove('tdxon');return _r?_r.apply(this,arguments):undefined};
+var _rd=render;render=function(){var r=_rd.apply(this,arguments);try{var a=tab==='pt'&&!!document.querySelector('#t-pt .tdx');document.body.classList.toggle('tdxon',a);var el=document.getElementById('t-pt');if(el){el.classList.toggle('tdon',a);if(a)el.classList.remove('pttr')}}catch(e){}return r};
+/* ---------- events ---------- */
+document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('[data-ptgo]');if(g){TD.sec='dash';TD.more=false;setTimeout(function(){if(active())rr()},0);return}var b=ev.target.closest&&ev.target.closest('[data-tdsec],[data-tdcl],[data-tdct],[data-tddm],[data-tdmore],[data-tdmoreclose],[data-tdf],[data-tdmf],[data-tdcf],[data-tdrf],[data-tdreply],[data-tdrv]');if(!b)return;var D=b.dataset;
+ if(D.tdmoreclose&&ev.target!==b)return;ev.preventDefault();ev.stopPropagation();
+ if(D.tdmoreclose){TD.more=false;rr();return}
+ if(D.tdmore){TD.more=true;rr();return}
+ if(D.tdsec){goSec(D.tdsec);return}
+ if(D.tdcl){goSec('client',D.tdcl);return}
+ if(D.tdct){TD.ct=D.tdct;rr();return}
+ if(D.tddm){if(window.K9dm)K9dm(D.tddm);return}
+ if(D.tdf){TD.f=D.tdf;rr();return}if(D.tdmf){TD.mf=D.tdmf;rr();return}if(D.tdcf){TD.cf=D.tdcf;rr();return}if(D.tdrf){TD.rf=D.tdrf;rr();return}
+ if(D.tdreply){var id=D.tdreply,t=document.getElementById('tdr-'+id),v=(t&&t.value||'').trim().slice(0,2000);if(!v)return toast(T('Write a reply first','Najpierw napisz odpowiedź'));b.disabled=true;
+  sb().rpc('trainer_checkin_reply',{p_id:id,p_reply:v}).then(function(r){if(r.error){b.disabled=false;return toast(T('Could not send. Try again.','Nie udało się wysłać. Spróbuj ponownie.'))}var c=TD.ck.filter(function(x){return x.id===id})[0];if(c){c.reply=v;c.replied_at=new Date().toISOString()}toast(T('Reply sent ✓','Odpowiedź wysłana ✓'));rr()},function(){b.disabled=false;toast(T('Could not send. Try again.','Nie udało się wysłać. Spróbuj ponownie.'))});return}
+ if(D.tdrv){var ok=D.ok==='1',rid=D.tdrv;b.disabled=true;sb().rpc('trainer_review_approve',{p_id:rid,p_ok:ok}).then(function(r){if(r.error){b.disabled=false;return toast(T('Could not update the review','Nie udało się zaktualizować opinii'))}var x=TD.rv.filter(function(q){return q.id===rid})[0];if(x)x.approved=ok;toast(ok?T('Review approved ✓','Opinia zatwierdzona ✓'):T('Review hidden','Opinia ukryta'));rr()},function(){b.disabled=false});return}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TD.more&&active()){TD.more=false;rr()}});
+document.addEventListener('input',function(e){var t=e.target;if(!t)return;
+ if(t.id==='tdq'){TD.q=t.value;var q=TD.q.toLowerCase().trim(),n=0;document.querySelectorAll('#tdcls [data-tdname]').forEach(function(x){var m=!q||x.dataset.tdname.indexOf(q)>=0;x.hidden=!m;if(m)n++});var z=document.getElementById('tdqnone');if(z)z.hidden=n>0;return}
+ if(t.id==='tdnote'){clearTimeout(TD.nt);TD.nt=setTimeout(function(){var N=notes(),cid=t.dataset.cid;if(t.value.trim())N[cid]={t:t.value.slice(0,4000),u:new Date().toISOString()};else delete N[cid];try{localStorage.setItem(NK,JSON.stringify(N));var s=document.getElementById('tdnst');if(s)s.textContent=T('Saved ✓','Zapisano ✓')}catch(x){toast(T('Not saved — this device is out of storage.','Nie zapisano — brak miejsca na urządzeniu.'))}},400)}});
+var rzT=0,rzW=innerWidth;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(Math.abs(innerWidth-rzW)>40&&active()&&TD.sec==='dash'){rzW=innerWidth;rr()}},250)});
+window.V166={go:function(s,cid){goSec(s,cid)},push:push,pull:pull,reconcile:reconcile,load:load,state:TD,toRow:toRow,sig:sig,reasons:reasons,series:series,notesKey:NK};
+})();
+
+</script>
 </body></html>
