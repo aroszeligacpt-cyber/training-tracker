@@ -579,7 +579,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v167 · 4 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v168 · 4 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2574,7 +2574,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v167</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v168</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4887,7 +4887,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v167 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v168 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -15842,4 +15842,122 @@ window.V166={go:function(s,cid){goSec(s,cid)},push:push,pull:pull,reconcile:reco
 })();
 
 </script>
+<script>/* v168: Progression suggestions — one muted line in the exercise logger ("Today: try 102.5 kg × 6"), ⓘ explains it is only a suggestion.
+   Conservative double progression (see /workspace/out/progression/RESEARCH.md): add the smallest loadable step only when every working set hit the top of the rep range;
+   otherwise keep the weight and add a rep; 1–2 misses keep the weight; 3 misses in a row → ~10% lighter reset; bodyweight → +1 rep (+5 s holds); never >5% unless the smallest step
+   is bigger, then +2 reps above the range first. Settings switch (S.progOff, default ON). For self-coached users only: hidden when the user is a client of a trainer, and in trainer mode. */
+(function(){
+function pl(){return typeof LANG!=='undefined'&&LANG==='pl'}
+function T(en,p){return pl()?p:en}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function N(v){v=parseFloat(v);return isFinite(v)?v:0}
+function F(v){v=Math.round(v*100)/100;return String(v).replace('.',pl()?',':'.')}
+function nk(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function cloud(){try{return!!(window.CLOUD&&CLOUD.S&&CLOUD.S.user&&CLOUD.S.sb)}catch(e){return false}}
+function uid(){return cloud()?CLOUD.S.user.id:null}
+function autoOn(){return!(window.S&&S.progOff)}
+function trainOn(){try{return!!(window.PT&&PT.tp&&PT.tp.active)}catch(e){return false}}
+function hasCoach(){try{var L=window.PTX&&PTX.myCoachLinks?PTX.myCoachLinks():null;if(L&&L.length)return true;var P=window.PT,id=uid();if(P&&P.links&&id)return P.links.some(function(l){return l.client_id===id&&l.status==='active'})}catch(e){}return false}
+function eligible(){return!trainOn()&&!hasCoach()}
+function allowed(){return autoOn()&&eligible()}
+
+/* ---------- classification ---------- */
+var BW=/pull-?up|chin-?up|\bdips?\b|push-?up|inverted row|muscle-?up|nordic|plank|hanging leg raise|sit-?up|crunch(?! \(cable\))|burpee|pistol|air squat|bodyweight/i,
+    HOLD=/plank|hold|seconds|wall sit|dead hang|l-sit|hollow/i,
+    DB=/dumbbell|\bdb\b|kettlebell|\bkb\b|goblet|split squat|lunge|step-?up|lateral raise|rear delt fly|hammer curl|arnold press|concentration curl/i,
+    MC=/machine|cable|calf raise|pulldown|pec deck|leg press|leg extension|leg curl|smith|pushdown|seated row|hack squat|chest press|face pull|pulley|selectorized|assisted/i,
+    BB=/barbell|squat|deadlift|bench press|overhead press|\bohp\b|military press|hip thrust|\brdl\b|romanian|good morning|t-bar|pendlay|clean|snatch|jerk|skull crusher|upright row|close-grip/i;
+function cls(name,w){if(HOLD.test(name))return'hold';if(BW.test(name)&&!MC.test(name))return w>0?'bwx':'bw';if(MC.test(name))return'mc';if(DB.test(name))return'db';if(BB.test(name))return'bb';return'gen'}
+function step(c,w){
+ if(c==='bb')return Math.max(2.5,Math.floor(w*0.025/2.5)*2.5);
+ if(c==='mc')return w>=100?5:2.5;
+ if(c==='db')return w<10?1:w<20?2:2.5;
+ return 2.5}
+function snapDown(c,w){var s=c==='db'?(w<10?1:w<20?2:2.5):2.5;return Math.max(0,Math.floor(w/s+1e-9)*s)}
+
+/* ---------- rep range ---------- */
+function range(re,last){var rx=String(re&&re.rx||''),m=rx.match(/(\d+)\s*[×x]\s*(\d+)\s*(?:[–\-]\s*(\d+))?/);
+ if(m){var lo=+m[2],hi=+(m[3]||m[2]);return{n:+m[1],lo:Math.min(lo,hi),hi:Math.max(lo,hi),fix:lo===hi}}
+ var m2=rx.match(/(\d+)\s*(?:[–\-]\s*(\d+))?\s*(reps|powt|s\b)/i);
+ var n0=Math.max(1,(re&&re.tpl||[]).length||(last?last.reps.length:1));
+ if(m2){var a=+m2[1],b=+(m2[2]||m2[1]);return{n:n0,lo:Math.min(a,b),hi:Math.max(a,b),fix:a===b}}
+ var t=last?Math.max.apply(null,last.reps):0;if(!t)return null;return{n:n0,lo:Math.max(1,t-2),hi:t,fix:true,free:true}}
+
+/* ---------- history ---------- */
+function sdone(z){return z&&z.done!==false&&N(z.r)>0}
+function sess(name,upto,incl){var key=nk(name),out=[];Object.keys(S.days||{}).filter(function(d){return incl?d<=upto:d<upto}).sort().reverse().some(function(d){
+  var w=S.days[d]&&S.days[d].workout,e=w&&w.ex&&w.ex.find(function(x){return nk(x.name)===key});if(!e||!e.sets)return false;
+  var ds=e.sets.filter(sdone);if(!ds.length)return false;var top=Math.max.apply(null,ds.map(function(z){return N(z.w)}));
+  var ws=ds.filter(function(z){return top<=0||N(z.w)>=top*0.9-1e-9});out.push({d:d,w:top,reps:ws.map(function(z){return N(z.r)}),all:e.sets.length});return out.length>=4});return out}
+function status(s,R){var mn=Math.min.apply(null,s.reps);if(mn<R.lo)return'miss';if(s.reps.length>=R.n&&mn>=R.hi)return'top';return'in'}
+
+/* ---------- the rule engine (pure; exported for tests) ---------- */
+function suggest(name,re,H){
+ if(!H||!H.length)return null;var L=H[0],R=range(re,L);if(!R)return null;
+ var c=cls(name,L.w),mn=Math.min.apply(null,L.reps),st=status(L,R);
+ if(c==='hold'||c==='bw'){var inc=c==='hold'?5:1,r;
+  if(st==='miss'&&!R.free)r=Math.max(R.lo,mn);else r=mn+inc;
+  return{kind:'reps',c:c,w:0,r:r,why:st==='miss'&&!R.free?'miss':'more',st:st}}
+ var W=L.w;if(W<=0)return{kind:'reps',c:c,w:0,r:st==='miss'?Math.max(R.lo,mn):mn+1,why:st==='miss'?'miss':'more',st:st};
+ if(st==='miss'){var k=0;for(var i=0;i<H.length;i++){if(Math.abs(H[i].w-W)<0.01&&status(H[i],range(re,H[i])||R)==='miss')k++;else break}
+  if(k>=3){var dl=snapDown(c,W*0.9);if(dl>W*0.95)dl=snapDown(c,W*0.95-0.01);if(dl<=0)dl=W;return{kind:'load',c:c,w:dl,r:R.lo,why:'deload',st:st,k:k}}
+  return{kind:'load',c:c,w:W,r:R.lo,why:k>=2?'miss2':'miss',st:st,k:k}}
+ if(st==='in')return{kind:'load',c:c,w:W,r:Math.min(mn+1,R.hi),why:'rep',st:st};
+ var base=c==='bwx'?W+(typeof bwKg==='function'?N(bwKg())||75:75):W,s=step(c,W),pct=s/base;
+ if(pct>0.05+1e-9&&mn<R.hi+2)return{kind:'load',c:c,w:W,r:Math.min(mn+1,R.hi+2),why:'extra',st:st};
+ return{kind:'load',c:c,w:W+s,r:R.fix?R.hi:R.lo,why:'up',st:st,inc:s}}
+
+/* ---------- UI (self-coached users only) ---------- */
+function fmtT(o){if(o.kind==='reps')return o.c==='hold'?o.r+' s':o.r+' '+T('reps','powt.');return(o.c==='bwx'?T('BW+','MC+'):'')+F(o.w)+' kg × '+o.r}
+function whyTxt(o){return({
+  up:T('Every working set reached the top of your rep range, so add the smallest step and start again at the bottom of the range.','Każda seria robocza doszła do górnej granicy zakresu powtórzeń, więc dodaj najmniejszy krok i zacznij od dolnej granicy.'),
+  extra:T('You hit the top of the range. The next weight up would be a jump of more than 5%, so first get 1–2 extra reps on every set.','Doszedłeś do górnej granicy. Następny ciężar to skok o ponad 5%, więc najpierw dołóż 1–2 powtórzenia w każdej serii.'),
+  rep:T('You are inside your rep range. Keep the weight and add a rep where you can.','Jesteś w zakresie powtórzeń. Zostań przy tym ciężarze i dołóż powtórzenie, gdzie się da.'),
+  miss:T('Some sets were below the rep range. Stay at this weight.','Część serii była poniżej zakresu powtórzeń. Zostań przy tym ciężarze.'),
+  miss2:T('Two sessions in a row below the range. Stay at this weight; a lighter reset is suggested if it happens again.','Dwa treningi z rzędu poniżej zakresu. Zostań przy tym ciężarze; jeśli powtórzy się to znowu, zaproponujemy lżejszy reset.'),
+  deload:T('Three sessions in a row below the range. Go about 10% lighter and build back up.','Trzy treningi z rzędu poniżej zakresu. Zejdź o około 10% i wróć stopniowo.'),
+  more:T('Bodyweight: add a rep (or 5 seconds) when the last session felt solid.','Masa ciała: dołóż powtórzenie (lub 5 sekund), jeśli ostatni trening był pewny.')
+})[o.why]||''}
+function lineHtml(re){
+ if(!allowed()||!window.S||!re)return'';var name=re.name,todayDone=false,te=(S.days[cur]&&S.days[cur].workout&&S.days[cur].workout.ex||[]).find(function(x){return nk(x.name)===nk(name)});
+ if(te&&te.sets&&te.sets.length&&te.sets.every(sdone))todayDone=true;
+ var H=sess(name,cur,todayDone);if(!H.length)return'';var o=suggest(name,re,H);if(!o)return'';
+ var lab=todayDone?T('Next time: try ','Następnym razem: spróbuj '):T('Today: try ','Dziś: spróbuj ');
+ var tag=o.why==='deload'?' <span class="pgtag">'+T('(lighter reset)','(lżejszy reset)')+'</span>':'';
+ return'<div class="pgl" id="pgl"><span class="pgt">📈 '+E(lab)+'<b>'+E(fmtT(o))+'</b>'+tag+'</span><button type="button" class="pgi" data-pgi="1" aria-expanded="false" aria-controls="pgx" aria-label="'+E(T('About this suggestion','O tej sugestii'))+'"><span aria-hidden="true">i</span></button></div>'+
+  '<p class="pgx" id="pgx" hidden>'+E(whyTxt(o))+' '+E(T('Only a suggestion from your recent sessions: small steps, no big jumps. If your form slipped or a set was a grind, stay at the same weight. Turn it off in Settings.','To tylko sugestia na podstawie ostatnich treningów: małe kroki, bez dużych skoków. Jeśli technika się psuła albo seria szła bardzo ciężko, zostań przy tym samym ciężarze. Wyłączysz to w Ustawieniach.'))+'</p>'}
+function paint(){try{if(typeof rtn!=='function'||typeof wv==='undefined')return;var r=rtn();if(!r||wv.e==null||(typeof RE!=='undefined'&&RE))return;var re=r.ex[wv.e];
+ var el=document.getElementById('t-workout');if(!el||el.querySelector('#pgl'))return;var wt=el.querySelector('#wtot');var h=lineHtml(re);if(!h||!wt)return;
+ wt.insertAdjacentHTML('beforebegin',h)}catch(e){console.error('v168',e)}}
+var waiting=0;
+function waitPT(){if(waiting||!cloud())return;var P=window.PT;if(P&&P.ld)return;waiting=1;var p=(P&&P.busy)||(window.PTX&&PTX.load&&PTX.load());
+ if(p&&p.then)p.then(function(){waiting=0;try{if(typeof tab==='undefined')return;if(tab==='workout'&&typeof rWorkout==='function')rWorkout();else if(tab==='settings'&&typeof rSettings==='function')rSettings()}catch(e){}});else waiting=0}
+var _rw168=rWorkout;rWorkout=function(){var x=_rw168.apply(this,arguments);paint();waitPT();return x};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-pgi]');if(!b)return;ev.preventDefault();var x=document.getElementById('pgx');if(!x)return;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))});
+
+/* ---------- Settings switch (self-coached users only) ---------- */
+function setCard(){var on=autoOn();return(window.COLL?COLL.html('progset','📈 '+T('Progression suggestions','Sugestie progresji'),
+ '<button class="lysw'+(on?' on':'')+'" data-pgsw="1" role="switch" aria-checked="'+on+'"><span class="lyl">'+T('Show suggestions','Pokazuj sugestie')+'</span><i></i></button><p class="mu" style="font-size:13px;margin:6px 0 0">'+T('One quiet line in the exercise logger, e.g. “Today: try 102.5 kg × 6”. Small, safe steps based on your last sessions. Only a suggestion.','Jedna dyskretna linijka w zapisie ćwiczenia, np. „Dziś: spróbuj 102,5 kg × 6”. Małe, bezpieczne kroki na podstawie ostatnich treningów. To tylko sugestia.')+'</p>',
+ {cls:'card',sub:on?T('On','Włączone'):T('Off','Wyłączone')}):'')}
+var _rs168=rSettings;rSettings=function(){var x=_rs168.apply(this,arguments);try{var el=document.getElementById('t-settings');if(!el)return x;var card=el.querySelector('[data-cl="progset"]');
+ if(!eligible()){if(card)card.remove();waitPT();return x}
+ if(!card){var anchor=[].filter.call(el.querySelectorAll(':scope > .card'),function(c){return /Daily score gauge|dziennego wyniku|Wskaźnik wyniku/i.test((c.querySelector('.clt,h2,h3')||{}).textContent||'')})[0];
+  if(anchor)anchor.insertAdjacentHTML('afterend',setCard());else{var cc=el.querySelector('#ctryc');if(cc)cc.insertAdjacentHTML('beforebegin',setCard());else el.insertAdjacentHTML('beforeend',setCard())}}}catch(e){console.error('v168',e)}waitPT();return x};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-pgsw]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+ S.progOff=autoOn()?true:undefined;if(!S.progOff)delete S.progOff;save();var on=autoOn();b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));
+ var c=b.closest('[data-cl="progset"]'),s=c&&c.querySelector('.cls');if(s)s.textContent=on?T('On','Włączone'):T('Off','Wyłączone');try{toast(on?T('Progression suggestions on','Sugestie progresji włączone'):T('Progression suggestions off','Sugestie progresji wyłączone'))}catch(e){}},true);
+
+window.V168={suggest:suggest,sess:sess,range:range,cls:cls,step:step,lineHtml:lineHtml,allowed:allowed,eligible:eligible,trainOn:trainOn,hasCoach:hasCoach};
+var css=document.createElement('style');css.setAttribute('data-v','168');css.textContent=
+ '.pgl{display:flex;align-items:center;gap:6px;margin-top:4px;min-width:0;font-size:13px;color:var(--mu)}'+
+ '.pgt{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}.pgt b{color:var(--tx);font-weight:700;white-space:nowrap}.pgtag{white-space:nowrap}'+
+ '.pgi{flex:0 0 auto;width:40px;min-width:40px;height:40px;min-height:0;margin:-9px -9px -9px -4px;padding:0;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;color:var(--mu)}'+
+ '.pgi span{width:20px;height:20px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mu) 60%,transparent);font:italic 700 12px/18px Georgia,serif;text-align:center}'+
+ '.pgi[aria-expanded="true"] span{border-color:var(--ac);color:var(--ac)}'+
+ '.pgx{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--mu)}';
+document.head.appendChild(css);
+})();
+</script>
+
+
 </body></html>
