@@ -509,6 +509,7 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){retur
 function n(v){v=parseFloat(v);return isFinite(v)?v:0}
 function r1(v){return Math.round(v*10)/10}
 function nf(v){return r1(v).toLocaleString('en-IE')}
+function wUnit(){return S&&S.wunit==='lb'?'lb':'kg'}function wCv(v){return n(v)?(wUnit()==='lb'?n(v)*2.2046226218:n(v)):v}function wTx(kg){return nf(wCv(kg))+' '+wUnit()}function wT(a,b){return typeof LANG!=='undefined'&&LANG==='pl'?b:a}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('s')},1800)}
 function totals(s){var t={kcal:0,protein:0,carbs:0,fat:0,fibre:0};peek(s).meals.forEach(function(m){var x=mealMac(m,true);for(var k in t)t[k]+=x[k]});return t}
 var MAC=[['kcal','Calories','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
@@ -562,7 +563,7 @@ function rHome(){ensureDietMeals(cur);var e=evalDay(cur),w=wk(cur),t=totals(cur)
  '<button class="htile" data-go="meals"><span class="ic">🍽️</span><b>DIET</b><small>'+nf(Math.round(t.kcal))+' / '+nf(tg)+' kcal</small>'+bar(tg?t.kcal/tg*100:0,t.kcal<=tg*1.1&&t.kcal>=tg*.9)+'</button>'+
  '<button class="htile" data-go="habits"><span class="ic">✅</span><b>HABITS</b><small>'+hit+'/'+S.habits.length+' hit</small></button>'+
  '<button class="htile" data-go="report"><span class="ic">📊</span><b>REPORT</b><small>'+(ws2==null?'No data this week':'Week score '+ws2+'%')+'</small></button>'+
- (function(){var ds=ciDates(),l=ds[ds.length-1],lw=ds.filter(function(d){return n(ci(d).w)}).pop();return'<button class="htile" data-go="plan"><span class="ic">🧮</span><b>CREATE PLAN</b><small>'+((S.plans||[]).length?S.plans.length+' saved · '+nf(S.plans[0].res.kcal)+' kcal':'Calories & meals')+'</small></button>'+'<button class="htile" data-go="checkin"><span class="ic">📸</span><b>CHECK-IN</b><small>'+(lw?nf(n(ci(lw).w))+' kg · '+dl(l):l?'Last '+dl(l):'Photos & weight')+'</small></button>'})()+'</div>'
+ (function(){var ds=ciDates(),l=ds[ds.length-1],lw=ds.filter(function(d){return n(ci(d).w)}).pop();return'<button class="htile" data-go="plan"><span class="ic">🧮</span><b>CREATE PLAN</b><small>'+((S.plans||[]).length?S.plans.length+' saved · '+nf(S.plans[0].res.kcal)+' kcal':'Calories & meals')+'</small></button>'+'<button class="htile" data-go="checkin"><span class="ic">📸</span><b>CHECK-IN</b><small>'+(lw?wTx(n(ci(lw).w))+' · '+dl(l):l?'Last '+dl(l):'Photos & weight')+'</small></button>'})()+'</div>'
  }
 function guessType(){var h=new Date().getHours();return h<11?'Breakfast':h<15?'Lunch':h<17?'Snack':'Dinner'}
 function reportText(s){var e=evalDay(s),L=['AT Fitness report – '+fmt(s),'Score: '+e.score+'% ('+e.hits+'/'+e.items.length+' targets hit)',''];
@@ -579,7 +580,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v170 · 9 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v171 · 10 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -1812,7 +1813,7 @@ function rCheckin(){var c=ci(cur)||{w:'',bf:'',m:{},f:{},notes:'',photos:{}},ds=
  if(!thumbsLoaded[cur])loadThumbs(cur).then(function(){if(tab==='checkin')rCheckin()});
  var prev=ds.filter(function(d){return d<cur&&n(ci(d).w)}).pop();
  el.innerHTML='<div class="card"><h2>Photos · '+fmt(cur,{day:'numeric',month:'short'})+'</h2><div class="pgrid">'+POSES.map(function(p){return slot(cur,p,true)}).join('')+'</div><p class="mu">'+(window.LANG==='pl'?'Zdjęcia są zapisane na tym telefonie i kopiowane na Twoje konto, gdy jesteś zalogowany.':'Photos are saved on this phone and backed up to your account when you’re signed in.')+'</p></div>'+
- '<div class="card"><h2>Body</h2><div class="g2"><div><label>Weight (kg)</label><input type="number" step="0.1" inputmode="decimal" data-ci="w" value="'+(c.w||'')+'"></div><div><label>Body fat % (optional)</label><input type="number" step="0.1" inputmode="decimal" data-ci="bf" value="'+(c.bf||'')+'"></div></div>'+(prev&&n(c.w)?'<p class="mu">vs '+dl(prev)+': <b class="pur">'+sgn(n(c.w)-n(ci(prev).w),' kg')+'</b></p>':'')+
+ '<div class="card"><h2>Body</h2><div><label>Body fat % (optional)</label><input type="number" step="0.1" inputmode="decimal" data-ci="bf" value="'+(c.bf||'')+'"></div>'+
  '<h3 style="margin-top:12px">Measurements (cm, optional)</h3><div class="g2">'+MEAS.map(function(m){return'<div><label>'+m[1]+'</label><input type="number" step="0.1" inputmode="decimal" data-cim="'+m[0]+'" value="'+((c.m||{})[m[0]]||'')+'"></div>'}).join('')+'</div></div>'+
  '<div class="card"><h2>How you feel today</h2>'+FEEL.map(function(f){var v=(c.f||{})[f[0]];return'<div class="feel"><div>'+f[1]+'</div><div class="emo">'+f[2].map(function(e,i){return'<button class="'+(v===i+1?'on':'')+'" data-cf="'+f[0]+'.'+(i+1)+'" aria-label="'+f[1]+' '+(i+1)+'">'+e+'</button>'}).join('')+'</div></div>'}).join('')+
  '<label>Notes</label><textarea id="cinotes" rows="3" placeholder="Anything worth noting…">'+esc(c.notes||'')+'</textarea>'+(ci(cur)?'<button class="sm dang" style="margin-top:10px" data-cidel="'+cur+'">✕ Delete this check-in</button>':'')+'</div>'+
@@ -1825,7 +1826,7 @@ function compareCard(ds){if(ds.length<2)return'<div class="card full"><h2>Compar
  return'<div class="card full" id="cmp"><h2>Compare</h2><div class="g2"><div><label>Before</label><select id="cmpa">'+opt(ciCmp.a)+'</select></div><div><label>After</label><select id="cmpb">'+opt(ciCmp.b)+'</select></div></div>'+
  '<div class="seg" style="margin-top:10px">'+POSES.map(function(p){return'<button class="sm'+(ciCmp.pose===p[0]?' on':'')+'" data-cpose="'+p[0]+'">'+p[1].replace(' side','')+'</button>'}).join('')+'</div>'+
  '<div class="pgrid" style="margin-top:10px">'+slot(ciCmp.a,[P[0],dl(ciCmp.a)],false)+slot(ciCmp.b,[P[0],dl(ciCmp.b)],false)+'</div>'+
- '<table><tr><th></th><th>'+dl(ciCmp.a)+'</th><th>'+dl(ciCmp.b)+'</th><th>Change</th></tr>'+row('Weight (kg)',A.w,B.w,' kg')+row('Body fat %',A.bf,B.bf,'%')+MEAS.map(function(m){return row(m[1],(A.m||{})[m[0]],(B.m||{})[m[0]],' cm')}).join('')+'</table></div>'}
+ '<table><tr><th></th><th>'+dl(ciCmp.a)+'</th><th>'+dl(ciCmp.b)+'</th><th>Change</th></tr>'+(wUnit()==='lb'?row(wT('Weight (lb)','Waga (lb)'),wCv(A.w),wCv(B.w),' lb'):row('Weight (kg)',A.w,B.w,' kg'))+row('Body fat %',A.bf,B.bf,'%')+MEAS.map(function(m){return row(m[1],(A.m||{})[m[0]],(B.m||{})[m[0]],' cm')}).join('')+'</table></div>'}
 function viewPhoto(k){pGet(k).then(function(v){if(!v)return;var m=document.getElementById('pvm');m.innerHTML='<img src="'+v.full+'" alt=""><button class="pri" id="pvX">Close</button>';m.style.display='flex'})}
 document.addEventListener('change',function(ev){var e=ev.target,D=e.dataset;
  if(D.pf&&e.files&&e.files[0])savePhoto(cur,D.pf,e.files[0]);
@@ -2277,7 +2278,7 @@ var HTILES={
   {ic:'🔥',t:'CARDIO',s:function(){var b=burned(cur);return b?nf(b)+' kcal burned':'Log cardio'},go:function(){tab='cardio';cv.open=true;render();scrollTo(0,0)}},
   {ic:'📚',t:'EXERCISES',s:function(){var n2=exLibStats().length;return n2?n2+' trained · PRs':'Library & PRs'},go:function(){tab='exlib';render();scrollTo(0,0)}},
   {ic:'✅',t:'HABITS',s:function(){return habHit()+'/'+S.habits.length+' hit'},go:function(){tab='habits';render();scrollTo(0,0)}},
-  {ic:'📸',t:'CHECK-IN',s:function(){var ds=ciDates(),l=ds[ds.length-1],lw=ds.filter(function(d){return n(ci(d).w)}).pop();return lw?nf(n(ci(lw).w))+' kg · '+dl(l):l?'Last '+dl(l):'Photos & weight'},go:function(){tab='checkin';render();scrollTo(0,0)}},
+  {ic:'📸',t:'CHECK-IN',s:function(){var ds=ciDates(),l=ds[ds.length-1],lw=ds.filter(function(d){return n(ci(d).w)}).pop();return lw?wTx(n(ci(lw).w))+' · '+dl(l):l?'Last '+dl(l):'Photos & weight'},go:function(){tab='checkin';render();scrollTo(0,0)}},
   {ic:'📈',t:'TRAINING REPORT',s:function(){return 'Lifts · cardio · watch'},go:function(){openReport('train')}}],
  diet:[
   {ic:'🍽️',t:'DIET',s:function(){var t=totals(cur),g=n(TG(cur).kcal);return nf(Math.round(t.kcal))+' / '+nf(g)+' kcal'},bar:function(){var t=totals(cur),g=n(TG(cur).kcal);return bar(g?t.kcal/g*100:0,t.kcal<=g*1.1&&t.kcal>=g*.9)},go:function(){tab='meals';dv=null;render();scrollTo(0,0)}},
@@ -2574,7 +2575,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v170</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v171</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4887,7 +4888,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v170 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v171 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -8775,7 +8776,7 @@ bodyReport=function(days){var wi=days.filter(function(d){return ci(d)&&n(ci(d).w
  (ch?'<h3 style="margin-top:12px">Measurement changes ('+dl(first)+' → '+dl(last)+')</h3><table>'+ch+'</table>':fu.length===1?'<p class="mu" style="margin-top:10px">One full check-in in this range – add another with measurements to see changes.</p>':'')+(fa?'<h3 style="margin-top:12px">How you felt · averages</h3>'+fa:'')+'</div>'};
 /* ---------- compare: newest by default ---------- */
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='cmpa')ciCmp.aU=1;if(t&&t.id==='cmpb')ciCmp.bU=1},true);
-compareCard=function(ds){var L=fullDates();if(L.length<2)L=ds;if(L.length<2)return'<div class="card full"><h2>Compare</h2><p class="mu">Do at least two full check-ins (photos or measurements) to compare.</p></div>';
+compareCard=function(ds){var L=fullDates();if(L.length<2)return'<div class="card full"><h2>Compare</h2><p class="mu">Do at least two full check-ins (photos or measurements) to compare.</p></div>';
  if(!ciCmp.bU||L.indexOf(ciCmp.b)<0){ciCmp.b=L[L.length-1];ciCmp.bU=0}if(!ciCmp.aU||L.indexOf(ciCmp.a)<0||ciCmp.a>=ciCmp.b){var pv=L.filter(function(d){return d<ciCmp.b});ciCmp.a=pv.length?pv[pv.length-1]:L[0];ciCmp.aU=0}
  var A=ci(ciCmp.a),B=ci(ciCmp.b),P=POSES.find(function(p){return p[0]===ciCmp.pose})||POSES[0];
  [ciCmp.a,ciCmp.b].forEach(function(d){if(!thumbsLoaded[d])loadThumbs(d).then(function(){if(tab==='checkin')rCheckin()})});
@@ -8784,13 +8785,13 @@ compareCard=function(ds){var L=fullDates();if(L.length<2)L=ds;if(L.length<2)retu
  return'<div class="card full" id="cmp"><h2>Compare</h2><div class="g2"><div><label>Before</label><select id="cmpa">'+opt(ciCmp.a)+'</select></div><div><label>After</label><select id="cmpb">'+opt(ciCmp.b)+'</select></div></div>'+
  '<div class="seg" style="margin-top:10px">'+POSES.map(function(p){return'<button class="sm'+(ciCmp.pose===p[0]?' on':'')+'" data-cpose="'+p[0]+'">'+p[1].replace(' side','')+'</button>'}).join('')+'</div>'+
  '<div class="pgrid" style="margin-top:10px">'+slot(ciCmp.a,[P[0],dl(ciCmp.a)],false)+slot(ciCmp.b,[P[0],dl(ciCmp.b)],false)+'</div>'+
- '<table><tr><th></th><th>'+dl(ciCmp.a)+'</th><th>'+dl(ciCmp.b)+'</th><th>Change</th></tr>'+row('Weight (kg)',A.w,B.w,' kg')+row('Body fat %',A.bf,B.bf,'%')+MEAS.map(function(m){return row(m[1],(A.m||{})[m[0]],(B.m||{})[m[0]],' cm')}).join('')+'</table></div>'};
+ '<table><tr><th></th><th>'+dl(ciCmp.a)+'</th><th>'+dl(ciCmp.b)+'</th><th>Change</th></tr>'+(wUnit()==='lb'?row(wT('Weight (lb)','Waga (lb)'),wCv(A.w),wCv(B.w),' lb'):row('Weight (kg)',A.w,B.w,' kg'))+row('Body fat %',A.bf,B.bf,'%')+MEAS.map(function(m){return row(m[1],(A.m||{})[m[0]],(B.m||{})[m[0]],' cm')}).join('')+'</table></div>'};
 /* ---------- history: full check-ins vs weigh-ins, by week ---------- */
 function histHtml(){var ds=ciDates();if(!ds.length)return'<h2>History</h2><p class="mu">No check-ins yet.</p>';var W={};ds.forEach(function(d){var m=monday(d);(W[m]=W[m]||[]).push(d)});
  return'<h2>History</h2>'+Object.keys(W).sort().reverse().map(function(m){var L=W[m],fu=L.filter(function(d){return ciFull(ci(d))}),wi=L.filter(function(d){return!ciFull(ci(d))&&n(ci(d).w)}),ot=L.filter(function(d){return!ciFull(ci(d))&&!n(ci(d).w)}),ws=L.filter(function(d){return n(ci(d).w)});
-  var h='<div class="cihw"><div class="cihwh">Week of '+fmt(m,{day:'numeric',month:'short'})+(ws.length>1?' · <b class="pur">'+sgn(n(ci(ws[ws.length-1]).w)-n(ci(ws[0]).w),' kg')+'</b>':'')+'</div>';
-  h+=fu.slice().reverse().map(function(d){var x=ci(d),np=Object.keys(x.photos||{}).filter(function(k){return x.photos[k]}).length,nm=Object.keys(x.m||{}).filter(function(k){return n(x.m[k])}).length;return'<button class="psum" data-cid="'+d+'"><b>📸 '+fmt(d,{weekday:'short',day:'numeric',month:'short'})+(d===cur?' · open':'')+'</b><small>'+[n(x.w)?nf(n(x.w))+' kg':'',n(x.bf)?nf(n(x.bf))+'% BF':'',np?np+' photo'+(np===1?'':'s'):'',nm?nm+' measurement'+(nm===1?'':'s'):''].filter(Boolean).join(' · ')+'</small></button>'}).join('');
-  var dd=wi.concat(ot).sort();if(dd.length)h+='<div class="ciwi"><span class="mu">Daily weigh-ins</span><div class="ciwic">'+dd.map(function(d){var x=ci(d);return'<button class="sm'+(d===cur?' on':'')+'" data-cid="'+d+'">'+fmt(d,{weekday:'short'})+' '+(n(x.w)?nf(n(x.w)):'✓')+'</button>'}).join('')+'</div></div>';
+  var h='<div class="cihw"><div class="cihwh">Week of '+fmt(m,{day:'numeric',month:'short'})+(ws.length>1?' · <b class="pur">'+sgn(wCv(ci(ws[ws.length-1]).w)-wCv(ci(ws[0]).w),' '+wUnit())+'</b>':'')+'</div>';
+  h+=fu.slice().reverse().map(function(d){var x=ci(d),np=Object.keys(x.photos||{}).filter(function(k){return x.photos[k]}).length,nm=Object.keys(x.m||{}).filter(function(k){return n(x.m[k])}).length;return'<button class="psum" data-cid="'+d+'"><b>📸 '+fmt(d,{weekday:'short',day:'numeric',month:'short'})+(d===cur?' · open':'')+'</b><small>'+[n(x.w)?wTx(n(x.w)):'',n(x.bf)?nf(n(x.bf))+'% BF':'',np?np+' photo'+(np===1?'':'s'):'',nm?nm+' measurement'+(nm===1?'':'s'):''].filter(Boolean).join(' · ')+'</small></button>'}).join('');
+  var dd=wi.concat(ot).sort();if(dd.length)h+='<div class="ciwi"><span class="mu">Daily weigh-ins</span><div class="ciwic">'+dd.map(function(d){var x=ci(d);return'<button class="sm'+(d===cur?' on':'')+'" data-cid="'+d+'">'+fmt(d,{weekday:'short'})+' '+(n(x.w)?nf(wCv(x.w)):'✓')+'</button>'}).join('')+'</div></div>';
   return h+'</div>'}).join('')}
 /* ---------- weekly check-in report ---------- */
 var CIR={on:false,to:null};window.CIR=CIR;
@@ -16169,6 +16170,76 @@ if(typeof whyNote==='function'){var _wn=whyNote;whyNote=function(R,i){var h=_wn.
   return h}catch(e){return h}}}
 if(typeof toast==='function'){var _to=toast;toast=function(m){try{if(isPL()&&typeof m==='string'){Object.keys(DISH_PL).forEach(function(k){if(m.indexOf(k)>=0)m=m.split(k).join(DISH_PL[k])})}}catch(e){}return _to.call(this,m)}}
 window.V170={tidy:tidy,DISH_PL:DISH_PL,dishPL:dishPL,trTitles:trTitles};
+})();
+</script>
+
+<script>/* v171: daily weight logger in Check-in (one source of truth: ci.w, kg) */
+(function(){
+var LB=2.2046226218,W171={range:30,t:0};window.W171=W171;
+function PL(){return typeof LANG!=='undefined'&&LANG==='pl'}
+function T(en,p){return PL()?p:en}
+function unit(){return S.wunit==='lb'?'lb':'kg'}
+function toU(kg){return unit()==='lb'?kg*LB:kg}
+function fromU(v){return unit()==='lb'?v/LB:v}
+function r3(v){return Math.round(v*1000)/1000}
+function wd(d){try{return pd(d).toLocaleDateString(PL()?'pl-PL':'en-IE',{day:'numeric',month:'short'}).replace(/\s/,'\u00a0')}catch(e){return dl(d)}}
+function wdates(){return ciDates().filter(function(d){return n(ci(d).w)>0})}
+function wavg(d,ds){var a=ds.filter(function(x){return x<=d&&x>=add(d,-6)}).map(function(x){return n(ci(x).w)});return a.length?{v:a.reduce(function(p,q){return p+q},0)/a.length,n:a.length}:null}
+window.wAvg7=function(d){return wavg(d,wdates())};
+function chart(ds,to){
+ var rg=W171.range,from=rg===0?(ds.length?ds[0]:to):add(to,-(rg-1));if(rg===0&&from>to)from=to;
+ var P=ds.filter(function(d){return d>=from&&d<=to});if(!P.length)return'';
+ var span=Math.max(1,Math.round((pd(to)-pd(from))/864e5));if(rg===0&&span<6){from=add(to,-6);span=6}
+ var A=P.map(function(d){return{d:d,v:toU(wavg(d,ds).v)}}),V=P.map(function(d){return{d:d,v:toU(n(ci(d).w))}}),g=n(S.wgoal)>0?toU(n(S.wgoal)):null;
+ var all=V.map(function(p){return p.v}).concat(A.map(function(p){return p.v}));if(g!=null)all.push(g);
+ var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(mx-mn<1){var m=(mx+mn)/2;mn=m-.5;mx=m+.5}var pad=(mx-mn)*.14;mn-=pad;mx+=pad;
+ var Wd=340,H=150,pl=34,pr=8,pt=10,pb=18,X=function(d){return pl+(Wd-pl-pr)*Math.round((pd(d)-pd(from))/864e5)/span},Y=function(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn))};
+ var s='<svg viewBox="0 0 '+Wd+' '+H+'" class="chart wlch" role="img" aria-label="'+T('Weight chart','Wykres wagi')+'">';
+ [0,.5,1].forEach(function(f){var v=mn+(mx-mn)*f,y=Y(v);s+='<line x1="'+pl+'" x2="'+Wd+'" y1="'+y+'" y2="'+y+'" stroke="var(--t2)"/><text x="'+(pl-4)+'" y="'+(y+3)+'" text-anchor="end" class="ax">'+(Math.round(v*10)/10)+'</text>'});
+ if(g!=null){var gy=Y(g);s+='<line x1="'+pl+'" x2="'+Wd+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4" class="wlgl"/><text x="'+(Wd-2)+'" y="'+(gy-4)+'" text-anchor="end" class="ax" style="fill:var(--warn)">'+T('Goal','Cel')+' '+(Math.round(g*10)/10)+'</text>'}
+ V.forEach(function(p){s+='<circle class="wlpt" cx="'+X(p.d)+'" cy="'+Y(p.v)+'" r="'+(p.d===to?5:3)+'" style="fill:'+(p.d===to?'var(--mag)':'var(--mu)')+';opacity:'+(p.d===to?1:.75)+'"><title>'+wd(p.d)+': '+nf(p.v)+' '+unit()+'</title></circle>'});
+ if(A.length>1)s+='<polyline class="wlav" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+A.map(function(p){return X(p.d)+','+Y(p.v)}).join(' ')+'"/>';
+ else s+='<circle cx="'+X(A[0].d)+'" cy="'+Y(A[0].v)+'" r="2" style="fill:var(--ac)"/>';
+ [[from,'start'],[add(from,Math.round(span/2)),'middle'],[to,'end']].forEach(function(t,i){var x=i===0?pl:i===2?Wd-pr:X(t[0]);s+='<text x="'+x+'" y="'+(H-4)+'" text-anchor="'+t[1]+'" class="ax">'+wd(t[0])+'</text>'});
+ return s+'</svg><div class="wlleg"><span><i class="wld"></i>'+T('Daily','Dziennie')+'</span><span><i class="wla"></i>'+T('7-day average','Średnia 7 dni')+'</span>'+(g!=null?'<span><i class="wlg"></i>'+T('Goal','Cel')+'</span>':'')+'</div>'}
+function card(){
+ var ds=wdates(),isT=cur===todayIso(),c=ci(cur),has=!!(c&&n(c.w)>0),kg=has?n(c.w):0,u=unit();
+ var pv=ds.filter(function(d){return d<cur}).pop(),lst=ds.filter(function(d){return d<=cur}).pop(),av=has?wavg(cur,ds):null,g=n(S.wgoal)>0?n(S.wgoal):0;
+ var h='<div class="card full notidy wlcard" id="wl171"><div class="wlh"><h2>'+(isT?T('Today’s weight','Dzisiejsza waga'):T('Weight','Waga')+' · '+wd(cur))+'</h2><div class="wlu" role="group" aria-label="'+T('Unit','Jednostka')+'"><button data-wlu="kg" class="sm'+(u==='kg'?' on':'')+'">kg</button><button data-wlu="lb" class="sm'+(u==='lb'?' on':'')+'">lb</button></div></div>'+
+ '<div class="wlin"><input id="wlin" type="number" step="0.1" min="0" inputmode="decimal" enterkeyhint="done" aria-label="'+T('Weight','Waga')+' ('+u+')" placeholder="'+u+'" value="'+(has?(Math.round(toU(kg)*10)/10):'')+'"><button class="pri" data-wl="save">'+(has?T('Update','Zaktualizuj'):T('Log','Zapisz'))+'</button>'+(has?'<button class="sm dang wlx" data-wl="del" aria-label="'+T('Delete weight','Usuń wagę')+'">✕</button>':'')+'</div>';
+ if(ds.length){
+  var ch=has&&pv?toU(kg)-toU(n(ci(pv).w)):null,tg=lst?(has?kg:n(ci(lst).w))-g:null;
+  var tile=function(v,l){return'<div><b>'+v+'</b><small>'+l+'</small></div>'};
+  h+='<div class="wlt">'+tile(ch!=null?sgn(ch,' '+u):'–',ch!=null?T('vs ','wobec ')+wd(pv):T('Change','Zmiana'))+tile(av&&av.n>1?nf(toU(av.v))+' '+u:'–',T('7-day avg','Śr. 7 dni'))+tile(g&&tg!=null?(Math.abs(tg)<.05?T('Reached','Osiągnięty'):nf(Math.abs(toU(tg)))+' '+u):'–',T('To goal','Do celu'))+'</div>';
+  if(!has&&lst)h+='<p class="mu wlnote">'+T('Last weigh-in: ','Ostatni pomiar: ')+wTx(n(ci(lst).w))+' · '+wd(lst)+'</p>';
+  h+=chart(ds,cur);
+  if(ds.length>1)h+='<div class="seg wlr">'+[[30,T('30 days','30 dni')],[90,T('90 days','90 dni')],[0,T('All','Wszystko')]].map(function(r){return'<button class="sm'+(W171.range===r[0]?' on':'')+'" data-wlr="'+r[0]+'">'+r[1]+'</button>'}).join('')+'</div>'}
+ else h+='<p class="mu wlnote">'+T('Log your weight any day you like. Your 7-day average and chart will show up here.','Wpisuj wagę, kiedy chcesz. Tutaj pojawi się Twoja średnia z 7 dni i wykres.')+'</p>';
+ h+='<div class="wlgoal"><label for="wlgoal">'+T('Goal weight (optional)','Waga docelowa (opcjonalnie)')+'</label><input id="wlgoal" type="number" step="0.1" min="0" inputmode="decimal" placeholder="'+u+'" value="'+(g?Math.round(toU(g)*10)/10:'')+'"></div></div>';
+ return h}
+function parse(v){v=String(v).replace(',','.').trim();if(v==='')return null;var x=parseFloat(v);if(!isFinite(x))return NaN;return x}
+function okKg(k){return k>=20&&k<=400}
+function logW(v,quiet){var x=parse(v);if(x==null)return false;var k=r3(fromU(x));if(!isFinite(k)||!okKg(k)){toast(T('Enter a weight between '+(unit()==='lb'?'44 and 880 lb':'20 and 400 kg'),'Podaj wagę od '+(unit()==='lb'?'44 do 880 lb':'20 do 400 kg')));return false}
+ var c=ciW();c.w=k;if(S.watch&&S.watch.filled&&S.watch.filled.kg)delete S.watch.filled.kg[cur];save();if(!quiet)toast(T('Weight logged','Waga zapisana'));return true}
+var _r=rCheckin;window.rCheckin=rCheckin=function(){if(window.CIR&&CIR.on)return _r.apply(this,arguments);_r.apply(this,arguments);var el=document.getElementById('t-checkin');if(!el)return;
+ var o=document.getElementById('wl171');if(o)o.remove();var b=el.querySelector('.wcrb');var h=card();if(b)b.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h)};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-wl],[data-wlu],[data-wlr]');if(!b)return;var D=b.dataset;
+ if(D.wl==='save'){var i=document.getElementById('wlin');clearTimeout(W171.t);if(i&&i.value===''){toast(T('Type your weight first','Najpierw wpisz wagę'));i.focus();return}if(i&&logW(i.value)){rCheckin()}}
+ else if(D.wl==='del'){undoDel(T('Weight deleted','Waga usunięta'),function(){var d=day(cur);if(d.ci){d.ci.w='';if(!hasCI(d.ci))delete d.ci}})}
+ else if(D.wlu){S.wunit=D.wlu==='lb'?'lb':'kg';save();rCheckin()}
+ else if(D.wlr!==undefined){W171.range=+D.wlr;rCheckin()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='wlin'){e.preventDefault();clearTimeout(W171.t);if(logW(e.target.value)){e.target.blur();rCheckin()}}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;
+ if(t.id==='wlin'){if(t.value===''||!logW(t.value,1))return;clearTimeout(W171.t);W171.t=setTimeout(function(){toast(T('Weight logged','Waga zapisana'));if(tab==='checkin'&&document.activeElement!==document.getElementById('wlin'))rCheckin()},450)}
+ else if(t.id==='wlgoal'){var x=parse(t.value);if(x==null){delete S.wgoal;save();rCheckin()}else{var k=r3(fromU(x));if(!isFinite(k)||!okKg(k)){toast(T('Enter a weight between '+(unit()==='lb'?'44 and 880 lb':'20 and 400 kg'),'Podaj wagę od '+(unit()==='lb'?'44 do 880 lb':'20 do 400 kg')));rCheckin();return}S.wgoal=k;save();rCheckin()}}});
+var st=document.createElement('style');st.textContent='.wlcard .wlh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.wlcard .wlh h2{margin:0;min-width:0;overflow-wrap:anywhere}.wlu{display:flex;gap:4px;flex:0 0 auto}.wlu button{min-height:32px!important;min-width:44px;padding:0 10px;font-size:13px}.wlu button.on{background:var(--grad);color:var(--on)}'+
+ '.wlin{display:flex;gap:8px;align-items:center}.wlin input{flex:1 1 0;min-width:0;font-size:22px;font-weight:700;text-align:center}.wlin .pri{flex:0 0 auto;min-width:92px;min-height:48px}.wlin .wlx{flex:0 0 auto;min-width:44px;min-height:48px!important;padding:0}'+
+ '.wlt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.wlt div{background:var(--card2);border-radius:10px;padding:8px 4px;text-align:center;min-width:0}.wlt b{display:block;font-size:15px;white-space:nowrap}.wlt small{display:block;color:var(--mu);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '.wlnote{margin:8px 0 0}.wlcard .chart{margin-top:10px}.wlleg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:11px;color:var(--mu);margin-top:2px}.wlleg i{display:inline-block;vertical-align:middle;margin-right:4px}.wld{width:7px;height:7px;border-radius:50%;background:var(--mu)}.wla{width:14px;height:3px;border-radius:2px;background:var(--ac)}.wlg{width:14px;border-top:2px dashed var(--warn)}'+
+ '.wlr{margin-top:8px;flex-wrap:nowrap}.wlr button{min-height:34px;font-size:13px}.wlgoal{margin-top:12px;display:flex;align-items:center;gap:10px}.wlgoal label{flex:1 1 auto;margin:0;font-size:13px;color:var(--mu);min-width:0}.wlgoal input{flex:0 0 96px;width:96px;text-align:center}';document.head.appendChild(st);
+/* history / compare / report / tiles in the chosen unit */
+if(typeof bodyReport==='function'){var _br=bodyReport;bodyReport=function(days){var h=_br.apply(this,arguments);if(unit()!=='lb')return h;try{var wi=days.filter(function(d){return ci(d)&&n(ci(d).w)}),pts=wi.map(function(d){return{label:dl(d),v:toU(n(ci(d).w))}});var m=h.indexOf('<h3>Body weight'),e=m<0?-1:h.indexOf('</svg>',m);if(m>=0&&e>0)h=h.slice(0,m)+'<h3>'+T('Body weight','Masa ciała')+(pts.length>1?' · '+sgn(pts[pts.length-1].v-pts[0].v,' lb'):'')+'</h3>'+svgLine(pts,{fit:1})+h.slice(e+6)}catch(x){}return h}}
+window.V171={logW:logW,card:card,chart:chart,wavg:wavg,wdates:wdates};
 })();
 </script>
 
