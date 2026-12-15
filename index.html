@@ -580,7 +580,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v172 · 11 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v173 · 15 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4893,7 +4893,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v172 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v173 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -6287,7 +6287,7 @@ Storage.prototype.setItem=function(k,v){var tr=this===localStorage&&!suppress&&i
 Storage.prototype.removeItem=function(k){_rm.call(this,k)};
 
 var S={sb:null,user:null,prof:null,busy:0,ban:null,err:''},C={v:'feed',f:'all',posts:[],cm:{},open:null,img:{},blk:[],fol:[],reps:[],loading:0,draft:{body:'',vis:'public',img:null}};
-window.CLOUD.S=S;window.CLOUD.C=C;
+window.CLOUD.S=S;window.CLOUD.C=C;window.CLOUD.cfg={url:CFG.url,key:CFG.key};
 var loadP=null;
 function lib(){if(window.supabase&&window.supabase.createClient)return Promise.resolve();if(loadP)return loadP;loadP=new Promise(function(res,rej){var s=document.createElement('script');s.src='supabase.min.js';s.onload=res;s.onerror=function(){loadP=null;rej(new Error('Could not load sign-in library (offline?)'))};document.head.appendChild(s)});return loadP}
 function sb(){if(S.sb)return Promise.resolve(S.sb);return lib().then(function(){S.sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:AUTH_K,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
@@ -16265,6 +16265,129 @@ document.addEventListener('mousedown',function(ev){var t=ev.target;var b=t&&t.cl
 // gut / PCOS creators: Clear all
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-gdfclr]');if(!b)return;ev.stopImmediatePropagation();
  if(typeof GDV==='undefined'||!GDV)return;var c=GDV.c,I=gdIn(c),k=b.dataset.gdfclr;I[k]=[];gdSave();if(gdDraft(c)){GD.dr[c]=gdGen(c,gdDraft(c).seed);gdSave()}gdRe()},true);
+})();
+</script>
+
+<script>
+/* ---------- v173 Custom reminders + Web Push (English only) ---------- */
+(function(){
+var KEY='atf_reminders_v1',VAPID='BHwQ9u3jj4w1HUccqG8fcafEL6MEz2c3_CkEyPHqLTWSzXc5tBykAdNxM5vAIEJMFm39bkhZOtIsFWNK8nZMv2Y',DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ORD=[1,2,3,4,5,6,0],STALE=15*60e3;
+function uid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=[].map.call(b,function(x){return(x+256).toString(16).slice(1)}).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+function hex(n){return[].map.call(crypto.getRandomValues(new Uint8Array(n)),function(x){return(x+256).toString(16).slice(1)}).join('')}
+function ld(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}o=o||{};o.list=Array.isArray(o.list)?o.list:[];o.dev=o.dev||uid();o.sec=o.sec||hex(32);o.push=!!o.push;return o}
+var R=ld(),ED=null,SYNC={t:0,last:null,err:''};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){if(typeof toast==='function')toast('Could not save reminder (storage full)')}}
+function tz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}}
+function p2(n){return(n<10?'0':'')+n}
+function isoD(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+/* next fire (ms, local time zone) strictly after 'from'; null = never (past one-off / no days) */
+function nextFire(r,from){from=from==null?Date.now():from;var m=/^(\d{1,2}):(\d{2})$/.exec(r.time||'');if(!m)return null;var h=+m[1],mi=+m[2];
+ if(r.rep==='once'){var dm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(r.date||'');if(!dm)return null;var t=new Date(+dm[1],dm[2]-1,+dm[3],h,mi,0,0).getTime();return t>from?t:null}
+ var days=r.rep==='daily'?[0,1,2,3,4,5,6]:(r.days||[]);if(!days.length)return null;var f=new Date(from);
+ for(var i=0;i<9;i++){var c=new Date(f.getFullYear(),f.getMonth(),f.getDate()+i,h,mi,0,0);if(days.indexOf(c.getDay())<0)continue;if(c.getTime()>from)return c.getTime()}return null}
+function arm(r,from){r.nx=r.on?nextFire(r,from):null;if(r.on&&r.nx==null&&r.rep==='once')r.on=false}
+function ruleTx(r){if(r.rep==='daily')return'Every day';if(r.rep==='once'){var d=r.date?new Date(r.date+'T12:00:00'):null;return d?d.toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'}):'Once'}
+ var D=(r.days||[]).slice().sort(function(a,b){return ORD.indexOf(a)-ORD.indexOf(b)});if(D.length===7)return'Every day';if(D.join()==='1,2,3,4,5')return'Weekdays';if(D.join()==='6,0')return'Weekends';return D.map(function(x){return DN[x]}).join(', ')}
+function nxTx(r){if(!r.on||!r.nx)return r.rep==='once'&&!r.on?'Done':'Off';var d=new Date(r.nx),t=new Date(),tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);
+ var day=isoD(d)===isoD(t)?'today':isoD(d)===isoD(tm)?'tomorrow':d.toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'});return'Next: '+day+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function esc2(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function sorted(){return R.list.slice().sort(function(a,b){return(b.on-a.on)||((a.nx||9e15)-(b.nx||9e15))||(a.time<b.time?-1:1)})}
+/* ---------- push ---------- */
+function isIOS(){return/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function standalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}}
+function pushSupported(){return'serviceWorker' in navigator&&'PushManager' in window&&typeof Notification!=='undefined'}
+function pstate(){if(isIOS()&&!standalone())return'ios';if(!pushSupported())return'nosup';try{if(Notification.permission==='denied')return'denied'}catch(e){}return R.push&&Notification.permission==='granted'?'on':'off'}
+var swReg=null;function regSW(){if(!('serviceWorker' in navigator))return Promise.resolve(null);if(swReg)return Promise.resolve(swReg);
+ return navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(r){swReg=r;return r}).catch(function(e){console.warn('sw',e&&e.message);return null})}
+function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function client(){var C=window.CLOUD,S=C&&C.S;if(S&&S.user&&S.sb)return Promise.resolve(S.sb);var cfg=C&&C.cfg;if(!cfg)return Promise.reject(new Error('no config'));
+ var ready=window.supabase&&window.supabase.createClient?Promise.resolve():new Promise(function(res,rej){var s=document.createElement('script');s.src='supabase.min.js';s.onload=res;s.onerror=function(){rej(new Error('offline'))};document.head.appendChild(s)});
+ return ready.then(function(){if(!client.a)client.a=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'atf-rem-anon',detectSessionInUrl:false}});return client.a})}
+function payload(){return R.list.map(function(r){return{id:r.id,message:r.msg,rep:r.rep,time:r.time,date:r.rep==='once'?r.date:null,days:r.rep==='days'?r.days:null,enabled:!!r.on,next_fire_at:r.on&&r.nx?new Date(r.nx).toISOString():null}})}
+function signedIn(){var S=window.CLOUD&&window.CLOUD.S;return!!(S&&S.user)}
+function syncNow(){if(!R.push&&!signedIn())return Promise.resolve();var a={p_device:R.dev,p_secret:R.sec,p_tz:tz(),p_reminders:payload()};SYNC.last=a.p_reminders;
+ return client().then(function(c){return c.rpc('atf_rem_sync',a)}).then(function(r){SYNC.err=r&&r.error?(r.error.message||'error'):''}).catch(function(e){SYNC.err=e&&e.message||'offline'})}
+function queueSync(){clearTimeout(SYNC.t);SYNC.t=setTimeout(syncNow,1200)}
+function pushOn(){var st=pstate();if(st==='ios'||st==='nosup')return rr();
+ Notification.requestPermission().then(function(p){if(p!=='granted'){toast('Notifications not allowed');rr();throw 0}return regSW()}).then(function(reg){if(!reg)throw new Error('Service worker unavailable');return(navigator.serviceWorker.ready||Promise.resolve(reg))})
+ .then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)})})})
+ .then(function(sub){R.push=true;persist();rr();toast('Reminder notifications on');var j=sub.toJSON?sub.toJSON():sub;
+  return client().then(function(c){return c.rpc('atf_push_set',{p_device:R.dev,p_secret:R.sec,p_tz:tz(),p_sub:j,p_ua:navigator.userAgent})}).then(function(r){SYNC.err=r&&r.error?(r.error.message||'error'):'';return syncNow()}).catch(function(e){SYNC.err=e&&e.message||'offline'})})
+ .catch(function(e){if(e===0)return;R.push=false;persist();toast('Could not turn on notifications');console.warn('push',e&&e.message);rr()})}
+function pushOff(){R.push=false;persist();rr();regSW().then(function(reg){return reg&&reg.pushManager.getSubscription()}).then(function(s){return s&&s.unsubscribe()}).catch(function(){});
+ client().then(function(c){return c.rpc('atf_push_set',{p_device:R.dev,p_secret:R.sec,p_tz:tz(),p_sub:null})}).catch(function(){})}
+/* ---------- in-app firing ---------- */
+function alertBox(list){var o=document.getElementById('remal');if(o)o.remove();var d=document.createElement('div');d.id='remal';d.setAttribute('role','alertdialog');
+ d.innerHTML='<div class="rmab"><h2>⏰ Reminder</h2>'+list.map(function(r){return'<p class="rmam">'+esc2(r.msg)+'</p>'}).join('')+'<button class="pri" data-rm="ack" style="width:100%">OK</button></div>';document.body.appendChild(d);
+ if(!R.push&&document.hidden&&typeof Notification!=='undefined'&&Notification.permission==='granted')list.forEach(function(r){try{new Notification('AT Fitness',{body:r.msg,tag:'atf-rem-'+r.id,icon:'icon-192.png'})}catch(e){}})}
+function tick(now){now=now||Date.now();var fire=[],ch=0;R.list.forEach(function(r){if(!r.on)return;if(r.nx==null){arm(r,now);ch=1;return}if(r.nx>now)return;if(now-r.nx<STALE)fire.push(r);arm(r,now);ch=1});
+ if(ch){persist();if(typeof tab!=='undefined'&&tab==='settings'&&!ED)rr()}if(fire.length)alertBox(fire);return fire}
+function remUndo(fn){if(typeof UD==='undefined'){toast('Reminder deleted');return}clearTimeout(UD.t);var tt=document.getElementById('toast');tt&&tt.classList.remove('s');var u=document.getElementById('undo');if(!u){u=document.createElement('div');u.id='undo';document.body.appendChild(u)}
+ u.innerHTML='<span>🗑 Reminder deleted</span><button id="undoB">Undo</button>';u.classList.add('s');UD.f=fn;UD.t=setTimeout(function(){u.classList.remove('s');UD.f=null},6000)}
+/* ---------- UI (Settings only) ---------- */
+function pushRow(){var st=pstate();
+ if(st==='on')return'<div class="rmps on"><span>🔔 <b>Notifications on</b> for this device — reminders arrive even when the app is closed.</span><button class="sm" data-rm="poff">Turn off</button></div>'+(SYNC.err?'<p class="mu rmsm">Couldn\'t reach the reminder server yet. Reminders still show while the app is open.</p>':'');
+ if(st==='ios')return'<div class="rmps"><span>📲 <b>Add AT Fitness to your Home Screen first</b> to get reminders when the app is closed: tap Share <b>⬆︎</b>, then <b>Add to Home Screen</b>, and open the app from there.</span></div>';
+ if(st==='nosup')return'<div class="rmps"><span>This browser can\'t receive push notifications. Reminders show while the app is open.</span></div>';
+ if(st==='denied')return'<div class="rmps"><span>🔕 Notifications are blocked for AT Fitness. Allow them in your phone\'s settings, then come back here.</span></div>';
+ return'<button class="pri rmon" data-rm="pon">🔔 Turn on reminder notifications</button><p class="mu rmsm">Needed to get reminders when the app is closed.</p>'}
+function formH(){var e=ED,t=new Date();return'<div class="rmf" id="rmform"><h3>'+(e.isNew?'New reminder':'Edit reminder')+'</h3>'+
+ '<label for="rmmsg">Message</label><input id="rmmsg" maxlength="120" placeholder="e.g. Take creatine" value="'+esc2(e.msg)+'" autocomplete="off">'+
+ '<label for="rmtime">Time</label><input id="rmtime" type="time" value="'+esc2(e.time)+'">'+
+ '<label>Repeat</label><div class="rmseg">'+[['once','Once'],['daily','Daily'],['days','Pick days']].map(function(o){return'<button type="button" class="'+(e.rep===o[0]?'on':'')+'" data-rm="rep" data-v="'+o[0]+'" aria-pressed="'+(e.rep===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
+ (e.rep==='once'?'<label for="rmdate">Date</label><input id="rmdate" type="date" min="'+isoD(t)+'" value="'+esc2(e.date)+'">':'')+
+ (e.rep==='days'?'<div class="rmdays">'+ORD.map(function(d){var on=e.days.indexOf(d)>=0;return'<button type="button" class="'+(on?'on':'')+'" data-rm="day" data-v="'+d+'" aria-pressed="'+on+'" aria-label="'+DN[d]+'">'+DN[d].slice(0,2)+'</button>'}).join('')+'</div>':'')+
+ (e.err?'<p class="rmerr">'+esc2(e.err)+'</p>':'')+
+ '<div class="rmact"><button type="button" data-rm="cancel">Cancel</button><button type="button" class="pri" data-rm="save">Save</button></div></div>'}
+function sumTx(){var L=sorted(),on=L.filter(function(r){return r.on&&r.nx});if(!L.length)return'No reminders yet';return L.length+' reminder'+(L.length===1?'':'s')+' · '+(on.length?nxTx(on[0]).replace('Next: ','next '):'all off')}
+function card(){var L=sorted();return'<div class="card" id="remc"><h2>⏰ Reminders</h2><p class="rmsum" hidden>'+esc2(sumTx())+'</p>'+pushRow()+
+ (L.length?'<div class="rml">'+L.map(function(r){return'<div class="rmi'+(r.on?'':' off')+'" data-id="'+r.id+'"><button class="ck'+(r.on?' on':'')+'" data-rm="tg" data-id="'+r.id+'" aria-label="'+(r.on?'Turn off':'Turn on')+' reminder">'+(r.on?'✓':'')+'</button>'+
+  '<button type="button" class="rmtx" data-rm="edit" data-id="'+r.id+'" aria-label="Edit reminder"><b>'+esc2(r.msg)+'</b><small>'+r.time+' · '+esc2(ruleTx(r))+'</small><small class="mu">'+nxTx(r)+'</small></button>'+
+  '<button class="sm xb rmx" data-rm="del" data-id="'+r.id+'" aria-label="Delete reminder">✕</button></div>'}).join('')+'</div>':(ED?'':'<p class="mu rmsm">No reminders yet. Add your own, e.g. “Take creatine” at 08:00 or “Stretch” every weekday.</p>'))+
+ (ED?formH():'<button class="rmadd" data-rm="add">＋ Add reminder</button>')+'</div>'}
+function rr(){if(typeof tab==='undefined'||tab!=='settings')return;var o=document.getElementById('remc');if(!o)return;var d=document.createElement('div');d.innerHTML=card();var n=d.firstChild,cli=o.querySelector(':scope>.clb>.cli');
+ if(cli){var h=n.querySelector('h2');if(h)h.remove();cli.innerHTML=n.innerHTML;var cs=o.querySelector(':scope>.clh .cls');if(cs)cs.textContent=sumTx()}else o.replaceWith(n)}
+function place(){var el=document.getElementById('t-settings');if(!el)return;var o=document.getElementById('remc');if(o)o.remove();var a=document.getElementById('k4nset')||el.querySelector('.sy-card');
+ if(a)a.insertAdjacentHTML('afterend',card());else{var f=el.querySelector('p.full');if(f)f.insertAdjacentHTML('beforebegin',card());else el.insertAdjacentHTML('beforeend',card())}}
+var _rs173=rSettings;rSettings=function(){var r=_rs173.apply(this,arguments);try{place()}catch(e){console.warn(e)}return r};
+function readForm(){if(!ED)return;var g=function(i){var x=document.getElementById(i);return x?x.value:null},v;v=g('rmmsg');if(v!=null)ED.msg=v;v=g('rmtime');if(v!=null)ED.time=v;v=g('rmdate');if(v!=null)ED.date=v}
+function blank(){var t=new Date(Date.now()+36e5);return{isNew:1,id:uid(),msg:'',time:p2(t.getHours())+':00',rep:'daily',date:isoD(new Date()),days:[1,2,3,4,5],on:true}}
+function saveEd(){readForm();var e=ED,m=(e.msg||'').trim();
+ if(!m)e.err='Write a message for your reminder.';else if(!/^\d{2}:\d{2}$/.test(e.time||''))e.err='Pick a time.';else if(e.rep==='days'&&!e.days.length)e.err='Pick at least one day.';
+ else if(e.rep==='once'&&!/^\d{4}-\d{2}-\d{2}$/.test(e.date||''))e.err='Pick a date.';else if(e.rep==='once'&&nextFire(e)==null)e.err='That time has already passed — pick a later time or date.';else e.err='';
+ if(e.err){rr();var f=document.getElementById('rmform');if(f)f.scrollIntoView({block:'center'});return false}
+ var r={id:e.id,msg:m.slice(0,120),time:e.time,rep:e.rep,date:e.rep==='once'?e.date:null,days:e.rep==='days'?e.days.slice():null,on:true};arm(r);
+ var i=R.list.findIndex(function(x){return x.id===r.id});if(i>=0)R.list[i]=r;else R.list.push(r);ED=null;persist();queueSync();rr();toast(nxTx(r).replace('Next:','Reminder set for'));return true}
+document.addEventListener('input',function(e){if(ED&&e.target&&/^rm(msg|time|date)$/.test(e.target.id))readForm()},true);
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rm]');if(!b)return;var k=b.dataset.rm,id=b.dataset.id;
+ if(k==='ack'){ev.preventDefault();var o=document.getElementById('remal');if(o)o.remove();return}
+ if(!document.getElementById('remc')||!b.closest('#remc'))return;ev.preventDefault();ev.stopImmediatePropagation();
+ var r=id&&R.list.filter(function(x){return x.id===id})[0];
+ if(k==='pon')return pushOn();if(k==='poff')return pushOff();
+ if(k==='add'){ED=blank();rr();setTimeout(function(){var f=document.getElementById('rmform');if(f)f.scrollIntoView({block:'center'})},30);return}
+ if(k==='edit'&&r){ED={isNew:0,id:r.id,msg:r.msg,time:r.time,rep:r.rep,date:r.date||isoD(new Date()),days:(r.days||[1,2,3,4,5]).slice(),on:r.on};rr();setTimeout(function(){var f=document.getElementById('rmform');if(f)f.scrollIntoView({block:'center'})},30);return}
+ if(k==='cancel'){ED=null;rr();return}
+ if(k==='rep'){readForm();ED.rep=b.dataset.v;ED.err='';rr();return}
+ if(k==='day'){readForm();var d=+b.dataset.v,j=ED.days.indexOf(d);if(j>=0)ED.days.splice(j,1);else ED.days.push(d);ED.err='';rr();return}
+ if(k==='save'){saveEd();return}
+ if(k==='tg'&&r){r.on=!r.on;arm(r);if(r.rep==='once'&&!r.on&&r.nx==null&&!b.classList.contains('on')){}persist();queueSync();rr();if(r.on&&r.nx==null)toast('That one-off time has passed — edit it to pick a new time');return}
+ if(k==='del'&&r){var i=R.list.indexOf(r),cp=JSON.parse(JSON.stringify(r));R.list.splice(i,1);if(ED&&ED.id===r.id)ED=null;persist();queueSync();rr();
+  remUndo(function(){R.list.splice(Math.min(i,R.list.length),0,cp);persist();queueSync();rr();toast('Restored')});return}
+},true);
+var st=document.createElement('style');st.textContent='#remc .rmsm{font-size:12px;margin:6px 0 0}#remc .rmon,#remc .rmadd{width:100%;min-height:44px;margin-top:10px}'+
+ '#remc .rmps{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;background:var(--t1);border:1px solid var(--t3);font-size:13px;line-height:1.4;margin-top:8px}#remc .rmps span{min-width:0;flex:1 1 auto}#remc .rmps button{min-height:44px;flex:0 0 auto}'+
+ '#remc .rml{margin-top:8px}#remc .rmi{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--mu) 18%,transparent)}#remc .rmi.off .rmtx b{opacity:.55}'+
+ '#remc .rmtx{flex:1 1 auto;min-width:0;min-height:44px;background:none;border:0;padding:2px 0;text-align:left;color:var(--tx);display:block;font:inherit}#remc .rmtx b{display:block;color:var(--tx);font-size:14.5px;overflow-wrap:anywhere}#remc .rmtx small{display:block;font-size:12px;margin-top:2px}'+
+ '#remc .rmx{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:0 0 auto;font-size:18px}'+
+ '#remc .rmf{margin-top:10px;padding:12px;border-radius:12px;background:var(--t1);border:1px solid var(--t3)}#remc .rmf h3{margin:0 0 4px}#remc .rmf label{display:block;font-size:12.5px;margin:10px 0 4px;color:var(--mu)}#remc .rmf input{width:100%;box-sizing:border-box;min-height:44px}'+
+ '#remc .rmseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#remc .rmseg button,#remc .rmdays button{min-height:44px;padding:0 4px;font-size:14px}#remc .rmseg button.on,#remc .rmdays button.on{background:var(--grad);color:var(--on)}'+
+ '#remc .rmdays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}#remc .rmerr{color:var(--bad);font-size:13px;margin:8px 0 0}#remc .rmact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#remc .rmact button{min-height:44px}'+
+ '#remal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}#remal .rmab{background:var(--card);border:1px solid var(--t3);border-radius:18px;padding:16px;max-width:420px;width:100%}#remal .rmam{font-size:17px;margin:8px 0 14px;overflow-wrap:anywhere}#remal button{min-height:44px}';
+document.head.appendChild(st);
+R.list.forEach(function(r){if(r.on&&(r.nx==null||r.nx<=Date.now()-STALE))arm(r)});persist();
+if('serviceWorker' in navigator&&(R.push||standalone()))regSW();
+setInterval(function(){tick()},15e3);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});setTimeout(function(){tick();if(R.push||signedIn())queueSync()},2500);
+window.ATFREM={get R(){return R},get ED(){return ED},nextFire:nextFire,tick:tick,ruleTx:ruleTx,pstate:pstate,payload:payload,sync:syncNow,SYNC:SYNC,reload:function(){R=ld()}};
 })();
 </script>
 
