@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IE"><head><script>(function(){var h=location.href;if(/[#&?](access_token|error_description|error_code|code|token_hash)=/.test(h))window.__AUTH_RET=h})()</script>
+<html lang="en-IE"><head><script>(function(){try{var h=String(location.hash||'')+'&'+String(location.search||'');if(/type=recovery/.test(h))window.ATF_REC=1}catch(e){}})();</script><script>(function(){var h=location.href;if(/[#&?](access_token|error_description|error_code|code|token_hash)=/.test(h))window.__AUTH_RET=h})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
@@ -583,7 +583,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v178 · 21 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v179 · 21 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2578,7 +2578,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v178 · 21 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v179 · 21 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4914,7 +4914,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v178 · 21 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v179 · 21 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -6312,7 +6312,7 @@ window.CLOUD.S=S;window.CLOUD.C=C;window.CLOUD.cfg={url:CFG.url,key:CFG.key};win
 var loadP=null;
 function lib(){if(window.supabase&&window.supabase.createClient)return Promise.resolve();if(loadP)return loadP;loadP=new Promise(function(res,rej){var s=document.createElement('script');s.src='supabase.min.js';s.onload=res;s.onerror=function(){loadP=null;rej(new Error('Could not load sign-in library (offline?)'))};document.head.appendChild(s)});return loadP}
 function sb(){if(S.sb)return Promise.resolve(S.sb);return lib().then(function(){S.sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:AUTH_K,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
- S.sb.auth.onAuthStateChange(function(ev,ses){var u=ses&&ses.user||null,was=S.user&&S.user.id;S.user=u;if(u&&was!==u.id){onIn()}else if(!u&&was){S.prof=null;S.ban=null;rr()}if(window.V177GATE)window.V177GATE.sync()});return S.sb})}
+ S.sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY')window.ATF_REC=1;var u=ses&&ses.user||null,was=S.user&&S.user.id;S.user=u;if(u&&was!==u.id){onIn()}else if(!u&&was){S.prof=null;S.ban=null;rr()}if(window.V177GATE)window.V177GATE.sync()});return S.sb})}
 function rr(){if(S.goComm&&S.user){S.goComm=0;S.chk=0;if(typeof tab!=='undefined'&&tab==='acct'){tab='comm';render();scrollTo(0,0);return}}if(typeof tab!=='undefined'&&(tab==='acct'||tab==='comm'||tab==='settings'))render()}
 function E(e){var c=e&&(e.code||e.error_code)||'',m=(e&&(e.message||e.error_description||e.msg))||String(e);if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return'Wrong email or password. If you just signed up, confirm your email first (or use “Email me a 6-digit code”).';if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return'Email not confirmed yet. Open the confirmation email, or tap “Resend confirmation” or “Email me a 6-digit code”.';if(c==='user_already_exists'||/already registered/i.test(m))return'An account with this email already exists — sign in instead (or use the 6-digit code).';if(/rate limit|over_email_send_rate_limit|security purposes/i.test(c+' '+m))return'Too many emails were requested. Please wait a few minutes and try again.';if(c==='otp_expired'||/expired|invalid/i.test(m)&&/otp|token|link/i.test(m))return'That code or link is invalid or has expired. Tap “Email me a 6-digit code” or “Resend confirmation”.';if(c==='weak_password'||/password should/i.test(m))return'Password is too weak — use at least 8 characters.';if(/failed to fetch|network/i.test(m))return'No connection — check your internet and try again.';return m}
 function onIn(){if(S.fromComm){S.fromComm=0;S.goComm=1}loadProf().then(function(){return syncOnSignIn()}).then(rr,function(e){S.err=E(e);rr()})}
@@ -6551,11 +6551,15 @@ function rAcct(){var el=document.getElementById('t-acct');if(!el)return;var m=me
  else if(!S.user){var up=S.am==='up',ev=esc(S.em||''),code=(S.otpFor?'<div class="cl-otp" id="clOtpBox"><label class="cl-l">6-digit code sent to '+esc(S.otpFor)+'<input id="clCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label><div class="row"><button class="pri" id="clVer">Verify code</button><button class="sm" id="clOtpX">Cancel</button></div></div>':'');h='<div class="cl-tg" role="tablist"><button class="htile cl-t'+(up?'':' on')+'" role="tab" aria-selected="'+!up+'" data-clm="in"><span class="ic">🔑</span><b>SIGN IN</b><small>I have an account</small></button><button class="htile cl-t'+(up?' on':'')+'" role="tab" aria-selected="'+up+'" data-clm="up"><span class="ic">✨</span><b>SIGN UP</b><small>New to Community</small></button></div>'+'<div class="card cl-card">'+(S.fromComm?'<p class="mu" style="margin-top:0">Sign in to use Community. Everything else in the app works without an account.</p>':'<p class="mu" style="margin-top:0">Optional – back up your data and use Community.</p>')+'<label class="cl-l">Email<input type="email" id="clEm" autocomplete="email" placeholder="you@example.com" value="'+ev+'"></label><label class="cl-l">Password<input type="password" id="clPw" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="At least 8 characters"></label>'+(up?'<label class="cl-l">Confirm password<input type="password" id="clPw2" autocomplete="new-password" placeholder="Repeat password"></label><button class="pri cl-big" id="clUp">Create account</button>'+code+(S.info?'<p class="cl-info" id="clInfo">'+esc(S.info)+'</p>':'')+'<button class="sm cl-w" id="clRsC">↻ Resend confirmation email</button>':'<button class="pri cl-big" id="clIn">Sign in</button>'+code+(S.info?'<p class="cl-info" id="clInfo">'+esc(S.info)+'</p>':'')+'<button class="sm cl-w" id="clOtp">🔢 Email me a 6-digit code</button><p class="cl-lk"><button class="lnk" id="clFg">Forgot password?</button> · <button class="lnk" id="clRsC">Resend confirmation</button></p>')+'<div id="clOauth" style="display:none"></div>'+(S.err?'<p class="cl-err" id="clErr">'+esc(S.err)+'</p>':'')+'</div>'}
  else{var p=S.prof||{};h='<div class="card"><h2>☁️ Account</h2><p><b>'+esc(p.username||'')+'</b> '+badge(p.role)+'<br><span class="mu">'+esc(S.user.email||'')+'</span></p>'+
   '<label class="cl-l">Username<input id="clUn" value="'+esc(p.username||'')+'" maxlength="24" autocapitalize="off"></label><button class="sm" id="clUnS">Save username</button><p class="mu" style="font-size:12px">3–24 characters: a–z, 0–9, dot, underscore.</p></div>'+
+  '<div class="card"><h2>🔒 Change password</h2><label class="cl-l">New password<input id="clNewPw" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label><label class="cl-l">Confirm new password<input id="clNewPw2" type="password" autocomplete="new-password" placeholder="Repeat new password"></label><button class="sm" id="clPwSave">Update password</button><p class="mu" id="clPwMsg" style="font-size:12px;min-height:1em"></p></div>'+
   (S.ban?'<div class="card cl-ban">🚫 Your account is suspended from Community'+(S.ban.expires_at?' until '+new Date(S.ban.expires_at).toLocaleDateString():'')+'. Backup still works.</div>':'')+
   syCard('acct')+
   '<div class="card"><button class="dang" id="clOut" style="width:100%">'+esc(tr2('Sign out','Wyloguj się'))+'</button></div>'+privCard()}
  el.innerHTML='<div class="full">'+h+'</div>'}
-function acctClick(e){var t=e.target.closest&&e.target.closest('button');if(!t||!document.getElementById('t-acct').contains(t))return;var id=t.id,em=(document.getElementById('clEm')||{}).value,pw=(document.getElementById('clPw')||{}).value;
+function acctClick(e){var t=e.target.closest&&e.target.closest('button');if(!t||!document.getElementById('t-acct').contains(t))return;
+ if(t.id==='clPwSave'){var a1=document.getElementById('clNewPw'),a2=document.getElementById('clNewPw2'),mg=document.getElementById('clPwMsg'),sm=function(x,ok){mg.textContent=x;mg.style.color=ok?'#C084FC':'#F87171'};
+  if(!a1.value||a1.value.length<6)return sm('Password must be at least 6 characters.');if(a1.value!==a2.value)return sm('Passwords do not match.');
+  t.disabled=true;sm('Updating…',1);S.sb.auth.updateUser({password:a1.value}).then(function(r){if(r&&r.error)throw r.error;a1.value='';a2.value='';sm('Password updated.',1);try{if(typeof toast==='function')toast('Password updated')}catch(x){}}).catch(function(er){sm(E(er))}).finally(function(){t.disabled=false});return}var id=t.id,em=(document.getElementById('clEm')||{}).value,pw=(document.getElementById('clPw')||{}).value;
  var fin=function(r){if(r&&r.error){S.err=E(r.error);render()}else{S.err=''}};
  if(t.dataset.clm){S.am=t.dataset.clm;S.err='';S.info='';S.otpFor=null;S.em=em||S.em;return render()}S.em=em||S.em;if(id==='clFg')id='clOtp';
  if(id==='clUp'&&pw&&pw!==(document.getElementById('clPw2')||{}).value){S.err='Passwords don’t match';return render()}
@@ -16785,6 +16789,10 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
 #atAuthGate .atg-msg.ok{display:block;background:rgba(168,85,247,.15);border:1px solid rgba(192,132,252,.45);color:#F3E8FF}
 #atAuthGate .atg-foot{margin-top:18px;font-size:11.5px;color:#7B7296;text-align:center}
 #atAuthGate .atg-hide{display:none!important}
+#atAuthGate .atg-btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;border:1px solid #3A2A5C;border-radius:999px;background:#0B0714;color:#E9D5FF;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+#atAuthGate .atg-btn2[disabled]{opacity:.55;cursor:wait}
+#atAuthGate .atg-otp{margin-top:12px;padding:14px 12px 12px;border-radius:16px;border:1px solid #2B2042;background:#07040D}
+#atAuthGate .atg-otp input{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:700}
 </style>
 <div id="atAuthGate" role="dialog" aria-modal="true" aria-label="Sign in to AT Fitness" data-state="loading">
   <div class="atg-in">
@@ -16807,6 +16815,11 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
           <button type="button" class="atg-lnk" id="atgFgBtn">Forgot password?</button>
           <button type="button" class="atg-lnk" id="atgToUp">Create account</button>
         </div>
+        <button type="button" class="atg-btn2" id="atgOtpBtn">Email me a 6-digit code</button>
+        <div class="atg-otp atg-hide" id="atgOtpBox">
+          <label class="atg-fld"><span>6-digit code from your email</span><input type="text" id="atgOtpCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="••••••"></label>
+          <button type="button" class="atg-btn" id="atgOtpVerify">Verify &amp; sign in</button>
+        </div>
       </form>
       <form id="atgFormUp" class="atg-hide" novalidate>
         <label class="atg-fld"><span>Full name</span><input type="text" id="atgUpName" autocomplete="name" placeholder="Your full name" required></label>
@@ -16822,13 +16835,20 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       <form id="atgFormFg" class="atg-hide" novalidate>
         <label class="atg-fld"><span>Email address</span><input type="email" id="atgFgEmail" autocomplete="email" placeholder="you@example.com" required></label>
         <button type="submit" class="atg-btn" id="atgFgSubmit">Send reset link</button>
+        <p style="font-size:12px;color:#9E95B8;line-height:1.45;margin:10px 0 0">The email link opens the <b>Set new password</b> screen. If it opens in Safari instead of your Home Screen app, go back to Sign in and use <b>Email me a 6-digit code</b> instead.</p>
         <div class="atg-row">
           <button type="button" class="atg-lnk" id="atgBackIn">← Back to sign in</button>
         </div>
       </form>
+      <form id="atgRecForm" class="atg-hide" novalidate>
+        <h2 style="margin:0 0 12px;font-size:18px;color:#F5F3FA">Set new password</h2>
+        <label class="atg-fld"><span>New password</span><input type="password" id="atgRecPw" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label>
+        <label class="atg-fld"><span>Confirm new password</span><input type="password" id="atgRecPw2" minlength="6" autocomplete="new-password" placeholder="Repeat new password"></label>
+        <button type="submit" class="atg-btn" id="atgRecSave">Save new password</button>
+      </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v178 · 21 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v179 · 21 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -16880,6 +16900,9 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
     formIn.classList.toggle('atg-hide',mode!=='in');
     formUp.classList.toggle('atg-hide',mode!=='up');
     formFg.classList.toggle('atg-hide',mode!=='fg');
+    var rf=document.getElementById('atgRecForm');rf.classList.toggle('atg-hide',mode!=='rec');
+    document.querySelector('#atAuthGate .atg-tabs').classList.toggle('atg-hide',mode==='rec');
+    if(mode==='rec'){tagEl.textContent='Choose a new password for your AT Fitness account.';return}
     tabIn.classList.toggle('on',mode==='in'||mode==='fg');
     tabIn.setAttribute('aria-selected',mode==='in'?'true':'false');
     tabUp.classList.toggle('on',mode==='up');
@@ -16903,6 +16926,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
   }
   function sync(){
     var u=window.CLOUD&&window.CLOUD.S&&window.CLOUD.S.user;
+    if(window.ATF_REC){if(formIn.classList.contains('atg-hide')&&!document.getElementById('atgRecForm').classList.contains('atg-hide')&&gate.classList.contains('on'))return;showMode('rec');lock(false);return}
     if(u){unlock();return}
     if(hydrating){lock(true);return}
     lock(false);
@@ -17008,11 +17032,57 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
     });
   });
 
+  var otpEmail='';
+  document.getElementById('atgOtpBtn').addEventListener('click',function(){
+    var email=document.getElementById('atgInEmail').value.trim();
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg('Enter your email address above first, then tap Email me a 6-digit code.');return}
+    var btn=this;btn.disabled=true;btn.textContent='Sending code…';setMsg('');
+    window.CLOUD.sb().then(function(c){return c.auth.signInWithOtp({email:email,options:{shouldCreateUser:false,emailRedirectTo:window.CLOUD.RT}})}).then(function(r){
+      if(r&&r.error)throw r.error;otpEmail=email;
+      document.getElementById('atgOtpBox').classList.remove('atg-hide');
+      setMsg('We sent a 6-digit code to '+email+'. Enter it below.','ok');
+      try{document.getElementById('atgOtpCode').focus()}catch(x){}
+    }).catch(function(err){setMsg(fmtErr(err))}).finally(function(){btn.disabled=false;btn.textContent='Resend 6-digit code'});
+  });
+  document.getElementById('atgOtpVerify').addEventListener('click',function(){
+    var code=document.getElementById('atgOtpCode').value.replace(/\D/g,'');
+    var email=otpEmail||document.getElementById('atgInEmail').value.trim();
+    if(code.length!==6){setMsg('Please enter the 6-digit code from your email.');return}
+    var btn=this;btn.disabled=true;btn.textContent='Verifying…';setMsg('');
+    window.CLOUD.sb().then(function(c){
+      var tryT=function(ts){var t=ts.shift();return c.auth.verifyOtp({email:email,token:code,type:t}).then(function(r){if(r&&r.error&&ts.length)return tryT(ts);return r})};
+      return tryT(['email','magiclink','recovery']);
+    }).then(function(r){
+      if(r&&r.error)throw r.error;
+      var u=r&&r.data&&((r.data.session&&r.data.session.user)||r.data.user);
+      if(u&&!window.CLOUD.S.user){window.CLOUD.S.user=u;if(window.CLOUD.onIn)window.CLOUD.onIn()}
+      sync();
+    }).catch(function(err){setMsg(fmtErr(err))}).finally(function(){btn.disabled=false;btn.textContent='Verify & sign in'});
+  });
+  document.getElementById('atgRecForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p1=document.getElementById('atgRecPw').value,p2=document.getElementById('atgRecPw2').value;
+    if(!p1||p1.length<6){setMsg('Password must be at least 6 characters.');return}
+    if(p1!==p2){setMsg('Passwords do not match.');return}
+    var btn=document.getElementById('atgRecSave');btn.disabled=true;btn.textContent='Saving…';setMsg('');
+    window.CLOUD.sb().then(function(c){return c.auth.updateUser({password:p1})}).then(function(r){
+      if(r&&r.error)throw r.error;
+      setMsg('Password updated! Opening your app…','ok');
+      window.ATF_REC=0;
+      try{history.replaceState(null,'',location.pathname)}catch(x){}
+      try{if(typeof toast==='function')toast('Password updated')}catch(x){}
+      setTimeout(function(){showMode('in');sync()},900);
+    }).catch(function(err){setMsg(fmtErr(err))}).finally(function(){btn.disabled=false;btn.textContent='Save new password'});
+  });
+
   window.V177GATE={sync:sync,showMode:showMode,isLocked:function(){return gate.classList.contains('on')}};
 
   // Initial startup check: zero-flash hydration when a stored session exists
   var authKey=window.CLOUD.AUTH_K||'atf-sb-auth';
-  if(window.CLOUD.S&&window.CLOUD.S.user){
+  if(window.ATF_REC){
+    showMode('rec');lock(false);
+    window.CLOUD.sb().catch(function(){});
+  }else if(window.CLOUD.S&&window.CLOUD.S.user){
     unlock();
   }else if(localStorage.getItem(authKey)){
     hydrating=true;
