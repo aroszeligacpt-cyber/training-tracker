@@ -583,7 +583,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v176 · 18 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v178 · 21 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2578,7 +2578,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v176</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v178 · 21 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4914,7 +4914,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v176 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v178 · 21 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -6308,11 +6308,11 @@ Storage.prototype.setItem=function(k,v){var tr=this===localStorage&&!suppress&&i
 Storage.prototype.removeItem=function(k){_rm.call(this,k)};
 
 var S={sb:null,user:null,prof:null,busy:0,ban:null,err:''},C={v:'feed',f:'all',posts:[],cm:{},open:null,img:{},blk:[],fol:[],reps:[],loading:0,draft:{body:'',vis:'public',img:null}};
-window.CLOUD.S=S;window.CLOUD.C=C;window.CLOUD.cfg={url:CFG.url,key:CFG.key};
+window.CLOUD.S=S;window.CLOUD.C=C;window.CLOUD.cfg={url:CFG.url,key:CFG.key};window.CLOUD.sb=sb;window.CLOUD.E=E;window.CLOUD.RT=RT;window.CLOUD.onIn=onIn;window.CLOUD.AUTH_K=AUTH_K;
 var loadP=null;
 function lib(){if(window.supabase&&window.supabase.createClient)return Promise.resolve();if(loadP)return loadP;loadP=new Promise(function(res,rej){var s=document.createElement('script');s.src='supabase.min.js';s.onload=res;s.onerror=function(){loadP=null;rej(new Error('Could not load sign-in library (offline?)'))};document.head.appendChild(s)});return loadP}
 function sb(){if(S.sb)return Promise.resolve(S.sb);return lib().then(function(){S.sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:AUTH_K,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
- S.sb.auth.onAuthStateChange(function(ev,ses){var u=ses&&ses.user||null,was=S.user&&S.user.id;S.user=u;if(u&&was!==u.id){onIn()}else if(!u&&was){S.prof=null;S.ban=null;rr()}});return S.sb})}
+ S.sb.auth.onAuthStateChange(function(ev,ses){var u=ses&&ses.user||null,was=S.user&&S.user.id;S.user=u;if(u&&was!==u.id){onIn()}else if(!u&&was){S.prof=null;S.ban=null;rr()}if(window.V177GATE)window.V177GATE.sync()});return S.sb})}
 function rr(){if(S.goComm&&S.user){S.goComm=0;S.chk=0;if(typeof tab!=='undefined'&&tab==='acct'){tab='comm';render();scrollTo(0,0);return}}if(typeof tab!=='undefined'&&(tab==='acct'||tab==='comm'||tab==='settings'))render()}
 function E(e){var c=e&&(e.code||e.error_code)||'',m=(e&&(e.message||e.error_description||e.msg))||String(e);if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return'Wrong email or password. If you just signed up, confirm your email first (or use “Email me a 6-digit code”).';if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return'Email not confirmed yet. Open the confirmation email, or tap “Resend confirmation” or “Email me a 6-digit code”.';if(c==='user_already_exists'||/already registered/i.test(m))return'An account with this email already exists — sign in instead (or use the 6-digit code).';if(/rate limit|over_email_send_rate_limit|security purposes/i.test(c+' '+m))return'Too many emails were requested. Please wait a few minutes and try again.';if(c==='otp_expired'||/expired|invalid/i.test(m)&&/otp|token|link/i.test(m))return'That code or link is invalid or has expired. Tap “Email me a 6-digit code” or “Resend confirmation”.';if(c==='weak_password'||/password should/i.test(m))return'Password is too weak — use at least 8 characters.';if(/failed to fetch|network/i.test(m))return'No connection — check your internet and try again.';return m}
 function onIn(){if(S.fromComm){S.fromComm=0;S.goComm=1}loadProf().then(function(){return syncOnSignIn()}).then(rr,function(e){S.err=E(e);rr()})}
@@ -6562,7 +6562,7 @@ function acctClick(e){var t=e.target.closest&&e.target.closest('button');if(!t||
  if(id==='clOtp'){if(!em){S.err='Enter your email first';return render()}S.err='';sb().then(function(c){return c.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:RT}})}).then(function(r){if(r.error){S.err=E(r.error)}else{S.otpFor=em;S.info=(t.id==='clFg'?'Forgot your password? No problem – ':'')+'We emailed you a 6-digit code (and a sign-in link). Enter the code here — it works even if the link opens the wrong page.'}render();var ci=document.getElementById('clCode');if(ci)ci.focus()},function(x){S.err=E(x);render()});return}if(id==='clOtpX'){S.otpFor=null;S.info='';return render()}if(id==='clVer'){var code=((document.getElementById('clCode')||{}).value||'').replace(/\s/g,'');if(!/^\d{6,10}$/.test(code)){S.err='Enter the code from the email';return render()}var mail=S.otpFor||em;sb().then(function(c){return c.auth.verifyOtp({email:mail,token:code,type:'email'}).then(function(r){return r.error?c.auth.verifyOtp({email:mail,token:code,type:'signup'}).then(function(r2){return r2.error?r:r2}):r})}).then(function(r){if(r.error){S.err=E(r.error);render()}else{S.err='';S.info='';S.otpFor=null;toast('Signed in')}},function(x){S.err=E(x);render()});return}if(id==='clRsC'){if(!em){S.err='Enter your email first';return render()}sb().then(function(c){return c.auth.resend({type:'signup',email:em,options:{emailRedirectTo:RT}})}).then(function(r){if(r.error){S.err=E(r.error)}else{S.err='';S.info='Confirmation email sent again to '+em+'. You can also tap “Email me a 6-digit code”.'}render()},function(x){S.err=E(x);render()});return}if(id==='clIn'||id==='clUp'){if(!em||!pw){S.err='Enter your email and password';return render()}if(id==='clUp'&&pw.length<8){S.err='Password must be at least 8 characters';return render()}
   sb().then(function(c){return id==='clIn'?c.auth.signInWithPassword({email:em,password:pw}):c.auth.signUp({email:em,password:pw,options:{emailRedirectTo:RT}})}).then(function(r){fin(r);if(!r.error&&id==='clUp'&&!(r.data&&r.data.session)){S.otpFor=em;S.info='Account created. Check your email and tap the confirmation link — or enter the 6-digit code from that email here.';render()}},function(x){S.err=E(x);render()})}
  else if(id==='clMl'){if(!em){S.err='Enter your email first';return render()}sb().then(function(c){return c.auth.signInWithOtp({email:em,options:{emailRedirectTo:RT}})}).then(function(r){fin(r);if(!r.error)toast('Sign-in link sent — check your email')})}
- else if(id==='clOut'){S.sb.auth.signOut().then(function(){S.user=null;S.prof=null;toast('Signed out');render()})}
+ else if(id==='clOut'){S.sb.auth.signOut().then(function(){S.user=null;S.prof=null;toast('Signed out');render();if(window.V177GATE)window.V177GATE.sync()})}
  else if(id==='clDelD')delCloud();else if(id==='clDelA')delAcct();
  else if(id==='clBk')backup(false);
  else if(id==='clRs')restoreUI();  else if(id==='clAuto'){toggleAuto();render();if(meta().auto!==false)sched(500)}
@@ -6637,7 +6637,7 @@ MENU.splice(2,0,{ic:'☁️',label:'Account & backup',sub:'Sign in to back up yo
 var _rs=rSettings;rSettings=function(){_rs();var el=document.getElementById('t-settings'),d=document.createElement('div');d.innerHTML=syCard('settings');el.insertBefore(d.firstChild,el.children[1]||null)};
 var st=document.createElement('style');st.textContent='.cl-l{display:block;margin:8px 0;font-size:13px}.cl-l input{display:block;width:100%;margin-top:4px}.cl-err{color:#f87171;margin-top:8px;font-size:13px}.cl-info{margin-top:8px;font-size:13px;color:var(--ac2t,var(--ac2))}.thl .cl-info{color:#6b21a8}.cl-alt{margin-top:8px;gap:6px}.cl-alt .sm{flex:1}.cl-otp{margin-top:8px;padding:8px;border-radius:12px;background:var(--t2)}#clCode{letter-spacing:4px;font-size:18px;text-align:center}.thl .cl-err{color:#b91c1c}.cl-bdg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.5px;color:#fff;vertical-align:middle}.cl-bdg.adm{background:#7e22ce}.cl-bdg.mod{background:#0f766e}.cl-ban{border:1px solid #f87171}.cl-tabs{display:flex;gap:6px;margin:4px 0 10px}.cl-tabs .on,.cl-act .on{background:var(--ac,#a855f7);color:#fff}.cl-new textarea{width:100%;min-height:70px}.cl-new .row{margin-top:8px;align-items:center}.cl-file{cursor:pointer;display:inline-flex;align-items:center}.cl-ph{display:flex;align-items:center;gap:4px}.cl-more{margin-left:auto}.cl-body{white-space:pre-wrap;margin:8px 0;line-height:1.45}.cl-img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:8px 0}div.cl-img{height:160px;display:flex;align-items:center;justify-content:center;background:rgba(127,127,127,.12)}.cl-act{display:flex;gap:6px;flex-wrap:wrap}.cl-menu{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.cl-menu b{width:100%;font-size:13px}.cl-cms{margin-top:10px;border-top:1px solid rgba(127,127,127,.2);padding-top:8px}.cl-cm{margin:6px 0;font-size:14px}.cl-x{padding:0 6px;min-height:0}.cl-cms .row{margin-top:6px}.cl-cms input{flex:1}.cl-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:12px}.cl-sh{width:100%;max-width:480px}';document.head.appendChild(st);
 /* restore session quietly in background so backup can run */
-function authReturn(){var h=window.__AUTH_RET;if(!h)return false;window.__AUTH_RET=null;var u=new URL(h),P=new URLSearchParams((u.hash||'').replace(/^#/,''));u.searchParams.forEach(function(v,k){if(!P.has(k))P.set(k,v)});try{history.replaceState(null,'',location.pathname)}catch(e){}tab='acct';try{render()}catch(e){}sb().then(function(c){if(P.get('error_description')||P.get('error')){throw{code:P.get('error_code')||'',message:P.get('error_description')||P.get('error')}}if(P.get('access_token')&&P.get('refresh_token'))return c.auth.setSession({access_token:P.get('access_token'),refresh_token:P.get('refresh_token')});if(P.get('token_hash'))return c.auth.verifyOtp({token_hash:P.get('token_hash'),type:P.get('type')||'email'});if(P.get('code'))return c.auth.exchangeCodeForSession(P.get('code'));return{}}).then(function(r){if(r&&r.error)throw r.error;S.err='';S.info='';toast('Email confirmed — you are signed in');return S.sb.auth.getSession()}).then(function(r){var s=r&&r.data&&r.data.session;if(s&&!S.user){S.user=s.user;onIn()}render()}).catch(function(e){S.err=E(e);render()});return true}window.CLOUD.authReturn=authReturn;if(!authReturn()&&localStorage.getItem(AUTH_K))sb().then(function(c){return c.auth.getSession()}).then(function(r){var u=r.data.session&&r.data.session.user;if(u&&!S.user){S.user=u;onIn()}}).catch(function(){});
+function authReturn(){var h=window.__AUTH_RET;if(!h)return false;window.__AUTH_RET=null;var u=new URL(h),P=new URLSearchParams((u.hash||'').replace(/^#/,''));u.searchParams.forEach(function(v,k){if(!P.has(k))P.set(k,v)});try{history.replaceState(null,'',location.pathname)}catch(e){}tab='acct';try{render()}catch(e){}sb().then(function(c){if(P.get('error_description')||P.get('error')){throw{code:P.get('error_code')||'',message:P.get('error_description')||P.get('error')}}if(P.get('access_token')&&P.get('refresh_token'))return c.auth.setSession({access_token:P.get('access_token'),refresh_token:P.get('refresh_token')});if(P.get('token_hash'))return c.auth.verifyOtp({token_hash:P.get('token_hash'),type:P.get('type')||'email'});if(P.get('code'))return c.auth.exchangeCodeForSession(P.get('code'));return{}}).then(function(r){if(r&&r.error)throw r.error;S.err='';S.info='';toast('Email confirmed — you are signed in');return S.sb.auth.getSession()}).then(function(r){var s=r&&r.data&&r.data.session;if(s&&!S.user){S.user=s.user;onIn()}render()}).catch(function(e){S.err=E(e);render()});return true}window.CLOUD.authReturn=authReturn;if(!authReturn()&&localStorage.getItem(AUTH_K))sb().then(function(c){return c.auth.getSession()}).then(function(r){var u=r.data.session&&r.data.session.user;if(u&&!S.user){S.user=u;onIn()}if(window.V177GATE)window.V177GATE.sync()}).catch(function(){if(window.V177GATE)window.V177GATE.sync()});
 })();
 </script>
 <style>/* v84 community */
@@ -6952,7 +6952,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var M={ok:null,convs:[],last:{},unr:{},total:0,at:0,busy:0,msgs:{},url:{},draft:{},sig:{},rt:null,rec:null,play:{id:null,a:null},rate:1};
 window.DM87=M;
 function mOther(c){return c.user_a===me()?c.user_b:c.user_a}
-function mCount(){if(!CS.user||M.ok===false)return Promise.resolve();return CS.sb.from('messages').select('id',{count:'exact'}).is('read_at',null).neq('sender_id',me()).limit(1).then(function(r){if(r.error){if(missing(r.error,'messages'))M.ok=false;return}M.ok=true;M.total=r.count||0;paint();var b=document.querySelector('.k7dmb');if(b&&tab==='comm'){var t=document.createElement('div');t.innerHTML=dmB();if(t.firstChild)b.replaceWith(t.firstChild)}})}
+function mCount(){if(!CS.user||!CS.sb||M.ok===false)return Promise.resolve();return CS.sb.from('messages').select('id',{count:'exact'}).is('read_at',null).neq('sender_id',me()).limit(1).then(function(r){if(r.error){if(missing(r.error,'messages'))M.ok=false;return}M.ok=true;M.total=r.count||0;paint();var b=document.querySelector('.k7dmb');if(b&&tab==='comm'){var t=document.createElement('div');t.innerHTML=dmB();if(t.firstChild)b.replaceWith(t.firstChild)}})}
 M.count=mCount;
 M.inbox=function(force){if(!CS.user||M.busy||M.ok===false)return Promise.resolve();if(!force&&Date.now()-M.at<8000)return Promise.resolve();M.busy=1;
  return CS.sb.from('conversations').select('id,user_a,user_b,last_message_at').order('last_message_at',{ascending:false}).limit(60).then(function(r){
@@ -16753,4 +16753,1087 @@ html body #v175pr{top:calc(var(--satb) + 12px)}
 html body .tdtop{padding-top:calc(10px + var(--satb))}
 html body #xrs{padding-top:max(80px,calc(var(--satb) + 16px))}
 </style>
+
+<style id="v177css">
+/* ===== v177 · Full-screen AT Fitness Sign-in Gate (luxury dark editorial, iOS safe-area aware) ===== */
+body.at-locked{overflow:hidden!important;touch-action:none!important}
+#atAuthGate{position:fixed;inset:0;z-index:9995;display:none;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:radial-gradient(85% 48% at 50% 0%,rgba(168,85,247,.18),transparent 68%),#06040B;color:#F5F3FA;padding:calc(28px + var(--satb,env(safe-area-inset-top,0px))) 18px calc(28px + env(safe-area-inset-bottom,0px));font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif}
+#atAuthGate.on{display:flex}
+#atAuthGate .atg-in{width:100%;max-width:410px;display:flex;flex-direction:column;align-items:center;margin:auto 0}
+#atAuthGate .atg-logo{display:flex;align-items:center;justify-content:center;color:#F5F3FA;margin-bottom:10px}
+#atAuthGate .atg-logo svg.v175lg{display:block;height:46px;width:auto;max-width:240px}
+#atAuthGate .atg-tag{font-size:13.5px;color:#A59DC0;text-align:center;margin:0 0 22px;line-height:1.45;max-width:310px}
+#atAuthGate .atg-load{display:none;flex-direction:column;align-items:center;gap:14px;padding:24px 0 8px}
+#atAuthGate[data-state="loading"] .atg-load{display:flex}
+#atAuthGate[data-state="loading"] .atg-card{display:none}
+#atAuthGate .atg-spin{width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(168,85,247,.25);border-top-color:#C084FC;animation:atgSpin .8s linear infinite}
+@keyframes atgSpin{to{transform:rotate(360deg)}}
+#atAuthGate .atg-card{width:100%;background:linear-gradient(180deg,#120D1E 0%,#0B0813 100%);border:1px solid #281E3D;border-radius:22px;padding:20px 18px 18px;box-shadow:0 24px 64px rgba(0,0,0,.62),0 0 36px rgba(168,85,247,.12)}
+#atAuthGate .atg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:#07040D;border:1px solid #241B37;margin-bottom:16px}
+#atAuthGate .atg-tab{border:0;background:none;color:#9E95B8;font:inherit;font-size:13.5px;font-weight:700;padding:10px 10px;min-height:42px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
+#atAuthGate .atg-tab.on{background:linear-gradient(135deg,#8B5CF6,#D946EF);color:#FFF;box-shadow:0 4px 16px rgba(139,92,246,.34)}
+#atAuthGate .atg-fld{display:block;margin:0 0 12px}
+#atAuthGate .atg-fld span{display:block;font-size:12.5px;font-weight:600;color:#CFC7E4;margin-bottom:5px}
+#atAuthGate .atg-fld input{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:11px 13px;border-radius:12px;border:1px solid #2B2042;background:#07040D;color:#F5F3FA;font:inherit;font-size:16px;color-scheme:dark;outline:none}
+#atAuthGate .atg-fld input:focus{border-color:#B968FF;box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+#atAuthGate .atg-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:6px;border:0;border-radius:999px;background:linear-gradient(135deg,#8B5CF6,#D946EF);color:#FFF;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 24px rgba(168,85,247,.38)}
+#atAuthGate .atg-btn[disabled]{opacity:.55;cursor:wait}
+#atAuthGate .atg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#9E95B8}
+#atAuthGate .atg-lnk{border:0;background:none;color:#C084FC;font:inherit;font-size:13px;font-weight:600;padding:0;min-height:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#atAuthGate .atg-msg{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+#atAuthGate .atg-msg.err{display:block;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#FECACA}
+#atAuthGate .atg-msg.ok{display:block;background:rgba(168,85,247,.15);border:1px solid rgba(192,132,252,.45);color:#F3E8FF}
+#atAuthGate .atg-foot{margin-top:18px;font-size:11.5px;color:#7B7296;text-align:center}
+#atAuthGate .atg-hide{display:none!important}
+</style>
+<div id="atAuthGate" role="dialog" aria-modal="true" aria-label="Sign in to AT Fitness" data-state="loading">
+  <div class="atg-in">
+    <div class="atg-logo" id="atgLogo"></div>
+    <p class="atg-tag" id="atgTag">Sign in to access your AT Fitness training, nutrition, and progress.</p>
+    <div class="atg-load">
+      <div class="atg-spin" aria-hidden="true"></div>
+      <span style="font-size:13px;color:#A59DC0">Checking your session…</span>
+    </div>
+    <div class="atg-card">
+      <div class="atg-tabs" role="tablist" aria-label="Account mode">
+        <button type="button" class="atg-tab on" role="tab" id="atgTabIn" aria-selected="true">Sign in</button>
+        <button type="button" class="atg-tab" role="tab" id="atgTabUp" aria-selected="false">Create account</button>
+      </div>
+      <form id="atgFormIn" novalidate>
+        <label class="atg-fld"><span>Email address</span><input type="email" id="atgInEmail" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="atg-fld"><span>Password</span><input type="password" id="atgInPass" autocomplete="current-password" placeholder="Your password" required></label>
+        <button type="submit" class="atg-btn" id="atgInBtn">Sign in</button>
+        <div class="atg-row">
+          <button type="button" class="atg-lnk" id="atgFgBtn">Forgot password?</button>
+          <button type="button" class="atg-lnk" id="atgToUp">Create account</button>
+        </div>
+      </form>
+      <form id="atgFormUp" class="atg-hide" novalidate>
+        <label class="atg-fld"><span>Full name</span><input type="text" id="atgUpName" autocomplete="name" placeholder="Your full name" required></label>
+        <label class="atg-fld"><span>Email address</span><input type="email" id="atgUpEmail" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="atg-fld"><span>Date of birth</span><input type="date" id="atgUpDob" autocomplete="bday" min="1920-01-01" required></label>
+        <label class="atg-fld"><span>Password</span><input type="password" id="atgUpPass" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></label>
+        <button type="submit" class="atg-btn" id="atgUpBtn">Create account</button>
+        <div class="atg-row">
+          <span>Already have an account?</span>
+          <button type="button" class="atg-lnk" id="atgToIn">Sign in</button>
+        </div>
+      </form>
+      <form id="atgFormFg" class="atg-hide" novalidate>
+        <label class="atg-fld"><span>Email address</span><input type="email" id="atgFgEmail" autocomplete="email" placeholder="you@example.com" required></label>
+        <button type="submit" class="atg-btn" id="atgFgSubmit">Send reset link</button>
+        <div class="atg-row">
+          <button type="button" class="atg-lnk" id="atgBackIn">← Back to sign in</button>
+        </div>
+      </form>
+      <div class="atg-msg" id="atgMsg" role="alert"></div>
+    </div>
+    <div class="atg-foot">AT Fitness v178 · 21 Dec 2026</div>
+  </div>
+</div>
+<script id="v177gate">
+/* v177 · Full-screen AT Fitness Sign-in Gate (uses existing CLOUD Supabase Auth, zero-flash hydration for signed-in users) */
+(function(){
+  var gate=document.getElementById('atAuthGate');
+  if(!gate||!window.CLOUD||!window.CLOUD.on)return;
+  var logoEl=document.getElementById('atgLogo');
+  if(logoEl&&window.V175LOGO)logoEl.innerHTML=window.V175LOGO;
+  var tabIn=document.getElementById('atgTabIn');
+  var tabUp=document.getElementById('atgTabUp');
+  var formIn=document.getElementById('atgFormIn');
+  var formUp=document.getElementById('atgFormUp');
+  var formFg=document.getElementById('atgFormFg');
+  var msgEl=document.getElementById('atgMsg');
+  var tagEl=document.getElementById('atgTag');
+  var dobEl=document.getElementById('atgUpDob');
+  var today=new Date();
+  var maxDob=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  if(dobEl)dobEl.max=maxDob;
+
+  var hydrating=false;
+
+  function setMsg(text,kind){
+    if(!text){msgEl.textContent='';msgEl.className='atg-msg';return}
+    msgEl.textContent=text;
+    msgEl.className='atg-msg '+(kind==='ok'?'ok':'err');
+  }
+  function setInert(locked){
+    var kids=document.body.children;
+    for(var i=0;i<kids.length;i++){
+      var el=kids[i];
+      if(el===gate||el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;
+      if(locked){
+        if(!el.hasAttribute('data-atg-inert')){
+          el.setAttribute('data-atg-inert','1');
+          el.setAttribute('aria-hidden','true');
+          try{el.inert=true}catch(e){}
+        }
+      }else if(el.hasAttribute('data-atg-inert')){
+        el.removeAttribute('data-atg-inert');
+        el.removeAttribute('aria-hidden');
+        try{el.inert=false}catch(e){}
+      }
+    }
+  }
+  function showMode(mode){
+    setMsg('');
+    formIn.classList.toggle('atg-hide',mode!=='in');
+    formUp.classList.toggle('atg-hide',mode!=='up');
+    formFg.classList.toggle('atg-hide',mode!=='fg');
+    tabIn.classList.toggle('on',mode==='in'||mode==='fg');
+    tabIn.setAttribute('aria-selected',mode==='in'?'true':'false');
+    tabUp.classList.toggle('on',mode==='up');
+    tabUp.setAttribute('aria-selected',mode==='up'?'true':'false');
+    if(mode==='up')tagEl.textContent='Create your AT Fitness account to get started.';
+    else if(mode==='fg')tagEl.textContent='Enter your email and we will send you a password reset link.';
+    else tagEl.textContent='Sign in to access your AT Fitness training, nutrition, and progress.';
+  }
+  function lock(loading){
+    gate.setAttribute('data-state',loading?'loading':'form');
+    gate.classList.add('on');
+    document.body.classList.add('at-locked');
+    setInert(true);
+  }
+  function unlock(){
+    hydrating=false;
+    gate.classList.remove('on');
+    document.body.classList.remove('at-locked');
+    setInert(false);
+    setMsg('');
+  }
+  function sync(){
+    var u=window.CLOUD&&window.CLOUD.S&&window.CLOUD.S.user;
+    if(u){unlock();return}
+    if(hydrating){lock(true);return}
+    lock(false);
+  }
+  function calcAge(dobStr){
+    var p=String(dobStr||'').split('-');
+    if(p.length!==3)return -1;
+    var y=Number(p[0]),m=Number(p[1]),d=Number(p[2]);
+    if(!y||!m||!d||y<1920)return -1;
+    var now=new Date();
+    var age=now.getFullYear()-y;
+    var md=now.getMonth()+1-m;
+    if(md<0||(md===0&&now.getDate()<d))age--;
+    return age;
+  }
+  function fmtErr(e){
+    try{return window.CLOUD.E?window.CLOUD.E(e):(e&&e.message)||String(e)}catch(x){return String(e)}
+  }
+
+  tabIn.addEventListener('click',function(){showMode('in')});
+  tabUp.addEventListener('click',function(){showMode('up')});
+  document.getElementById('atgToUp').addEventListener('click',function(){showMode('up')});
+  document.getElementById('atgToIn').addEventListener('click',function(){showMode('in')});
+  document.getElementById('atgFgBtn').addEventListener('click',function(){
+    var em=document.getElementById('atgInEmail').value.trim();
+    if(em)document.getElementById('atgFgEmail').value=em;
+    showMode('fg');
+  });
+  document.getElementById('atgBackIn').addEventListener('click',function(){showMode('in')});
+
+  formIn.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('atgInEmail').value.trim();
+    var password=document.getElementById('atgInPass').value;
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg('Please enter a valid email address.');return}
+    if(!password){setMsg('Please enter your password.');return}
+    var btn=document.getElementById('atgInBtn');
+    btn.disabled=true;btn.textContent='Signing in…';setMsg('');
+    window.CLOUD.sb().then(function(c){
+      return c.auth.signInWithPassword({email:email,password:password});
+    }).then(function(r){
+      if(r&&r.error)throw r.error;
+      var u=r&&r.data&&((r.data.session&&r.data.session.user)||r.data.user);
+      if(u&&!window.CLOUD.S.user){window.CLOUD.S.user=u;if(window.CLOUD.onIn)window.CLOUD.onIn()}
+      sync();
+    }).catch(function(err){
+      setMsg(fmtErr(err));
+    }).finally(function(){
+      btn.disabled=false;btn.textContent='Sign in';
+    });
+  });
+
+  formUp.addEventListener('submit',function(e){
+    e.preventDefault();
+    var full_name=document.getElementById('atgUpName').value.trim();
+    var email=document.getElementById('atgUpEmail').value.trim();
+    var dob=document.getElementById('atgUpDob').value.trim();
+    var password=document.getElementById('atgUpPass').value;
+    if(!full_name||full_name.length<2){setMsg('Please enter your full name.');return}
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg('Please enter a valid email address.');return}
+    var age=calcAge(dob);
+    if(!dob||age<13||age>120){setMsg('Please enter a valid date of birth (you must be at least 13 years old).');return}
+    if(!password||password.length<6){setMsg('Password must be at least 6 characters.');return}
+    var btn=document.getElementById('atgUpBtn');
+    btn.disabled=true;btn.textContent='Creating account…';setMsg('');
+    window.CLOUD.sb().then(function(c){
+      return c.auth.signUp({email:email,password:password,options:{emailRedirectTo:window.CLOUD.RT,data:{full_name:full_name,dob:dob}}});
+    }).then(function(r){
+      if(r&&r.error)throw r.error;
+      var ses=r&&r.data&&r.data.session;
+      var u=ses&&ses.user;
+      if(u){
+        if(!window.CLOUD.S.user){window.CLOUD.S.user=u;if(window.CLOUD.onIn)window.CLOUD.onIn()}
+        sync();
+      }else{
+        document.getElementById('atgInEmail').value=email;
+        showMode('in');
+        setMsg('Account created! Check your email to confirm your account, then sign in here.','ok');
+      }
+    }).catch(function(err){
+      setMsg(fmtErr(err));
+    }).finally(function(){
+      btn.disabled=false;btn.textContent='Create account';
+    });
+  });
+
+  formFg.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('atgFgEmail').value.trim();
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg('Please enter your email address.');return}
+    var btn=document.getElementById('atgFgSubmit');
+    btn.disabled=true;btn.textContent='Sending…';setMsg('');
+    window.CLOUD.sb().then(function(c){
+      if(c.auth.resetPasswordForEmail)return c.auth.resetPasswordForEmail(email,{redirectTo:window.CLOUD.RT});
+      return c.auth.signInWithOtp({email:email,options:{emailRedirectTo:window.CLOUD.RT}});
+    }).then(function(r){
+      if(r&&r.error)throw r.error;
+      setMsg('If an account exists for '+email+', we sent a password reset link. Check your inbox.','ok');
+    }).catch(function(err){
+      setMsg(fmtErr(err));
+    }).finally(function(){
+      btn.disabled=false;btn.textContent='Send reset link';
+    });
+  });
+
+  window.V177GATE={sync:sync,showMode:showMode,isLocked:function(){return gate.classList.contains('on')}};
+
+  // Initial startup check: zero-flash hydration when a stored session exists
+  var authKey=window.CLOUD.AUTH_K||'atf-sb-auth';
+  if(window.CLOUD.S&&window.CLOUD.S.user){
+    unlock();
+  }else if(localStorage.getItem(authKey)){
+    hydrating=true;
+    lock(true);
+    var done=false;
+    var finish=function(u){
+      if(done)return;done=true;hydrating=false;
+      if(u&&!window.CLOUD.S.user){window.CLOUD.S.user=u;if(window.CLOUD.onIn)window.CLOUD.onIn()}
+      sync();
+    };
+    var timer=setTimeout(function(){finish(window.CLOUD.S&&window.CLOUD.S.user||null)},6000);
+    window.CLOUD.sb().then(function(c){return c.auth.getSession()}).then(function(r){
+      clearTimeout(timer);
+      finish(r&&r.data&&r.data.session&&r.data.session.user||null);
+    }).catch(function(){
+      clearTimeout(timer);
+      finish(null);
+    });
+  }else{
+    showMode('in');
+    lock(false);
+  }
+})();
+</script>
+
+<style id="v178css">
+/* ===== v178 · AT Fitness Exact Reference Design (Training · Diet · Her) ===== */
+body.v178-home > header{display:none!important}
+body.v178-home{
+  background:
+    radial-gradient(120% 38% at 50% -6%, rgba(109,62,200,.20) 0%, rgba(80,40,150,.07) 45%, transparent 75%),
+    radial-gradient(70% 26% at 100% 52%, rgba(120,50,190,.07) 0%, transparent 70%),
+    radial-gradient(80% 24% at 0% 86%, rgba(90,40,170,.06) 0%, transparent 70%),
+    linear-gradient(180deg,#09070F 0%,#06050A 40%,#050409 100%)!important;
+  background-color:#06050A!important;
+  overflow-x:hidden;
+}
+body.v178-home > main.wrap{
+  max-width:480px;
+  padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))!important;
+  overflow-x:hidden;
+}
+body:not(.v178-home){
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
+}
+body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-items:center;justify-content:center}
+.v178 .hd .v178lg svg{height:34px!important;width:74px!important;max-width:none!important;display:block!important;filter:drop-shadow(0 0 10px rgba(168,85,247,.22))}
+.v178 .hh .v178lg{justify-content:flex-start}
+.v178 .hh .v178lg svg{height:26px!important;width:57px!important;max-width:none!important;display:block!important}
+@media (max-width:382px){.v178 .hd .v178lg svg{height:30px!important;width:66px!important}}
+#atgLogo .v178mono{width:118px;height:54px;color:#F5F3FA;display:block;margin:0 auto}
+#v178nav{display:none!important}
+
+/* Shell & typography */
+.v178{color:#F5F3FA;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;width:100%;overflow-x:hidden}
+.v178 *{box-sizing:border-box}
+.v178 button{background:none!important;border:0!important;padding:0!important;min-height:0!important;min-width:0!important;color:inherit;font:inherit;cursor:pointer;box-shadow:none!important;border-radius:0!important;text-align:inherit}
+.v178 button:active{transform:scale(.98)}
+.v178 .lbl{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#A99BEE}
+.v178 .dim{color:#7C7494}
+.v178 .main{padding:14px 16px 18px}
+
+/* Header (Training & Diet) */
+.v178 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(12px + var(--satb,env(safe-area-inset-top,0px))) 20px 0}
+.v178 .hd-dt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:4px 0}
+.v178 .hd .d1{font-size:11px;font-weight:600;letter-spacing:.15em;color:#A99BEE;line-height:1.1}
+.v178 .hd .d2{font-size:12.5px;color:#8E86A6;margin-top:3px;white-space:nowrap}
+.v178 .brand{display:flex;align-items:center;gap:9px}
+.v178 .brand .tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.v178 .brand .at{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:500;letter-spacing:.10em;color:#C9BEF0;line-height:.9}
+.v178 .brand .fi{font-size:9.5px;font-weight:500;letter-spacing:.34em;color:#A79FC0;margin-top:4px;padding-left:2px}
+.v178 .circ{width:44px;height:44px;border-radius:50%!important;border:1px solid rgba(167,139,250,.45)!important;display:flex;align-items:center;justify-content:center;justify-self:end;background:radial-gradient(circle at 50% 40%, rgba(139,92,246,.10), transparent 70%)!important;box-shadow:0 0 18px rgba(139,92,246,.10), inset 0 0 0 1px rgba(255,255,255,.02)!important}
+
+/* Collapsible date stepper */
+.v178 .dpop{display:none;align-items:center;justify-content:space-between;gap:8px;margin:10px 16px 0;padding:6px 10px;border-radius:12px;background:rgba(16,12,25,.9);border:1px solid rgba(167,139,250,.2)}
+.v178 .dpop.open{display:flex}
+.v178 .dpop button{height:32px;padding:0 12px!important;border-radius:999px!important;border:1px solid rgba(167,139,250,.25)!important;background:rgba(139,92,246,.10)!important;color:#C9B4FF!important;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+/* Header (Her) */
+.v178 .hh{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--satb,env(safe-area-inset-top,0px))) 20px 0}
+.v178 .hh .bl{display:flex;align-items:baseline;gap:8px;line-height:1}
+.v178 .hh .at{font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;font-weight:500;letter-spacing:.12em;color:#C9BEF0}
+.v178 .hh .fi{font-size:15px;font-weight:500;letter-spacing:.26em;color:#F5F3FA}
+.v178 .hh .sub{white-space:nowrap;font-size:8.5px;font-weight:600;letter-spacing:.24em;color:#9A92B0;margin-top:6px}
+.v178 .bell{position:relative;width:42px;height:42px;border-radius:50%!important;border:1px solid rgba(167,139,250,.35)!important;display:flex;align-items:center;justify-content:center;background:rgba(18,14,28,.5)!important}
+.v178 .bell i{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#E040FB;box-shadow:0 0 8px rgba(224,64,251,.8);border:1.5px solid #0B0811}
+
+/* Segmented control */
+.v178 .seg{margin:16px 16px 0;height:46px;border-radius:14px;background:linear-gradient(180deg,#100C19,#0C0913);border:1px solid rgba(167,139,250,.12);display:grid;grid-template-columns:repeat(3,1fr);padding:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.v178 .seg button{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:#8A82A2;border-radius:10px;height:100%}
+.v178 .seg button{border-radius:10px!important}.v178 .seg button.on{color:#C9B4FF!important;background:linear-gradient(180deg,rgba(124,80,220,.26),rgba(96,52,180,.16))!important;box-shadow:inset 0 0 0 1px rgba(167,139,250,.16),0 0 18px rgba(139,92,246,.10)!important}
+
+/* Cards */
+.v178 .rcard{position:relative;border-radius:20px;background:linear-gradient(160deg,#110D1A 0%,#0D0A14 55%,#0B0811 100%);border:1px solid rgba(167,139,250,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.035), 0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.v178 .rcard + .rcard,.v178 .gap{margin-top:12px}
+.v178 .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Hero (Training & Diet) */
+.v178 .hero{display:grid;grid-template-columns:168px 1fr;padding:14px 16px 18px;column-gap:8px}
+.v178 .hero .top{grid-column:1/3;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;position:relative;z-index:1}
+.v178 .hero .top .s{font-size:11px;color:#9A92B0;margin-top:4px;letter-spacing:.02em}
+.v178 .ringwrap{position:relative;width:164px;height:164px;align-self:center;z-index:1}
+.v178 .ringwrap > svg{width:100%;height:100%;display:block}
+.v178 .ringwrap .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v178 .big{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:#EDE9FA;line-height:1;letter-spacing:-.01em}
+.v178 .big small{font-size:.5em;margin-left:1px}
+.v178 .cap{font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#A79FC0;margin-top:6px;text-transform:uppercase}
+.v178 .hr{display:flex;flex-direction:column;justify-content:center;padding:4px 0 2px 4px;min-width:0;position:relative;z-index:1}
+.v178 .hr .h{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:31px;line-height:1.02;color:#F3F0FA;margin-top:7px;overflow:hidden;text-overflow:ellipsis}
+.v178 .hr .m{font-size:11.5px;color:#A39BB8;margin-top:10px;letter-spacing:.02em;line-height:1.35}
+.v178 .rule{height:1px;background:linear-gradient(90deg,rgba(167,139,250,.22),rgba(167,139,250,.04));margin:13px 0 13px}
+.v178 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px!important;border-radius:999px!important;border:1px solid rgba(167,139,250,.30)!important;background:rgba(20,14,32,.55)!important;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#B9A6FA!important;white-space:nowrap;align-self:flex-start;text-transform:uppercase}
+
+/* Diet KVs */
+.v178 .kv{display:flex;justify-content:space-between;align-items:baseline;padding:3.5px 0;gap:6px;width:100%}
+.v178 .kv span{font-size:12px;color:#9A92B0}
+.v178 .kv b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;color:#F1EEF8;white-space:nowrap}
+
+/* Macros */
+.v178 .mc{padding:15px 16px 14px}
+.v178 .mc .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.v178 .mc .kc{font-size:12px;color:#CFC8DE;letter-spacing:.02em}
+.v178 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;position:relative;z-index:1}
+.v178 .mcol{display:flex;flex-direction:column;align-items:center;text-align:center}
+.v178 .mr{position:relative;width:66px;height:66px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.v178 .mr svg.rg{position:absolute;inset:0}
+.v178 .mcol .n{font-size:10.5px;font-weight:600;letter-spacing:.15em;color:#BDB5D2;margin-top:1px}
+.v178 .mcol .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:33px;font-weight:500;color:#F3F0FA;line-height:1;margin-top:4px}
+.v178 .mcol .v small{font-size:17px;margin-left:1px}
+.v178 .mcol .t{font-size:12.5px;color:#8E86A6;margin-top:3px}
+.v178 .mcol .p{font-size:12px;font-weight:500;color:#A98BFF;margin-top:5px}
+
+/* Section & List */
+.v178 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 10px}
+.v178 .list .vrow{display:flex;align-items:center;gap:13px;padding:0 16px!important;height:60px;position:relative;width:100%}
+.v178 .list .vrow + .row::before{content:"";position:absolute;left:62px;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.14),rgba(167,139,250,.05))}
+.v178 .ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(167,139,250,.18);background:linear-gradient(160deg,rgba(139,92,246,.12),rgba(139,92,246,.03))}
+.v178 .list .tx{flex:1;min-width:0}
+.v178 .list .t1{font-size:14.5px;font-weight:500;color:#F1EEF8;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v178 .list .t2{font-size:12px;color:#8E86A6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v178 .list .rt{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:#D8D0EE;margin-right:2px;white-space:nowrap}
+.v178 .act{font-size:9.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#DDB8FF;border:1px solid rgba(217,70,239,.35);border-radius:999px;padding:4px 9px;white-space:nowrap}
+
+/* Diet Meals */
+.v178 .meals .mtop{display:flex;justify-content:space-between;align-items:center;padding:15px 16px 6px}
+.v178 .meals .meal{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative;width:100%}
+.v178 .meals .meal::before{content:"";position:absolute;left:62px;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.12),rgba(167,139,250,.04))}
+.v178 .tk{width:26px;height:26px;border-radius:50%!important;border:1px solid rgba(167,139,250,.35)!important;flex:none;display:flex;align-items:center;justify-content:center;margin:0 4px}
+.v178 .tk.ok{border-color:transparent!important;background:linear-gradient(135deg,#8B5CF6,#D946EF)!important;box-shadow:0 0 12px rgba(168,85,247,.35)!important}
+.v178 .meals .mtx{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}
+.v178 .meals .t1{font-size:14.5px;font-weight:500;color:#F1EEF8}
+.v178 .meals .t2{font-size:12px;color:#8E86A6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v178 .kc2{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:#E4DEF2;white-space:nowrap;flex:none}
+.v178 .kc2 small{font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;color:#8E86A6}
+.v178 .qa{display:flex;gap:10px;padding:10px 16px 16px}
+.v178 .qa .pill{flex:1;gap:8px;padding:0 10px!important}
+
+/* Her Screen */
+.v178 .greet{position:relative;height:192px;margin:4px 0 2px;overflow:hidden}
+.v178 .greet .moon{position:absolute;right:-30px;top:-40px;width:360px;height:auto;mix-blend-mode:screen;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 22%,#000 46%),linear-gradient(180deg,#000 70%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 22%,#000 46%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+.v178 .greet .tx{position:absolute;left:22px;top:30px;z-index:2;max-width:65%}
+.v178 .greet h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:35px;line-height:1.02;color:#F5F3FA;margin:0}
+.v178 .greet h1 em{display:block;font-style:italic;color:#B79CFF;font-size:38px;margin-top:2px}
+.v178 .greet .st{font-size:12.5px;color:#A9A1BE;margin-top:12px}
+.v178 .greet .hr2{display:flex;align-items:center;gap:8px;margin-top:14px;width:170px}
+.v178 .greet .hr2 b{flex:1;height:1px;background:linear-gradient(90deg,rgba(196,168,255,.55),rgba(196,168,255,.12))}
+
+.v178 .cyc{display:grid;grid-template-columns:1fr 156px;padding:18px 14px 18px 18px;column-gap:6px;background:linear-gradient(150deg,#15101F 0%,#100C1A 55%,#0C0913 100%)}
+.v178 .cyc .L{min-width:0}
+.v178 .cyc .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:74px;font-weight:500;line-height:.92;margin-top:6px;color:#C4A8FF;background:linear-gradient(180deg,#D9C8FF,#A98BFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.v178 .cyc .ph{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;color:#C9B4FF;margin-top:2px}
+.v178 .cyc .dv{width:140px;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.35),transparent);margin:12px 0 11px}
+.v178 .cyc .fw{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#D8D0EE;white-space:nowrap}
+.v178 .cyc .cp{font-size:11.5px;line-height:1.5;color:#9A92B0;margin-top:7px;max-width:170px}
+.v178 .cyc .pill{margin-top:13px;height:34px;padding:0 13px!important;font-size:11.5px;letter-spacing:.01em;text-transform:none;font-weight:500;color:#D9CCFF!important}
+.v178 .cyc .R{position:relative;width:156px;height:156px;align-self:center;justify-self:end}
+.v178 .cyc .R > svg{width:100%;height:100%;display:block}
+.v178 .cyc .R .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v178 .cyc .R .k{font-size:8.5px;font-weight:600;letter-spacing:.16em;color:#A79FC0}
+.v178 .cyc .R .o{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;color:#F3F0FA;line-height:1;margin:3px 0 5px}
+.v178 .cyc .R .d{font-size:10.5px;color:#A9A1BE;margin-top:4px}
+
+.v178 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.v178 .ed{position:relative;height:222px;padding:14px 12px 14px 14px;display:flex;flex-direction:column}
+.v178 .ed .lbl{position:relative;z-index:2}
+.v178 .ed .ct{position:relative;z-index:2;margin-top:auto}
+.v178 .ed .pill{height:32px;padding:0 10px!important;font-size:11px;gap:5px;letter-spacing:.01em;text-transform:none;font-weight:500;color:#D9CCFF!important;margin-top:11px}
+.v178 .foc .bot{position:absolute;left:0;bottom:0;width:104px;height:186px;object-fit:cover;object-position:8% 42%;mix-blend-mode:screen;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 22%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 22%);mask-composite:intersect;opacity:.95}
+.v178 .foc .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,20,0) 30%,rgba(13,10,20,.55) 58%,rgba(13,10,20,.25) 100%);pointer-events:none}
+.v178 .foc .ct{padding-left:48px}
+.v178 .foc{padding-right:8px}
+.v178 .foc .pill{margin-left:-8px}
+.v178 .foc .h{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:#F3F0FA;line-height:1.05}
+.v178 .foc .s{font-size:11px;color:#B3ABC6;margin-top:5px;line-height:1.4}
+.v178 .wel .q{position:relative;z-index:2;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19.5px;line-height:1.15;color:#E4DCF8;margin-top:12px}
+.v178 .wel .s{max-width:140px;font-size:11px;color:#A9A1BE;margin-top:8px;line-height:1.4;position:relative;z-index:2}
+.v178 .wel .wl{position:absolute;right:-6px;bottom:0;width:170px;height:122px;object-fit:cover;object-position:72% 64%;mix-blend-mode:screen;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%),linear-gradient(180deg,transparent 0%,#000 40%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 45%),linear-gradient(180deg,transparent 0%,#000 40%);mask-composite:intersect;opacity:.9}
+.v178 .wel .ct{max-width:115px}
+
+.v178 .wk{display:flex;align-items:center;gap:10px;padding:14px 12px 15px 14px;margin-top:12px}
+.v178 .wk .days{display:flex;gap:5px;margin-top:10px}
+.v178 .wk .dy{display:flex;flex-direction:column;align-items:center;gap:5px}
+.v178 .wk .dy span{font-size:9.5px;font-weight:600;letter-spacing:.08em;color:#8E86A6}
+.v178 .wk .dy b{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;color:#C9C2DA;background:rgba(139,92,246,.08);border:1px solid rgba(167,139,250,.14)}
+.v178 .wk .dy.on b{color:#fff;border-color:transparent;background:linear-gradient(135deg,#8B5CF6,#E040FB);box-shadow:0 0 0 3px rgba(168,85,247,.16),0 0 16px rgba(217,70,239,.45)}
+.v178 .wk .dy.on span{color:#D9CCFF}
+.v178 .wk .note{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font-size:10.5px;line-height:1.4;color:#A9A1BE;border-left:1px solid rgba(167,139,250,.14);padding-left:10px;align-self:stretch;text-align:left}
+
+.v178 .gutcard{display:flex;align-items:center;gap:14px;padding:14px 16px!important;min-height:72px;width:100%;border-radius:20px!important;background:linear-gradient(160deg,#110D1A 0%,#0D0A14 55%,#0B0811 100%)!important;border:1px solid rgba(167,139,250,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 30px rgba(0,0,0,.35)!important}
+.v178 .gutcard .bd{flex:1;min-width:0;text-align:left}
+.v178 .gutcard .bd p{font-size:12.5px;line-height:1.4;color:#C9C2DA;margin:4px 0 0}
+
+/* Fixed 4-tab Bottom Navigation Bar */
+#v178nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:linear-gradient(180deg,rgba(9,7,15,.88),#050409 36%);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(167,139,250,.12);
+  padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));
+}
+#v178nav .v178-ni{
+  max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+}
+#v178nav button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  color:#7C7494;background:none!important;border:0!important;border-radius:0!important;padding:2px 0!important;min-height:44px;box-shadow:none!important;cursor:pointer;
+  font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;
+}
+#v178nav button span{font-size:9.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+#v178nav button.on{color:#A98BFF}
+#v178nav button.on svg{filter:drop-shadow(0 0 6px rgba(139,92,246,.45))}
+
+/* Compact 375px adjustments for zero horizontal overflow */
+@media (max-width:382px){
+  .v178 .hero{grid-template-columns:152px 1fr;padding:14px 12px 16px;column-gap:6px}
+  .v178 .ringwrap{width:148px;height:148px}
+  .v178 .big{font-size:52px!important}
+  .v178 .hr .h{font-size:27px}
+  .v178 .pill{padding:0 12px;font-size:10px;letter-spacing:.11em}
+  .v178 .cyc{grid-template-columns:1fr 142px;padding:16px 12px 16px 14px}
+  .v178 .cyc .R{width:140px;height:140px}
+  .v178 .cyc .n{font-size:66px}
+  .v178 .wk .dy b{width:27px;height:27px;font-size:11px}
+  .v178 .wk .days{gap:3px}
+  .v178 .foc .ct{padding-left:38px}
+}
+</style>
+
+<script id="v178js">
+/* ===== v178 · Exact 3-Screen Reference Design (Training · Diet · Her) + Live AT Fitness Wiring ===== */
+(function(){
+  if(window.__v178Loaded) return;
+  window.__v178Loaded = true;
+
+  // Ensure Training Report & Diet Report are in MENU so Profile/Menu gives access to everything
+  try{
+    if(typeof MENU !== 'undefined' && Array.isArray(MENU)){
+      if(!MENU.some(function(x){return /Training report/i.test(x.label)})){
+        MENU.splice(2,0,{ic:'📈',label:'Training report',sub:'Lifts · cardio · score',run:function(){if(typeof openReport==='function')openReport('train');else{tab='report';render()}}});
+      }
+      if(!MENU.some(function(x){return /Diet report/i.test(x.label)})){
+        MENU.splice(3,0,{ic:'📊',label:'Diet report',sub:'Calories · macros · net',run:function(){if(typeof openReport==='function')openReport('diet');else{tab='report';render()}}});
+      }
+    }
+  }catch(e){}
+
+  var uid = 0;
+  var MONO = '<svg class="v178mono" viewBox="170 245 880 402" role="img" aria-label="AT Fitness" focusable="false"><defs><clipPath id="v178tc"><rect x="0" y="586.89" width="1600" height="900"/><rect x="790.26" y="446.6" width="59.51" height="900"/></clipPath></defs><path d="M607.94 634.81Q610.77 634.81 610.77 638.41Q610.77 642 607.94 642Q590.3 642 571.33 640.8Q552.35 639.6 534.88 639.6Q515 639.6 500.44 640.8Q485.88 642 467.97 642Q465.57 642 465.57 638.41Q465.57 634.81 467.97 634.81Q495 634.81 500.21 625.18Q505.42 615.54 491.43 587.34L366.04 333.13L390.45 292.98L272.24 560.07Q256.39 596.18 271.14 615.49Q285.89 634.81 321.42 634.81Q324.41 634.81 324.41 638.41Q324.41 642 321.42 642Q303.45 642 288.47 640.8Q273.5 639.6 250.73 639.6Q228.03 639.6 214.28 640.8Q200.54 642 180.83 642Q178.43 642 178.43 638.41Q178.43 634.81 180.83 634.81Q197 634.81 208.76 628.17Q220.53 621.53 231.88 604Q243.23 586.47 257.38 554.24L386.05 264.23Q386.81 262.43 391.03 262.22Q395.25 262 395.84 264.23L542.63 559.93Q556.84 588.58 567.41 605.06Q577.97 621.53 587.67 628.17Q597.37 634.81 607.94 634.81Z" fill="currentColor"/><path d="M753.19 280.4Q716.32 280.4 693.17 302.93Q670.02 325.47 657.35 370.29Q656.92 371.92 653.76 371.7Q650.6 371.48 650.6 369.85Q651.8 361.8 653.08 346.93Q654.36 332.07 655.77 314.68Q657.19 297.28 658.09 281.09Q658.98 264.89 658.98 254.44Q658.98 251.44 662.36 251.44Q665.74 251.44 665.74 254.44Q665.74 260.43 671.86 263.12Q677.99 265.82 685.91 266.72Q693.83 267.62 699.22 267.62Q750.74 269.41 819.63 269.41Q861.72 269.41 886.8 268.51Q911.87 267.62 935.23 267.62Q956.31 267.62 967.39 264.92Q978.47 262.22 981.46 252.64Q982.06 250.24 985.28 250.24Q988.49 250.24 988.49 252.64Q987.45 262.06 986.47 278.56Q985.49 295.05 984.68 313.26Q983.86 331.47 983.26 346.85Q982.66 362.23 982.66 369.85Q982.66 371.48 979.5 371.48Q976.34 371.48 975.91 369.85Q969.39 322.86 947.09 301.63Q924.78 280.4 887.79 280.4Q871.37 280.4 862.93 283.37Q854.5 286.33 851.75 294.2Q848.99 302.07 848.99 317.33V593.48Q848.99 610.85 852.75 619.84Q856.51 628.82 867.65 631.82Q878.79 634.81 901.67 634.81Q903.31 634.81 903.31 638.41Q903.31 642 901.67 642Q885.23 642 864.68 641.4Q844.12 640.8 819.63 640.8Q796.32 640.8 775.77 641.4Q755.22 642 738.17 642Q736.54 642 736.54 638.41Q736.54 634.81 738.17 634.81Q760.46 634.81 771.9 631.82Q783.34 628.82 787.4 619.84Q791.46 610.85 791.46 593.48V316.14Q791.46 301.31 788.62 293.66Q785.78 286.01 777.48 283.21Q769.19 280.4 753.19 280.4Z" fill="currentColor" clip-path="url(#v178tc)"/><rect x="311.85" y="432.6" width="732.85" height="16" fill="currentColor"/></svg>';
+  var I = {
+    drop:'<path d="M12 3.2c-3.2 4-5.6 6.9-5.6 10.1a5.6 5.6 0 0 0 11.2 0c0-3.2-2.4-6.1-5.6-10.1z"/><path d="M9.3 14.2a2.7 2.7 0 0 0 2.2 2.6"/>',
+    flame:'<path d="M12 2.8c.6 3 3.2 4.4 4.4 6.6.7 1.3.9 2.4.9 3.4a5.3 5.3 0 0 1-10.6 0c0-1.9.9-3.2 2-4.4.2 1.2.8 2 1.6 2.4C9.8 8.6 10.4 5.6 12 2.8z"/>',
+    moon:'<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>',
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    home:'<path d="M3.5 10.6 12 3.6l8.5 7v9a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/>',
+    dumb:'<path d="M6.5 7.5v9M3.8 9.3v5.4M17.5 7.5v9M20.2 9.3v5.4M6.5 12h11"/>',
+    leaf:'<path d="M5 19c0-8 5-13.5 14.5-14C19 13.5 14 19 6.5 19z"/><path d="M5 19c3-4 6.5-7.2 10.5-9.5"/>',
+    user:'<circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20.4c.9-3.8 3.7-5.8 7.2-5.8s6.3 2 7.2 5.8"/>',
+    chev:'<path d="M9.5 6.5 15 12l-5.5 5.5"/>',
+    wand:'<path d="M4 20 15.5 8.5"/><path d="M17.5 3v3M16 4.5h3M19.5 8v2M18.5 9h2M13 3.5v2M12 4.5h2"/>',
+    cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+    heart:'<path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M7.5 12.2h2.3l1.2-2.2 1.8 4 1.2-1.8h2.5"/>',
+    trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.7 3.5M17 6h2.5a2.5 2.5 0 0 1-2.7 3.5M12 14v3.5M8.5 20h7M9.5 17.5h5"/>',
+    check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.3 2.7 2.7L16 9.6"/>',
+    scale:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8.5a6 6 0 0 1 8 0"/><path d="m12 8.5 1.6-1.8"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>',
+    scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/>',
+    sun:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+    flower:'<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C12 6 10.5 4 12 3c1.5 1 0 3 0 6.8zM14.2 12c3.8 0 5.8-1.5 6.8 0-1 1.5-3 0-6.8 0zM12 14.2c0 3.8 1.5 5.8 0 6.8-1.5-1 0-3 0-6.8zM9.8 12C6 12 4 13.5 3 12c1-1.5 3 0 6.8 0z"/>',
+    baby:'<circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01M9.5 14.5a3.5 3.5 0 0 0 5 0M12 4c1 1.2.6 2.4-.4 2.8"/>',
+    preg:'<circle cx="11" cy="4.6" r="1.9"/><path d="M10.5 7.5c-1.4.6-2 2-2 4v3.2h1.6L10.6 21M10.8 9.5c3.6 0 5.2 1.8 5.2 4s-1.8 3.2-4.4 3.2"/>',
+    gut:'<path d="M8 3.5v4a3 3 0 0 0 3 3h2a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3H9a3 3 0 0 0-3 3"/>',
+    tick:'<path d="m6.5 12.5 3.5 3.5 7.5-8"/>'
+  };
+
+  function Svg(p, o){
+    o = o || {};
+    return '<svg width="'+(o.s||20)+'" height="'+(o.s||20)+'" viewBox="0 0 24 24" fill="none" stroke="'+(o.c||'currentColor')+'" stroke-width="'+(o.w||1.6)+'" stroke-linecap="round" stroke-linejoin="round"'+(o.cls?' class="'+o.cls+'"':'')+'>'+p+'</svg>';
+  }
+  function gradDefs(id){
+    return '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#C04BF0"/><stop offset="1" stop-color="#E879F9"/></linearGradient></defs>';
+  }
+  function ringSvg(size, pct, o){
+    o = o || {};
+    var f = Math.max(0, Math.min(1, Number(pct)||0));
+    var id = 'v178g'+(++uid), sw = o.sw||7, r = (size-sw)/2 - 1, c = 2*Math.PI*r, rot = o.rot!=null?o.rot:90;
+    return '<svg class="rg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+gradDefs(id)+
+      '<defs><filter id="f'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>'+
+      '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="rgba(167,139,250,.10)" stroke-width="'+sw+'" fill="none"/>'+
+      '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+(sw+2)+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate('+rot+' '+size/2+' '+size/2+')" opacity=".45" filter="url(#f'+id+')"/>'+
+      '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate('+rot+' '+size/2+' '+size/2+')"/>'+
+      '</svg>';
+  }
+  function herRingSvg(size, pct){
+    var f = Math.max(0, Math.min(1, Number(pct)||0));
+    var id = 'v178hr'+(++uid), sw = 11, r = (size-sw)/2 - 3, c = 2*Math.PI*r, h = size/2;
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+
+      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7C4DEF"/><stop offset=".5" stop-color="#B44BF0"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>'+
+      '<filter id="b'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>'+
+      '<radialGradient id="g'+id+'" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#8B5CF6" stop-opacity="0"/><stop offset="1" stop-color="#A855F7" stop-opacity=".16"/></radialGradient></defs>'+
+      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="url(#g'+id+')"/>'+
+      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="rgba(167,139,250,.13)" stroke-width="'+sw+'" fill="none"/>'+
+      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+(sw+4)+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate(-90 '+h+' '+h+')" opacity=".55" filter="url(#b'+id+')"/>'+
+      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate(-90 '+h+' '+h+')"/>'+
+      '</svg>';
+  }
+  function logoSvg(){
+    var id = 'v178lg'+(++uid);
+    return '<svg width="46" height="40" viewBox="0 0 50 44" fill="none">'+
+      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset=".6" stop-color="#C77DFF"/><stop offset="1" stop-color="#E879F9"/></linearGradient>'+
+      '<filter id="b'+id+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>'+
+      '<g stroke="url(#'+id+')" stroke-width="3.4" stroke-linejoin="round" opacity=".55" filter="url(#b'+id+')"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g>'+
+      '<g stroke="url(#'+id+')" stroke-width="2" stroke-linejoin="round"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g></svg>';
+  }
+  function miniMarkSvg(s){
+    var id = 'v178mm'+(++uid);
+    return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 50 44" fill="none"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#E879F9"/></linearGradient></defs><g stroke="url(#'+id+')" stroke-width="2.6" stroke-linejoin="round"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g></svg>';
+  }
+  function gridArtSvg(){
+    var p = '';
+    for(var x=0;x<=390;x+=24) p += 'M'+x+' 0V400';
+    for(var y=0;y<=400;y+=24) p += 'M0 '+y+'H390';
+    return '<svg class="art" preserveAspectRatio="none" viewBox="0 0 390 300"><path d="'+p+'" stroke="rgba(196,181,253,.045)" stroke-width="1" fill="none"/><path d="M262 0 390 128M286 0 390 104M310 0 390 80" stroke="rgba(196,181,253,.05)" stroke-width="1" fill="none"/></svg>';
+  }
+  function wavesSvg(){
+    var w=358, h=200, p='';
+    for(var i=0;i<5;i++){var o=i*7; p+='<path d="M-10 '+(h-46+o)+' C '+(w*.18)+' '+(h-70+o)+', '+(w*.30)+' '+(h-18+o)+', '+(w*.5)+' '+(h-40+o)+' S '+(w*.82)+' '+(h-66+o)+', '+(w+10)+' '+(h-36+o)+'" />';}
+    return '<svg class="art" preserveAspectRatio="none" viewBox="0 0 '+w+' '+h+'"><g fill="none" stroke="rgba(196,150,253,.13)" stroke-width="1">'+p+'</g></svg>';
+  }
+  function orbitArtSvg(){
+    return '<svg class="art" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 358 300" fill="none" stroke="rgba(196,181,253,.06)"><circle cx="330" cy="150" r="70"/><circle cx="330" cy="150" r="100"/><circle cx="330" cy="150" r="132"/><circle cx="330" cy="150" r="164"/></svg>';
+  }
+  var starSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#C4A8FF"><path d="M12 0c.8 7 4.2 11.2 12 12-7.8.8-11.2 5-12 12-.8-7-4.2-11.2-12-12C7.8 11.2 11.2 7 12 0z"/></svg>';
+  var orchidSvg = '<svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="v178og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient></defs><g fill="url(#v178og)"><ellipse cx="12" cy="6.6" rx="2.6" ry="3.6"/><ellipse cx="17.3" cy="10.4" rx="3.6" ry="2.6" transform="rotate(20 17.3 10.4)"/><ellipse cx="15.2" cy="16.6" rx="2.6" ry="3.6" transform="rotate(35 15.2 16.6)"/><ellipse cx="8.8" cy="16.6" rx="2.6" ry="3.6" transform="rotate(-35 8.8 16.6)"/><ellipse cx="6.7" cy="10.4" rx="3.6" ry="2.6" transform="rotate(-20 6.7 10.4)"/></g><circle cx="12" cy="12" r="1.7" fill="#FBE8FF"/></svg>';
+  var chevSvg = Svg(I.chev, {s:17, c:'#6F6789', w:1.6});
+
+  function E(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+  function N(v){ var x = Math.round(Number(v)||0); return x.toLocaleString('en-IE'); }
+
+  var datePopOpen = false;
+
+  function headerHtml(isHer){
+    if(isHer){
+      return '<div class="hh"><div><div class="bl v178lg" role="img" aria-label="AT Fitness">'+MONO+'</div><div class="sub">WOMEN&#39;S HEALTH &amp; FITNESS</div></div>'+
+        '<button type="button" class="bell" data-v178="menu" aria-label="Menu">'+Svg(I.bell,{s:20,c:'#C9BEF0',w:1.5})+'<i></i></button></div>';
+    }
+    var wd = 'TODAY', dt = cur;
+    try{
+      wd = fmt(cur, {weekday:'long'}).toUpperCase();
+      dt = fmt(cur, {month:'short', day:'numeric', year:'numeric'});
+    }catch(e){}
+    return '<div class="hd">'+
+      '<button type="button" class="hd-dt" data-v178="dtog" aria-label="Change date"><div class="d1">'+E(wd)+'</div><div class="d2">'+E(dt)+'</div></button>'+
+      '<div class="brand v178lg" role="img" aria-label="AT Fitness">'+MONO+'</div>'+
+      '<button type="button" class="circ" data-v178="menu" aria-label="Menu">'+Svg(I.moon,{s:20,c:'#B9A6FA',w:1.5})+'</button>'+
+      '</div>'+
+      '<div class="dpop'+(datePopOpen?' open':'')+'" id="v178dpop">'+
+      '<button type="button" data-v178="dprev">‹ Prev</button>'+
+      '<button type="button" data-v178="dtoday">Today</button>'+
+      '<button type="button" data-v178="dnext">Next ›</button>'+
+      '</div>';
+  }
+
+  function segHtml(mode){
+    return '<div class="seg" role="tablist" aria-label="AT Fitness mode">'+
+      [['train','TRAINING'],['diet','DIET'],['her','HER']].map(function(x){
+        return '<button type="button" role="tab" aria-selected="'+(mode===x[0])+'" class="'+(mode===x[0]?'on':'')+'" data-v178-mode="'+x[0]+'">'+x[1]+'</button>';
+      }).join('')+
+    '</div>';
+  }
+
+  function macrosCardHtml(t, tg){
+    var pVal = Math.round(t.protein||0), pTg = Math.max(1, Math.round(n(tg.protein)||140));
+    var cVal = Math.round(t.carbs||0), cTg = Math.max(1, Math.round(n(tg.carbs)||220));
+    var fVal = Math.round(t.fat||0), fTg = Math.max(1, Math.round(n(tg.fat)||70));
+    var kVal = Math.round(t.kcal||0), kTg = Math.max(1, Math.round(n(tg.kcal)||2200));
+    var rows = [
+      ['PROTEIN', I.drop, pVal, pTg, Math.round(pVal/pTg*100), Math.min(1, pVal/pTg)],
+      ['CARBS', I.flame, cVal, cTg, Math.round(cVal/cTg*100), Math.min(1, cVal/cTg)],
+      ['FAT', null, fVal, fTg, Math.round(fVal/fTg*100), Math.min(1, fVal/fTg)]
+    ];
+    return '<div class="rcard mc gap">'+wavesSvg()+
+      '<div class="top"><div class="lbl">Today&#39;s Macros</div>'+
+      '<button type="button" class="kc" data-v178="gotoMeals">'+N(kVal)+' / '+N(kTg)+' kcal&nbsp; ›</button></div>'+
+      '<div class="mgrid">'+rows.map(function(m){
+        return '<div class="mcol"><div class="mr">'+ringSvg(66, m[5], {sw:4.5, rot:135})+Svg(m[1]||'<path d="M12 4.5c3.6 0 6.5 2.9 6.5 6.6 0 4.4-3.4 8.4-6.5 8.4s-6.5-4-6.5-8.4c0-3.7 2.9-6.6 6.5-6.6z"/><circle cx="12" cy="13" r="2.6"/>',{s:24,c:'#C9BEF0',w:1.4})+'</div>'+
+          '<div class="n">'+m[0]+'</div><div class="v">'+m[2]+'<small>g</small></div><div class="t">/ '+m[3]+'g</div><div class="p">'+m[4]+'%</div></div>';
+      }).join('')+'</div></div>';
+  }
+
+  function renderTraining(){
+    var e = evalDay(cur), w = wk(cur), t = totals(cur), tg = TG(cur);
+    var score = Math.max(0, Math.min(100, Math.round(e.score||0)));
+    var allSets = wkAll(w), doneSets = wkSets(w);
+    var planTitle = 'Active Training Plan';
+    try{ if(typeof wpName==='function' && wpName()) planTitle = wpName().replace(/^S+s+/,''); }catch(x){}
+    var focusTitle = 'Training Day';
+    var focusSub = allSets ? (doneSets+' of '+allSets+' sets completed') : 'Ready to start your session';
+    try{
+      if(w && w.r && S.routines){
+        var rt = S.routines.find(function(r){return r.id===w.r});
+        if(rt && rt.name) focusTitle = rt.name;
+      } else if(S.routines && S.routines.length){
+        focusTitle = S.routines[0].name;
+      }
+      if(w && w.ex && w.ex.length){
+        var ms = [];
+        w.ex.forEach(function(ex){ if(ex.m && ms.indexOf(ex.m)<0) ms.push(ex.m); });
+        if(ms.length && allSets) focusSub = doneSets+' of '+allSets+' sets · '+ms.slice(0,2).join(' & ');
+      }
+    }catch(x){}
+
+    var burnedKcal = 0;
+    try{ burnedKcal = burned(cur)||0; }catch(x){}
+    var exCount = 0;
+    try{ exCount = exLibStats().length; }catch(x){}
+    var hHit = 0, hTot = (S.habits||[]).length;
+    try{ hHit = habHit(); }catch(x){}
+    var ciSub = 'Photos & weight', ciVal = '';
+    try{
+      var ds = ciDates(), l = ds[ds.length-1], lw = ds.filter(function(d){return n(ci(d).w)}).pop();
+      if(l) ciSub = (l === todayIso()) ? 'Last logged today' : ('Last logged '+dl(l));
+      if(lw) ciVal = wTx(n(ci(lw).w));
+    }catch(x){}
+
+    var tools = [
+      ['wcreator', 'Workout Creator', 'Build a plan or speak it', I.wand, ''],
+      ['tplan', 'Training Plan', planTitle, I.cal, ''],
+      ['cardio', 'Cardio', burnedKcal ? (N(burnedKcal)+' kcal burned today') : 'Log cardio & activity', I.heart, ''],
+      ['exlib', 'Exercises & PRs', exCount ? (exCount+' tracked · Best lifts & history') : 'Best lifts and history', I.trophy, ''],
+      ['habits', 'Habits', 'Daily habits', I.check, hHit+'/'+hTot],
+      ['checkin', 'Check-in', ciSub, I.scale, ciVal]
+    ];
+
+    return '<div class="v178">'+headerHtml(false)+segHtml('train')+'<div class="main">'+
+      '<div class="rcard hero">'+gridArtSvg()+
+        '<div class="top"><div><div class="lbl">Today&#39;s Training</div><div class="s">'+E(planTitle)+'</div></div><div style="opacity:.9">'+Svg(I.moon,{s:18,c:'#B07BF5',w:1.5})+'</div></div>'+
+        '<div class="ringwrap">'+ringSvg(164, score/100, {sw:8, rot:90})+'<div class="in"><div class="big" style="font-size:62px">'+score+'<small>%</small></div><div class="cap">Daily Score</div></div></div>'+
+        '<div class="hr"><div class="lbl" style="color:#9C8FE0">Today&#39;s Focus</div><div class="h">'+E(focusTitle)+'</div><div class="m">'+E(focusSub)+'</div><div class="rule"></div>'+
+          '<button type="button" class="pill" data-v178="tplan">View Workout '+Svg(I.chev,{s:13,c:'#B9A6FA',w:1.8})+'</button></div>'+
+      '</div>'+
+      macrosCardHtml(t, tg)+
+      '<div class="sec"><div class="lbl">Training Tools</div><div class="dim" style="font-size:11.5px">6 tools</div></div>'+
+      '<div class="rcard list">'+tools.map(function(x){
+        return '<button type="button" class="vrow" data-v178="'+x[0]+'"><div class="ic">'+Svg(x[3],{s:18,c:'#BBA9F5',w:1.5})+'</div><div class="tx"><div class="t1">'+E(x[1])+'</div><div class="t2">'+E(x[2])+'</div></div>'+(x[4]?'<div class="rt">'+E(x[4])+'</div>':'')+chevSvg+'</button>';
+      }).join('')+'</div>'+
+    '</div></div>';
+  }
+
+  function renderDiet(){
+    ensureDietMeals(cur);
+    var t = totals(cur), tg = TG(cur);
+    var eaten = Math.round(t.kcal||0), target = Math.max(1, Math.round(n(tg.kcal)||2200));
+    var rem = Math.max(0, target - eaten);
+    var burnedKcal = 0;
+    try{ burnedKcal = Math.round(burned(cur)||0); }catch(x){}
+    var wStr = '0.0 / 3.0 L';
+    try{
+      var wh = waterH();
+      if(wh){
+        var wv2 = n(peek(cur).habits[wh.id]);
+        wStr = (Math.round(wv2*10)/10)+' / '+n(wh.target)+' '+(wh.unit||'L');
+      }
+    }catch(x){}
+    var dietName = 'Daily target';
+    try{ var ad = activeDiet(cur); if(ad && ad.name) dietName = ad.name; }catch(x){}
+
+    var dayMeals = (peek(cur).meals || []);
+    var loggedCount = 0;
+    var mealRowsHtml = '';
+    if(dayMeals.length){
+      dayMeals.forEach(function(m, idx){
+        var mc = mealMac(m, true);
+        var kcal = Math.round(mc.kcal||0);
+        var isOk = m.eaten !== false && (kcal > 0 || (m.items && m.items.length > 0));
+        if(isOk) loggedCount++;
+        var desc = (m.items && m.items.length) ? m.items.map(function(it){return it.name;}).join(', ') : 'Tap to add foods';
+        mealRowsHtml += '<div class="meal">'+
+          '<button type="button" class="tk'+(isOk?' ok':'')+'" data-v178-mtog="'+idx+'" aria-label="Toggle '+E(m.name||'Meal')+'">'+(isOk?Svg(I.tick,{s:15,c:'#F3E8FF',w:2.2}):'')+'</button>'+
+          '<button type="button" class="mtx" data-v178="gotoMeals"><div class="t1">'+E(m.name||('Meal '+(idx+1)))+'</div><div class="t2">'+E(desc)+'</div></button>'+
+          '<button type="button" class="kc2" data-v178="gotoMeals">'+N(kcal)+'<small> kcal</small></button>'+
+          '</div>';
+      });
+    } else {
+      ['Breakfast','Lunch','Snack','Dinner'].forEach(function(nm){
+        mealRowsHtml += '<div class="meal">'+
+          '<button type="button" class="tk" data-v178="gotoMeals" aria-label="Log '+nm+'"></button>'+
+          '<button type="button" class="mtx" data-v178="gotoMeals"><div class="t1">'+nm+'</div><div class="t2">Tap to log meal</div></button>'+
+          '<button type="button" class="kc2" data-v178="gotoMeals">0<small> kcal</small></button>'+
+          '</div>';
+      });
+    }
+    var totalSlots = dayMeals.length || 4;
+
+    return '<div class="v178">'+headerHtml(false)+segHtml('diet')+'<div class="main">'+
+      '<div class="rcard hero">'+orbitArtSvg()+
+        '<div class="top"><div><div class="lbl">Today&#39;s Nutrition</div><div class="s">'+E(dietName)+' · '+N(target)+' kcal target</div></div><div style="opacity:.9">'+Svg(I.moon,{s:18,c:'#B07BF5',w:1.5})+'</div></div>'+
+        '<div class="ringwrap">'+ringSvg(164, Math.min(1, eaten/target), {sw:8, rot:90})+'<div class="in"><div class="big" style="font-size:54px">'+N(eaten)+'</div><div class="cap">of '+N(target)+' kcal</div></div></div>'+
+        '<div class="hr"><div class="kvs">'+
+          '<div class="kv"><span>Eaten</span><b>'+N(eaten)+'</b></div>'+
+          '<div class="kv"><span>Burned</span><b>'+N(burnedKcal)+'</b></div>'+
+          '<div class="kv"><span>Remaining</span><b>'+N(rem)+'</b></div>'+
+          '<button type="button" class="kv" data-v178="water"><span>Water</span><b>'+E(wStr)+'</b></button>'+
+        '</div><div class="rule" style="margin:10px 0 11px"></div>'+
+        '<button type="button" class="pill" data-v178="dcreator">Diet Creator '+Svg(I.chev,{s:13,c:'#B9A6FA',w:1.8})+'</button></div>'+
+      '</div>'+
+      macrosCardHtml(t, tg)+
+      '<div class="rcard gap meals">'+
+        '<div class="mtop"><div class="lbl">Today&#39;s Meals</div><div style="font-size:12px;color:#CFC8DE">'+loggedCount+' of '+totalSlots+' logged</div></div>'+
+        mealRowsHtml+
+        '<div class="qa">'+
+          '<button type="button" class="pill" data-v178="speakDiet">'+Svg(I.mic,{s:15,c:'#C9B4FF',w:1.6})+'Speak my diet</button>'+
+          '<button type="button" class="pill" data-v178="scan">'+Svg(I.scan,{s:15,c:'#C9B4FF',w:1.6})+'Scan barcode</button>'+
+        '</div>'+
+      '</div>'+
+    '</div></div>';
+  }
+
+  function renderHer(){
+    var hr = new Date().getHours();
+    var greetWord = hr < 12 ? 'Good morning,' : hr < 18 ? 'Good afternoon,' : 'Good evening,';
+    var userName = '';
+    try{
+      if(window.CLOUD && CLOUD.S && CLOUD.S.prof && CLOUD.S.prof.name) userName = String(CLOUD.S.prof.name).trim().split(/s+/)[0];
+      else if(window.CLOUD && CLOUD.S && CLOUD.S.user && CLOUD.S.user.user_metadata && CLOUD.S.user.user_metadata.name) userName = String(CLOUD.S.user.user_metadata.name).trim().split(/s+/)[0];
+    }catch(x){}
+    if(!userName) userName = 'there';
+
+    var info = null;
+    try{ if(typeof herReady==='function' && herReady()) info = herInfo(cur); }catch(x){}
+    var cd = info ? info.cd : 15;
+    var cycLen = info ? info.C : 28;
+    var phase = info ? info.ph : 'Ovulation';
+    var fertText = info ? (info.fert ? 'Peak fertility window' : (info.ph === 'Menstrual' ? 'Period & recovery window' : (info.to + ' days until next cycle'))) : 'Peak fertility window';
+    var phaseCopy = {
+      Menstrual: 'Rest and gentle movement support your body today.',
+      Follicular: 'Energy is building. Great window for progressive strength.',
+      Ovulation: 'Your energy is rising. Perfect time for strength and confidence.',
+      Luteal: 'Steady strength, mobility, and nourishing meals serve you best.'
+    }[phase] || 'Your energy is rising. Perfect time for strength and confidence.';
+
+    var focusMap = {
+      Menstrual: ['Gentle<br>Mobility', '20 min · Ease cramps & restore.'],
+      Follicular: ['Progressive<br>Strength', '35 min · Build lean muscle & drive.'],
+      Ovulation: ['Strength<br>Flow', '30 min · Build power & confidence.'],
+      Luteal: ['Steady<br>Strength', '30 min · Controlled tempo & core.']
+    }[phase] || ['Strength<br>Flow', '30 min · Build power & confidence.'];
+
+    var wellMap = {
+      Menstrual: ['Rest deeply, replenish your iron.', 'Warm meals & iron-rich foods'],
+      Follicular: ['Fuel your rising energy well.', 'Balanced carbs around training'],
+      Ovulation: ['Nourish your body, support your hormones.', 'Hydrate & add magnesium-rich foods'],
+      Luteal: ['Support calm energy and sleep.', 'Steady protein & magnesium-rich foods']
+    }[phase] || ['Nourish your body, support your hormones.', 'Hydrate & add magnesium-rich foods'];
+
+    // 6-day strip centered around cur
+    var dayCells = '';
+    for(var off = -3; off <= 2; off++){
+      var dIso = add(cur, off);
+      var wdLetter = 'T', dNum = dIso.slice(8).replace(/^0/,'');
+      try{ wdLetter = fmt(dIso, {weekday:'narrow'}); }catch(x){}
+      dayCells += '<button type="button" class="dy'+(off===0?' on':'')+'" data-v178-day="'+dIso+'"><span>'+E(wdLetter)+'</span><b>'+E(dNum)+'</b></button>';
+    }
+
+    var activeMode = (typeof H !== 'undefined' && H.mode) ? H.mode : 'cycle';
+    var stages = [
+      ['cycle', 'Cycle', info ? ('Tracking · Day '+cd+' of '+cycLen) : 'Cycle tracking & insights', I.moon],
+      ['peri', 'Perimenopause', 'Symptoms, sleep and strength', I.flower],
+      ['meno', 'Menopause', 'Bone, muscle and recovery', I.sun],
+      ['post', 'Post-partum', 'Gentle return to training', I.baby],
+      ['preg', 'Pregnancy', 'Trimester-aware training', I.preg]
+    ];
+
+    return '<div class="v178">'+headerHtml(true)+segHtml('her')+'<div class="main" style="padding-top:0">'+
+      '<div class="greet"><img class="moon" src="img/her_moon.webp" alt="" decoding="async">'+
+        '<div class="tx"><h1>'+greetWord+'<em>'+E(userName)+'</em></h1><div class="st">Trust your body. Flow with your cycle.</div><div class="hr2"><b></b>'+starSvg+'</div></div>'+
+      '</div>'+
+      '<div class="rcard cyc">'+
+        '<div class="L"><div class="lbl">Cycle Day</div><div class="n">'+cd+'</div><div class="ph">'+E(phase)+'</div><div class="dv"></div>'+
+          '<div class="fw">'+Svg(I.drop,{s:15,c:'#C79BFF',w:1.5})+E(fertText)+'</div>'+
+          '<div class="cp">'+E(phaseCopy)+'</div>'+
+          '<button type="button" class="pill" data-v178="herInsights">View cycle insights '+Svg(I.chev,{s:13,c:'#C9B4FF',w:1.8})+'</button>'+
+        '</div>'+
+        '<div class="R">'+herRingSvg(156, cd/Math.max(1,cycLen))+'<div class="in"><div class="k">CYCLE PHASE</div><div class="o">'+E(phase)+'</div>'+orchidSvg+'<div class="d">Day '+cd+' of '+cycLen+'</div></div></div>'+
+      '</div>'+
+      '<div class="duo">'+
+        '<div class="rcard ed foc"><img class="bot" src="img/her_botanical.webp" alt="" decoding="async"><div class="shade"></div><div class="lbl">Today&#39;s Focus</div>'+
+          '<div class="ct"><div class="h">'+focusMap[0]+'</div><div class="s">'+E(focusMap[1])+'</div>'+
+          '<button type="button" class="pill" data-v178="tplan">Start workout '+Svg(I.chev,{s:12,c:'#C9B4FF',w:1.8})+'</button></div></div>'+
+        '<div class="rcard ed wel"><img class="wl" src="img/her_wellness.webp" alt="" decoding="async"><div class="lbl">Wellness Tip</div>'+
+          '<div class="q">'+E(wellMap[0])+'</div><div class="s">'+E(wellMap[1])+'</div>'+
+          '<div class="ct"><button type="button" class="pill" data-v178="herHome">Learn more '+Svg(I.chev,{s:12,c:'#C9B4FF',w:1.8})+'</button></div></div>'+
+      '</div>'+
+      '<div class="rcard wk"><div><div class="lbl">This Week</div><div class="days">'+dayCells+'</div></div>'+
+        '<button type="button" class="note" data-v178="herInsights"><span>Consistent movement supports hormone balance.</span>'+Svg(I.chev,{s:14,c:'#8E86A6',w:1.8})+'</button></div>'+
+      '<div class="sec"><div class="lbl">Life Stages &amp; Support</div></div>'+
+      '<div class="rcard list">'+stages.map(function(st){
+        var isAct = activeMode === st[0];
+        return '<button type="button" class="vrow" data-v178-stage="'+st[0]+'">'+
+          '<div class="ic"'+(isAct?' style="border-color:rgba(217,70,239,.38);background:linear-gradient(160deg,rgba(168,85,247,.22),rgba(217,70,239,.06))"':'')+'>'+Svg(st[3],{s:18,c:isAct?'#DDB8FF':'#BBA9F5',w:1.5})+'</div>'+
+          '<div class="tx"><div class="t1">'+E(st[1])+'</div><div class="t2">'+E(st[2])+'</div></div>'+
+          (isAct?'<div class="act">Active</div>':'')+chevSvg+'</button>';
+      }).join('')+'</div>'+
+      '<button type="button" class="rcard gutcard gap" data-v178="gut">'+
+        '<div class="ic" style="width:44px;height:44px;border-radius:13px">'+Svg(I.gut,{s:21,c:'#BBA9F5',w:1.5})+'</div>'+
+        '<div class="bd"><div class="lbl" style="color:#BDB5D2">Gut &amp; PCOS</div><p>Gentle plans for bloating, IBS and PCOS.</p></div>'+chevSvg+'</button>'+
+    '</div></div>';
+  }
+
+  function ensureNav(){
+    var nav = document.getElementById('v178nav');
+    if(!nav){
+      nav = document.createElement('nav');
+      nav.id = 'v178nav';
+      nav.setAttribute('aria-label', 'Main navigation');
+      document.body.appendChild(nav);
+    }
+    var active = 'HOME';
+    if(tab === 'home'){
+      active = (hmode === 'diet') ? 'NUTRITION' : (hmode === 'her' ? 'HOME' : 'WORKOUTS');
+    } else if(['workout','gen','cardio','exlib','habits','checkin'].indexOf(tab) >= 0){
+      active = 'WORKOUTS';
+    } else if(['meals','plan','scan','shop'].indexOf(tab) >= 0){
+      active = 'NUTRITION';
+    } else if(['settings','acct','comm','report','legal','watch','notes','pt'].indexOf(tab) >= 0){
+      active = 'PROFILE';
+    } else {
+      active = 'HOME';
+    }
+    var items = [
+      ['HOME', I.home, 'home'],
+      ['WORKOUTS', I.dumb, 'workouts'],
+      ['NUTRITION', I.leaf, 'nutrition'],
+      ['PROFILE', I.user, 'profile']
+    ];
+    nav.innerHTML = '<div class="v178-ni">'+items.map(function(x){
+      var on = x[0] === active;
+      return '<button type="button" class="'+(on?'on':'')+'" data-v178-nav="'+x[2]+'" aria-current="'+(on?'page':'false')+'">'+Svg(x[1],{s:23,w:on?1.7:1.5})+'<span>'+x[0]+'</span></button>';
+    }).join('')+'</div>';
+  }
+
+  function paintHome(){
+    var isHome = (typeof tab !== 'undefined' && tab === 'home');
+    document.body.classList.toggle('v178-home', isHome);
+    ensureNav();
+    if(!isHome) return;
+    var el = document.getElementById('t-home');
+    if(!el) return;
+    if(hmode === 'diet') el.innerHTML = renderDiet();
+    else if(hmode === 'her') el.innerHTML = renderHer();
+    else el.innerHTML = renderTraining();
+  }
+
+  // Wrap rHome, setMode, and render so v178 always stays in sync
+  if(typeof rHome === 'function'){
+    var _rH178 = rHome;
+    rHome = function(){
+      try{ _rH178.apply(this, arguments); }catch(e){}
+      paintHome();
+    };
+  }
+  if(typeof setMode === 'function'){
+    var _sM178 = setMode;
+    setMode = function(m){
+      if(m === 'her'){
+        try{ if(typeof H !== 'undefined' && !H.show){ H.show = true; herSave(); } }catch(e){}
+      }
+      hmode = (m === 'diet' || m === 'her') ? m : 'train';
+      paintHome();
+      try{ if(window.V175NAV && window.V175NAV.save) window.V175NAV.save(); }catch(e){}
+    };
+  }
+  if(typeof render === 'function'){
+    var _rn178 = render;
+    render = function(){
+      var r = _rn178.apply(this, arguments);
+      paintHome();
+      return r;
+    };
+  }
+
+  // Delegated click handlers for all v178 controls
+  document.addEventListener('click', function(ev){
+    var mBtn = ev.target.closest && ev.target.closest('[data-v178-mode]');
+    if(mBtn){
+      ev.preventDefault();
+      var m = mBtn.getAttribute('data-v178-mode');
+      datePopOpen = false;
+      setMode(m);
+      scrollTo(0, 0);
+      return;
+    }
+
+    var nBtn = ev.target.closest && ev.target.closest('[data-v178-nav]');
+    if(nBtn){
+      ev.preventDefault();
+      var nv = nBtn.getAttribute('data-v178-nav');
+      if(nv === 'home'){
+        tab = 'home';
+        if(hmode !== 'train' && hmode !== 'her') hmode = 'train';
+        render(); scrollTo(0, 0);
+      } else if(nv === 'workouts'){
+        if(tab === 'home' && hmode === 'train'){
+          window.WC = 0; tab = 'workout'; wv = {r:null, e:null}; render(); scrollTo(0, 0);
+        } else {
+          tab = 'home'; hmode = 'train'; render(); scrollTo(0, 0);
+        }
+      } else if(nv === 'nutrition'){
+        if(tab === 'home' && hmode === 'diet'){
+          tab = 'meals'; dv = null; render(); scrollTo(0, 0);
+        } else {
+          tab = 'home'; hmode = 'diet'; render(); scrollTo(0, 0);
+        }
+      } else if(nv === 'profile'){
+        if(typeof menuOpen === 'function') menuOpen();
+        else { tab = 'settings'; render(); scrollTo(0, 0); }
+      }
+      return;
+    }
+
+    var dBtn = ev.target.closest && ev.target.closest('[data-v178-day]');
+    if(dBtn){
+      ev.preventDefault();
+      cur = dBtn.getAttribute('data-v178-day');
+      render();
+      return;
+    }
+
+    var stBtn = ev.target.closest && ev.target.closest('[data-v178-stage]');
+    if(stBtn){
+      ev.preventDefault();
+      var st = stBtn.getAttribute('data-v178-stage');
+      try{
+        if(typeof H !== 'undefined'){ H.show = true; H.mode = st; herSave(); }
+      }catch(e){}
+      if(typeof HV !== 'undefined') HV = 'home';
+      tab = 'her'; render(); scrollTo(0, 0);
+      return;
+    }
+
+    var mtBtn = ev.target.closest && ev.target.closest('[data-v178-mtog]');
+    if(mtBtn){
+      ev.preventDefault();
+      var idx = +mtBtn.getAttribute('data-v178-mtog');
+      var ms = day(cur).meals || [];
+      if(ms[idx]){
+        ms[idx].eaten = (ms[idx].eaten === false) ? true : false;
+        save();
+        paintHome();
+      }
+      return;
+    }
+
+    var actBtn = ev.target.closest && ev.target.closest('[data-v178]');
+    if(!actBtn) return;
+    ev.preventDefault();
+    var act = actBtn.getAttribute('data-v178');
+    if(act === 'menu'){ if(typeof menuOpen === 'function') menuOpen(); }
+    else if(act === 'dtog'){ datePopOpen = !datePopOpen; var dp = document.getElementById('v178dpop'); if(dp) dp.classList.toggle('open', datePopOpen); }
+    else if(act === 'dprev'){ cur = add(cur, -1); render(); }
+    else if(act === 'dnext'){ cur = add(cur, 1); render(); }
+    else if(act === 'dtoday'){ cur = todayIso(); datePopOpen = false; render(); }
+    else if(act === 'wcreator'){
+      var wcTile = (typeof HTILES !== 'undefined' && HTILES.train) ? HTILES.train.find(function(x){return /WORKOUT CREATOR|CREATE PLAN/i.test(x.t)}) : null;
+      if(wcTile && typeof wcTile.go === 'function'){ wcTile.go(); }
+      else { window.WC = 1; tab = 'workout'; wv = {r:null, e:null}; render(); scrollTo(0, 0); }
+    }
+    else if(act === 'tplan'){ window.WC = 0; tab = 'workout'; wv = {r:null, e:null}; render(); scrollTo(0, 0); }
+    else if(act === 'cardio'){ tab = 'cardio'; if(typeof cv !== 'undefined') cv.open = true; render(); scrollTo(0, 0); }
+    else if(act === 'exlib'){ tab = 'exlib'; render(); scrollTo(0, 0); }
+    else if(act === 'habits'){ tab = 'habits'; render(); scrollTo(0, 0); }
+    else if(act === 'checkin'){ tab = 'checkin'; render(); scrollTo(0, 0); }
+    else if(act === 'dcreator'){ tab = 'plan'; render(); scrollTo(0, 0); }
+    else if(act === 'gotoMeals'){ tab = 'meals'; dv = null; render(); scrollTo(0, 0); }
+    else if(act === 'water'){ if(typeof waterSheet === 'function') waterSheet(); else { tab = 'habits'; render(); } }
+    else if(act === 'speakDiet'){ if(typeof sdOpen === 'function') sdOpen(); else { tab = 'plan'; render(); } }
+    else if(act === 'scan'){ try{ if(typeof SN !== 'undefined') SN.res = null; }catch(e){} tab = 'scan'; render(); scrollTo(0, 0); }
+    else if(act === 'herInsights'){
+      try{ if(typeof H !== 'undefined' && !H.show){ H.show = true; herSave(); } }catch(e){}
+      if(typeof herGo === 'function') herGo('cal');
+      else { tab = 'her'; if(typeof HV !== 'undefined') HV = 'cal'; render(); scrollTo(0, 0); }
+    }
+    else if(act === 'herHome'){
+      try{ if(typeof H !== 'undefined' && !H.show){ H.show = true; herSave(); } }catch(e){}
+      if(typeof HV !== 'undefined') HV = 'home';
+      tab = 'her'; render(); scrollTo(0, 0);
+    }
+    else if(act === 'gut'){ tab = 'gut'; render(); scrollTo(0, 0); }
+  });
+
+  function gateLogo(){var g=document.getElementById('atgLogo');if(g&&!g.querySelector('.v178mono'))g.innerHTML=MONO.replace(/v178tc/g,'v178tg')}
+  try{gateLogo();setTimeout(gateLogo,0);}catch(e){}
+  // Initial paint
+  try{ paintHome(); }catch(e){ if(window.console) console.warn('v178 init', e); }
+  window.V178 = { paintHome: paintHome };
+})();
+</script>
+
 </body></html>
