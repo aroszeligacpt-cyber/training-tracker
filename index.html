@@ -583,7 +583,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v180 · 21 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v181 · 27 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -2578,7 +2578,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v180 · 21 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v181 · 27 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -4914,7 +4914,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v180 · 21 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v181 · 27 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -16848,7 +16848,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v180 · 21 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v181 · 27 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -17337,6 +17337,66 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
 }
 </style>
 
+<style id="v181css">
+/* ===== v181 · Neon B: Pure OLED Black + Vivid Neon Glow + Option 2 High Clarity text ===== */
+/* Option 2 brighter text */
+.v178 .hd .d1, .v178 .lbl { color:#D8CCFF !important; }
+.v178 .hd .d2 { color:#D6D0E6 !important; }
+.v178 .seg button:not(.on) { color:#F1EDF8 !important; }
+.v178 .hero .top .s, .v178 .kv span { color:#DAD4E8 !important; }
+.v178 .hr .m { color:#DAD4E8 !important; }
+.v178 .cap { color:#E0DAEE !important; }
+.v178 .mcol .n { color:#EAE6F4 !important; }
+.v178 .mcol .t, .v178 .meals .t2, .v178 .list .t2, .v178 .kc2 small { color:#D6D0E6 !important; }
+.v178 .dim { color:#C9C3DA !important; }
+.v178 .mc .kc, .v178 .meals .mtop > div:last-child { color:#EDE9F6 !important; }
+.v178 .big, .v178 .kv b, .v178 .mcol .v, .v178 .meals .t1, .v178 .list .t1, .v178 .kc2, .v178 .hr .h { color:#FFFFFF !important; }
+.v178 .greet .st, .v178 .cyc .cp, .v178 .cyc .R .d, .v178 .foc .s, .v178 .wel .s, .v178 .wk .note, .v178 .wk .dy span, .v178 .cyc .R .k { color:#D6D0E6 !important; }
+
+/* Neon B — Pure OLED Black + Vivid Neon Glow */
+html:has(body:not(.thl)), html body.v178-home:not(.thl) { background:#000000 !important; background-color:#000000 !important; background-image:none !important; }
+.v178 .rcard, .v178 .gutcard { background:linear-gradient(160deg,#08060D 0%,#06050A 55%,#040307 100%) !important; border-color:rgba(200,85,255,.46) !important; box-shadow:inset 0 0 18px rgba(200,85,255,.06), 0 0 14px rgba(200,85,255,.16), 0 0 34px rgba(200,85,255,.07), 0 10px 30px rgba(0,0,0,.7) !important; }
+.v178 .cyc { background:linear-gradient(150deg,#090710 0%,#06050A 55%,#040307 100%) !important; }
+.v178 .seg { background:linear-gradient(180deg,#06050A,#030205) !important; border-color:rgba(200,85,255,.34) !important; }
+.v178 .seg button.on { color:#F0CCFF !important; background:linear-gradient(180deg,rgba(200,85,255,.40),rgba(170,40,240,.22)) !important; box-shadow:inset 0 0 0 1px rgba(223,120,255,.75), 0 0 22px rgba(200,85,255,.55), 0 0 40px rgba(200,85,255,.22) !important; }
+.v178 .hd .d1, .v178 .lbl { color:#DF78FF !important; text-shadow:0 0 12px rgba(200,85,255,.55); }
+.v178 .mcol .p { color:#DF78FF !important; text-shadow:0 0 10px rgba(200,85,255,.65); }
+.v178 .pill { color:#E9B0FF !important; border-color:rgba(223,120,255,.70) !important; background:rgba(200,85,255,.10) !important; box-shadow:0 0 14px rgba(200,85,255,.32), inset 0 0 10px rgba(200,85,255,.10) !important; }
+.v178 .circ { border-color:rgba(223,120,255,.85) !important; box-shadow:0 0 18px rgba(200,85,255,.45), 0 0 34px rgba(200,85,255,.18) !important; }
+.v178 .tk { border-color:rgba(223,120,255,.70) !important; box-shadow:0 0 8px rgba(200,85,255,.25) !important; }
+.v178 .ic { border-color:rgba(223,120,255,.45) !important; background:linear-gradient(160deg,rgba(200,85,255,.16),rgba(200,85,255,.03)) !important; box-shadow:0 0 10px rgba(200,85,255,.14); }
+.v178 .cyc .ph, .v178 .greet h1 em { color:#E08CFF !important; text-shadow:0 0 14px rgba(200,85,255,.45); }
+.v178 svg[stroke="#B07BF5"], .v178 svg[stroke="#B9A6FA"], .v178 svg[stroke="#C9B4FF"], .v178 svg[stroke="#BBA9F5"] { stroke:#DF78FF !important; filter:drop-shadow(0 0 5px rgba(200,85,255,.75)); }
+.v178 svg[stroke="#C9BEF0"] { stroke:#E8B4FF !important; }
+.v178 svg.rg { filter:drop-shadow(0 0 6px rgba(200,85,255,.55)); }
+
+/* Ring, dot and Her ring gradient stops */
+.v178 stop[stop-color="#8B5CF6" i], .v178 stop[stop-color="#7C4DEF" i] { stop-color:#B23DFF; }
+.v178 stop[stop-color="#C04BF0" i], .v178 stop[stop-color="#B44BF0" i], .v178 stop[stop-color="#A78BFA" i] { stop-color:#C855FF; }
+.v178 stop[stop-color="#E879F9" i], .v178 stop[stop-color="#F0ABFC" i] { stop-color:#DF78FF; }
+.v178 circle[stroke="rgba(167,139,250,.10)"] { stroke:rgba(200,110,255,.10); }
+
+/* v181 · Sign-in gate aligned to Neon B (pure OLED black + vivid neon purple) */
+#atAuthGate{background:#000000 !important;color:#FFFFFF}
+#atAuthGate .atg-tag{color:#DAD4E8}
+#atAuthGate .atg-load span{color:#DAD4E8 !important}
+#atAuthGate .atg-spin{border-color:rgba(200,85,255,.25);border-top-color:#DF78FF}
+#atAuthGate .atg-card{background:linear-gradient(160deg,#08060D 0%,#06050A 55%,#040307 100%);border-color:rgba(200,85,255,.46);box-shadow:inset 0 0 18px rgba(200,85,255,.06),0 0 14px rgba(200,85,255,.16),0 0 34px rgba(200,85,255,.07),0 24px 64px rgba(0,0,0,.7)}
+#atAuthGate .atg-tabs{background:linear-gradient(180deg,#06050A,#030205);border-color:rgba(200,85,255,.34)}
+#atAuthGate .atg-tab{color:#F1EDF8}
+#atAuthGate .atg-tab.on{color:#F0CCFF;background:linear-gradient(180deg,rgba(200,85,255,.40),rgba(170,40,240,.22));box-shadow:inset 0 0 0 1px rgba(223,120,255,.75),0 0 22px rgba(200,85,255,.55),0 0 40px rgba(200,85,255,.22)}
+#atAuthGate .atg-fld span{color:#E0DAEE}
+#atAuthGate .atg-fld input{background:#030205;border-color:rgba(200,85,255,.34);color:#FFFFFF}
+#atAuthGate .atg-fld input::placeholder{color:#BDB6D0}
+#atAuthGate .atg-fld input:focus{border-color:#DF78FF;box-shadow:0 0 0 3px rgba(200,85,255,.25),0 0 14px rgba(200,85,255,.30)}
+#atAuthGate .atg-btn{background:linear-gradient(135deg,#B23DFF,#C855FF 55%,#DF78FF);box-shadow:0 6px 24px rgba(200,85,255,.45),0 0 28px rgba(200,85,255,.35)}
+#atAuthGate .atg-row{color:#DAD4E8}
+#atAuthGate .atg-lnk{color:#DF78FF}
+#atAuthGate .atg-btn2{border-color:rgba(223,120,255,.70);background:rgba(200,85,255,.10);color:#E9B0FF;box-shadow:0 0 14px rgba(200,85,255,.32),inset 0 0 10px rgba(200,85,255,.10)}
+#atAuthGate .atg-otp{border-color:rgba(200,85,255,.34);background:#030205}
+#atAuthGate .atg-foot{color:#D6D0E6}
+</style>
+
 <script id="v178js">
 /* ===== v178 · Exact 3-Screen Reference Design (Training · Diet · Her) + Live AT Fitness Wiring ===== */
 (function(){
@@ -17388,7 +17448,7 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
     return '<svg width="'+(o.s||20)+'" height="'+(o.s||20)+'" viewBox="0 0 24 24" fill="none" stroke="'+(o.c||'currentColor')+'" stroke-width="'+(o.w||1.6)+'" stroke-linecap="round" stroke-linejoin="round"'+(o.cls?' class="'+o.cls+'"':'')+'>'+p+'</svg>';
   }
   function gradDefs(id){
-    return '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#C04BF0"/><stop offset="1" stop-color="#E879F9"/></linearGradient></defs>';
+    return '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B23DFF"/><stop offset=".55" stop-color="#C855FF"/><stop offset="1" stop-color="#DF78FF"/></linearGradient></defs>';
   }
   function ringSvg(size, pct, o){
     o = o || {};
@@ -17396,7 +17456,7 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
     var id = 'v178g'+(++uid), sw = o.sw||7, r = (size-sw)/2 - 1, c = 2*Math.PI*r, rot = o.rot!=null?o.rot:90;
     return '<svg class="rg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+gradDefs(id)+
       '<defs><filter id="f'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>'+
-      '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="rgba(167,139,250,.10)" stroke-width="'+sw+'" fill="none"/>'+
+      '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="rgba(200,110,255,.10)" stroke-width="'+sw+'" fill="none"/>'+
       '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+(sw+2)+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate('+rot+' '+size/2+' '+size/2+')" opacity=".45" filter="url(#f'+id+')"/>'+
       '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate('+rot+' '+size/2+' '+size/2+')"/>'+
       '</svg>';
@@ -17405,11 +17465,11 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
     var f = Math.max(0, Math.min(1, Number(pct)||0));
     var id = 'v178hr'+(++uid), sw = 11, r = (size-sw)/2 - 3, c = 2*Math.PI*r, h = size/2;
     return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+
-      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7C4DEF"/><stop offset=".5" stop-color="#B44BF0"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient>'+
+      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B23DFF"/><stop offset=".5" stop-color="#C855FF"/><stop offset="1" stop-color="#DF78FF"/></linearGradient>'+
       '<filter id="b'+id+'" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>'+
-      '<radialGradient id="g'+id+'" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#8B5CF6" stop-opacity="0"/><stop offset="1" stop-color="#A855F7" stop-opacity=".16"/></radialGradient></defs>'+
+      '<radialGradient id="g'+id+'" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#B23DFF" stop-opacity="0"/><stop offset="1" stop-color="#A855F7" stop-opacity=".16"/></radialGradient></defs>'+
       '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="url(#g'+id+')"/>'+
-      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="rgba(167,139,250,.13)" stroke-width="'+sw+'" fill="none"/>'+
+      '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="rgba(200,110,255,.13)" stroke-width="'+sw+'" fill="none"/>'+
       '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+(sw+4)+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate(-90 '+h+' '+h+')" opacity=".55" filter="url(#b'+id+')"/>'+
       '<circle cx="'+h+'" cy="'+h+'" r="'+r+'" stroke="url(#'+id+')" stroke-width="'+sw+'" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(2)+' '+c.toFixed(2)+'" transform="rotate(-90 '+h+' '+h+')"/>'+
       '</svg>';
@@ -17417,14 +17477,14 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
   function logoSvg(){
     var id = 'v178lg'+(++uid);
     return '<svg width="46" height="40" viewBox="0 0 50 44" fill="none">'+
-      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset=".6" stop-color="#C77DFF"/><stop offset="1" stop-color="#E879F9"/></linearGradient>'+
+      '<defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C855FF"/><stop offset=".6" stop-color="#C77DFF"/><stop offset="1" stop-color="#DF78FF"/></linearGradient>'+
       '<filter id="b'+id+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>'+
       '<g stroke="url(#'+id+')" stroke-width="3.4" stroke-linejoin="round" opacity=".55" filter="url(#b'+id+')"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g>'+
       '<g stroke="url(#'+id+')" stroke-width="2" stroke-linejoin="round"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g></svg>';
   }
   function miniMarkSvg(s){
     var id = 'v178mm'+(++uid);
-    return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 50 44" fill="none"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#E879F9"/></linearGradient></defs><g stroke="url(#'+id+')" stroke-width="2.6" stroke-linejoin="round"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g></svg>';
+    return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 50 44" fill="none"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C855FF"/><stop offset="1" stop-color="#DF78FF"/></linearGradient></defs><g stroke="url(#'+id+')" stroke-width="2.6" stroke-linejoin="round"><path d="M17 3 31.5 39H2.5z"/><path d="M27 11 41.5 39H12.5z"/></g></svg>';
   }
   function gridArtSvg(){
     var p = '';
@@ -17441,7 +17501,7 @@ body.at-locked .v178 .v178lg{color:#F5F3FA;line-height:0;display:flex;align-item
     return '<svg class="art" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 358 300" fill="none" stroke="rgba(196,181,253,.06)"><circle cx="330" cy="150" r="70"/><circle cx="330" cy="150" r="100"/><circle cx="330" cy="150" r="132"/><circle cx="330" cy="150" r="164"/></svg>';
   }
   var starSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#C4A8FF"><path d="M12 0c.8 7 4.2 11.2 12 12-7.8.8-11.2 5-12 12-.8-7-4.2-11.2-12-12C7.8 11.2 11.2 7 12 0z"/></svg>';
-  var orchidSvg = '<svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="v178og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#F0ABFC"/></linearGradient></defs><g fill="url(#v178og)"><ellipse cx="12" cy="6.6" rx="2.6" ry="3.6"/><ellipse cx="17.3" cy="10.4" rx="3.6" ry="2.6" transform="rotate(20 17.3 10.4)"/><ellipse cx="15.2" cy="16.6" rx="2.6" ry="3.6" transform="rotate(35 15.2 16.6)"/><ellipse cx="8.8" cy="16.6" rx="2.6" ry="3.6" transform="rotate(-35 8.8 16.6)"/><ellipse cx="6.7" cy="10.4" rx="3.6" ry="2.6" transform="rotate(-20 6.7 10.4)"/></g><circle cx="12" cy="12" r="1.7" fill="#FBE8FF"/></svg>';
+  var orchidSvg = '<svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="v178og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C855FF"/><stop offset="1" stop-color="#DF78FF"/></linearGradient></defs><g fill="url(#v178og)"><ellipse cx="12" cy="6.6" rx="2.6" ry="3.6"/><ellipse cx="17.3" cy="10.4" rx="3.6" ry="2.6" transform="rotate(20 17.3 10.4)"/><ellipse cx="15.2" cy="16.6" rx="2.6" ry="3.6" transform="rotate(35 15.2 16.6)"/><ellipse cx="8.8" cy="16.6" rx="2.6" ry="3.6" transform="rotate(-35 8.8 16.6)"/><ellipse cx="6.7" cy="10.4" rx="3.6" ry="2.6" transform="rotate(-20 6.7 10.4)"/></g><circle cx="12" cy="12" r="1.7" fill="#FBE8FF"/></svg>';
   var chevSvg = Svg(I.chev, {s:17, c:'#6F6789', w:1.6});
 
   function E(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
