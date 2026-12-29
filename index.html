@@ -2938,7 +2938,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v185 · 29 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v186 · 29 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4946,7 +4946,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v185 · 29 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v186 · 29 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -7282,7 +7282,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v185 · 29 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v186 · 29 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -8900,7 +8900,7 @@ function restoreUI(){mode().then(function(md){if(md==='blob')return legacyFetch(
   var rows=(r.data||[]).filter(function(x){return syncable(x.key)});VH={};rows.forEach(function(x){VH[x.id]=x});
   el.innerHTML=rows.length?rows.slice(0,25).map(function(x){return'<div class="sy-vr"><span><b>'+esc(klbl(x.key))+'</b><small class="mu">'+esc(when(x.updated_at))+'</small></span><button class="sm" data-clv="'+esc(x.id)+'">'+esc(tr2('Restore','Przywróć'))+'</button></div>'}).join(''):'<p class="mu" style="font-size:13px">'+esc(tr2('No earlier versions yet. When your data changes, the previous version is kept here for 14 days.','Brak wcześniejszych wersji. Gdy dane się zmienią, poprzednia wersja jest tu trzymana przez 14 dni.'))+'</p>'},function(e){var el=document.getElementById('clVL');if(el)el.innerHTML='<p class="mu" style="font-size:13px">'+esc(E(e))+'</p>'})}).catch(function(e){toast(tr2('Restore failed: ','Przywracanie nie powiodło się: ')+E(e))})}
 function syCard(where){var on=meta().auto!==false;var hd=where==='settings'?tr2('☁️ Account & cloud backup','☁️ Konto i kopia w chmurze'):tr2('☁️ Cloud backup','☁️ Kopia w chmurze');
- if(!S.user)return'<div class="card sy-card"><h2>'+hd+'</h2><p><span class="sy-pill" data-st="out">'+esc(stText())+'</span></p><p class="sy-risk" style="font-size:13px;color:var(--mu)">'+esc(tr2('Everything is saved only on this phone. Clearing browser data or changing phone would erase it. Sign in (free) and it backs up automatically.','Wszystko jest zapisane tylko na tym telefonie. Wyczyszczenie danych przeglądarki lub zmiana telefonu je usunie. Zaloguj się (za darmo), a kopia zrobi się automatycznie.'))+'</p><button class="pri" id="sySign" style="width:100%">'+esc(tr2('Sign in to back up','Zaloguj się, aby zrobić kopię'))+'</button></div>';
+ if(!S.user)return'<div class="card sy-card"><h2>'+hd+'</h2><p><span class="sy-pill" data-st="out">'+esc(stText())+'</span></p><p class="sy-risk" style="font-size:13px;color:var(--mu)">'+esc(tr2('Everything is saved only on this phone. Clearing browser data or changing phone would erase it. Sign in (free) and it backs up automatically.','Wszystko jest zapisane tylko na tym telefonie. Wyczyszczenie danych przeglądarki lub zmiana telefonu je usunie. Zaloguj się (za darmo), a kopia zrobi się automatycznie.'))+'</p><button class="pri" id="sySign" style="width:100%">'+esc(tr2('Sign in to back up','Zaloguj się, aby zrobić kopię'))+'</button>'+'</div>';
  return'<div class="card sy-card"><h2>'+hd+'</h2>'+(where==='settings'?'<p class="mu" style="font-size:13px">'+esc(tr2('Signed in as ','Zalogowano jako ')+(S.user.email||''))+'</p>':'')+'<p class="sy-st"><span class="sy-pill" data-st="'+Y.st+'">'+esc(stText())+'</span></p><p class="mu sy-chk">'+esc(chkText())+'</p><p class="mu sy-msg" style="font-size:12px">'+esc(syMsg())+'</p><div class="pacc"><button class="ck'+(on?' on':'')+'" id="clAuto" aria-label="'+esc(tr2('Automatic backup','Automatyczna kopia zapasowa'))+'">'+(on?'✓':'')+'</button><span><b>'+esc(tr2('Automatic backup','Automatyczna kopia zapasowa'))+'</b><br>'+esc(tr2('Backs up a few seconds after changes and when you leave the app.','Zapisuje kopię kilka sekund po zmianach i przy wyjściu z aplikacji.'))+'</span></div><div class="row" style="margin-top:10px"><button class="pri" id="clBk">'+esc(Y.st==='sync'?tr2('Backing up…','Zapisywanie…'):tr2('Back up now','Zrób kopię teraz'))+'</button><button id="clRs">'+esc(tr2('Restore','Przywróć'))+'</button></div><p class="mu" style="font-size:12px;margin-top:8px">'+esc(tr2('Backs up all app data — training, meals, diets, settings, Her, Cycle sync, Gut, scan history and progress photos. Only you can read it.','Kopia obejmuje wszystkie dane — trening, posiłki, diety, ustawienia, Her, synchronizację cyklu, jelita, historię skanów i zdjęcia postępów. Tylko Ty masz do niej dostęp.'))+'</p>'+(where==='settings'?'<button class="sm" data-go="acct" style="width:100%;margin-top:6px">'+esc(tr2('Manage account ›','Zarządzaj kontem ›'))+'</button>':'')+'</div>'}
 window.SYNC={card:syCard,flush:flush,pull:pull,_ph:{sync:phSync,st:PHS,map:phm},_merge:mergeMain,_dmap:dmap,status:function(){return{st:Y.st,mode:Y.mode,big:Y.big.slice(),text:stText()}},_Y:Y,km:km};
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.id)return;if(t.id==='sySign'){e.preventDefault();tab='acct';render();scrollTo(0,0)}else if(tab==='settings'&&(t.id==='clBk'||t.id==='clRs'||t.id==='clAuto')){e.preventDefault();e.stopPropagation();if(t.id==='clBk')flush(true).then(function(){render()});else if(t.id==='clRs')restoreUI();else{toggleAuto();render();if(meta().auto!==false)sched(500)}}},true);
@@ -8918,7 +8918,7 @@ function rAcct(){var el=document.getElementById('t-acct');if(!el)return;var m=me
  if(!S.sb){h='<div class="card"><p class="mu">Loading…</p></div>';sb().then(function(c){return c.auth.getSession()}).then(function(r){S.user=r.data.session&&r.data.session.user||null;if(S.user&&!S.prof)return loadProf()}).then(rAcct,function(e){el.innerHTML='<div class="card"><p>'+esc(E(e))+'</p></div>'})}
  else if(!S.user){var up=S.am==='up',ev=esc(S.em||''),code=(S.otpFor?'<div class="cl-otp" id="clOtpBox"><label class="cl-l">6-digit code sent to '+esc(S.otpFor)+'<input id="clCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label><div class="row"><button class="pri" id="clVer">Verify code</button><button class="sm" id="clOtpX">Cancel</button></div></div>':'');h='<div class="cl-tg" role="tablist"><button class="htile cl-t'+(up?'':' on')+'" role="tab" aria-selected="'+!up+'" data-clm="in"><span class="ic">🔑</span><b>SIGN IN</b><small>I have an account</small></button><button class="htile cl-t'+(up?' on':'')+'" role="tab" aria-selected="'+up+'" data-clm="up"><span class="ic">✨</span><b>SIGN UP</b><small>New to Community</small></button></div>'+'<div class="card cl-card">'+(S.fromComm?'<p class="mu" style="margin-top:0">Sign in to use Community. Everything else in the app works without an account.</p>':'<p class="mu" style="margin-top:0">Optional – back up your data and use Community.</p>')+'<label class="cl-l">Email<input type="email" id="clEm" autocomplete="email" placeholder="you@example.com" value="'+ev+'"></label><label class="cl-l">Password<input type="password" id="clPw" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="At least 8 characters"></label>'+(up?'<label class="cl-l">Confirm password<input type="password" id="clPw2" autocomplete="new-password" placeholder="Repeat password"></label><button class="pri cl-big" id="clUp">Create account</button>'+code+(S.info?'<p class="cl-info" id="clInfo">'+esc(S.info)+'</p>':'')+'<button class="sm cl-w" id="clRsC">↻ Resend confirmation email</button>':'<button class="pri cl-big" id="clIn">Sign in</button>'+code+(S.info?'<p class="cl-info" id="clInfo">'+esc(S.info)+'</p>':'')+'<button class="sm cl-w" id="clOtp">🔢 Email me a 6-digit code</button><p class="cl-lk"><button class="lnk" id="clFg">Forgot password?</button> · <button class="lnk" id="clRsC">Resend confirmation</button></p>')+'<div id="clOauth" style="display:none"></div>'+(S.err?'<p class="cl-err" id="clErr">'+esc(S.err)+'</p>':'')+'</div>'}
  else{var p=S.prof||{};h='<div class="card"><h2>☁️ Account</h2><p><b>'+esc(p.username||'')+'</b> '+badge(p.role)+'<br><span class="mu">'+esc(S.user.email||'')+'</span></p>'+
-  '<label class="cl-l">Username<input id="clUn" value="'+esc(p.username||'')+'" maxlength="24" autocapitalize="off"></label><button class="sm" id="clUnS">Save username</button><p class="mu" style="font-size:12px">3–24 characters: a–z, 0–9, dot, underscore.</p></div>'+
+  (window.ATF186?window.ATF186.html('acct'):'')+'<label class="cl-l">Username<input id="clUn" value="'+esc(p.username||'')+'" maxlength="24" autocapitalize="off"></label><button class="sm" id="clUnS">Save username</button><p class="mu" style="font-size:12px">3–24 characters: a–z, 0–9, dot, underscore.</p></div>'+
   '<div class="card"><h2>🔒 Change password</h2><label class="cl-l">New password<input id="clNewPw" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label><label class="cl-l">Confirm new password<input id="clNewPw2" type="password" autocomplete="new-password" placeholder="Repeat new password"></label><button class="sm" id="clPwSave">Update password</button><p class="mu" id="clPwMsg" style="font-size:12px;min-height:1em"></p></div>'+
   (S.ban?'<div class="card cl-ban">🚫 Your account is suspended from Community'+(S.ban.expires_at?' until '+new Date(S.ban.expires_at).toLocaleDateString():'')+'. Backup still works.</div>':'')+
   syCard('acct')+
@@ -9497,7 +9497,9 @@ function saveEdit(){var u=K.ed,un=(document.getElementById('k4un').value||'').tr
  K.busy=true;rComm();var uid=me(),path=u.avNew?uid+'/avatar-'+Date.now()+'.jpg':null;
  (path?upload('post-images',path,u.avNew).then(function(){return u.avThumb?upload('post-images',thumbOf(path),u.avThumb).catch(function(){}):null}):Promise.resolve()).then(function(){var up={username:un,bio:bio||null};if(path)up.avatar_url=path;if(K.ok.dn!==false)up.display_name=dn||null;return CS.sb.from('profiles').update(up).eq('id',uid).select(prc()).single()}).then(function(r){K.busy=false;
   if(r.error){u.err=r.error.code==='23505'||/duplicate|unique/i.test(r.error.message)?'That username is taken':r.error.message;return rComm()}
-  if(path){K.url['post-images|'+path]=u.avNew;if(u.avThumb)K.url['post-images|'+thumbOf(path)]=u.avThumb}K.up[uid]=r.data;CS.prof=Object.assign(CS.prof||{},r.data);(C.posts||[]).forEach(function(p){if(p.user_id===uid&&p.profiles)p.profiles.username=un});toast('Profile saved ✓');K.ed=null;delete(K.P[uid]||{}).at;back()}).catch(function(e){K.busy=false;u.err=A.E(e);rComm()})}
+  if(path){K.url['post-images|'+path]=u.avNew;if(u.avThumb)K.url['post-images|'+thumbOf(path)]=u.avThumb}K.up[uid]=r.data;CS.prof=Object.assign(CS.prof||{},r.data);(C.posts||[]).forEach(function(p){if(p.user_id===uid&&p.profiles)p.profiles.username=un});
+   if(window.LANG!=='pl'&&window.ATF186&&K.ok.dn!==false&&dn!==String(u.v186Initial||'').trim()&&dn.indexOf('@')<0){window.ATF186.save(dn,{quiet:true})}
+   toast('Profile saved ✓');K.ed=null;delete(K.P[uid]||{}).at;back()}).catch(function(e){K.busy=false;u.err=A.E(e);rComm()})}
 function saveStory(){var s=K.sn;s.cap=(document.getElementById('k4sc').value||'').trim();if(!s.img)return;
  K.busy=true;s.err=null;rComm();var uid=me(),path=uid+'/'+Date.now()+'.jpg';
  upload('story-images',path,s.img).then(function(){return CS.sb.from('stories').insert({user_id:uid,image_path:path,caption:s.cap||null,visibility:s.vis}).select('id').single()}).then(function(r){if(r.error)throw r.error;K.url['story-images|'+path]=s.img;K.busy=false;K.sn=null;toast('Story shared ✓');K.v='feed';K.hist=[];loadStories(true);rComm()}).catch(function(e){K.busy=false;var m=e.message||String(e);s.err=missing(e,'stories')||/bucket not found/i.test(m)?'Stories aren’t enabled yet — run supabase_v84_community.sql in Supabase.':'Couldn’t share: '+m;rComm()})}
@@ -9564,7 +9566,7 @@ document.addEventListener('click',function(e){
  else if(k==='ptab'){K.pt=x;rComm()}
  else if(k==='all')go('list');
  else if(k==='open'){K.pid=x;go('post')}
- else if(k==='edit'){var u=Object.assign({},U(me(),CS.prof));K.ed={username:u.username,display_name:u.display_name||'',bio:u.bio||'',avatar_url:u.avatar_url};go('edit')}
+ else if(k==='edit'){var u=Object.assign({},U(me(),CS.prof));K.ed={username:u.username,display_name:u.display_name||'',bio:u.bio||'',avatar_url:u.avatar_url,v186Initial:u.display_name||''};go('edit')}
  else if(k==='esave')saveEdit();
  else if(k==='share')share();
  else if(k==='kind'){K.kind=x;rComm()}
@@ -18112,7 +18114,7 @@ function head(t,sub,btn){return'<div class="tdhead"><div><h1>'+E(t)+'</h1>'+(sub
 function invBtn(){return'<button class="pri" data-tdsec="set">'+T('Invite client','Zaproś klienta')+'</button>'}
 function noClients(){return'<div class="tdempty">'+T('No clients yet. Invite your first client. They choose what to share with you and can stop any time.','Nie masz jeszcze klientów. Zaproś pierwszego klienta. To on decyduje, co Ci udostępnia, i może to w każdej chwili zakończyć.')+'</div>'}
 function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return'<span class="tdstars" aria-label="'+n+'/5">'+s+'</span>'}
-function vDash(){var L=clients(),A=attn(),ck=pendCk(),av=avgAdh(),h=new Date().getHours(),n=myName().split(/\s+/)[0],inv=(P().inv||[]).filter(function(i){return i.trainer_id===me()}).length;
+function vDash(){var L=clients(),A=attn(),ck=pendCk(),av=avgAdh(),h=new Date().getHours(),n=(window.LANG!=='pl'&&typeof window.v183UserName==='function')?window.v183UserName():myName().split(/\s+/)[0],inv=(P().inv||[]).filter(function(i){return i.trainer_id===me()}).length;
  var g=h<12?T('Good morning','Dzień dobry'):h<18?T('Good afternoon','Dzień dobry'):T('Good evening','Dobry wieczór');
  var urConv=TD.cv.filter(function(c){return TD.ur[c.id]}).length,oldest=ck.length?ck.reduce(function(a,b){return a.created_at<b.created_at?a:b}).created_at:null;
  var o=head(g+(n?', '+n:''),fD(today(),{weekday:'long',day:'numeric',month:'long'})+' · '+L.length+' '+pln(L.length,T('active client','aktywny klient'),T('active clients','aktywnych klientów'),'aktywnych klientów'));
@@ -18829,14 +18831,14 @@ try{if(typeof THEMES!=='undefined'&&THEMES.purple){var p=THEMES.purple;p[1]='#8b
 function isP(){try{var k=ui().theme;return !THEMES[k]||THEMES[k]===THEMES.purple}catch(e){return true}}
 if(typeof applyTheme==='function'){var _aT=applyTheme;applyTheme=function(){var r=_aT.apply(this,arguments);try{var s=document.documentElement.style,t=THEMES[ui().theme]||THEMES.purple;if(isP()){s.setProperty('--grad',G);s.setProperty('--glow','0 0 14px rgba(139,92,246,.22)');var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content='#06050A'}else if(!t[7]){s.removeProperty('--grad');s.removeProperty('--glow')}}catch(e){}return r};try{applyTheme()}catch(e){}}
 var LK='<span class="v4lk v175brand" role="img" aria-label="AT Fitness">'+window.V175LOGO+'</span>';
-function greet(){var h=new Date().getHours();return h<12?'Good morning,':h<18?'Good afternoon,':'Good evening,'}
+function greet(){var h=new Date().getHours();var w=h<12?'Good morning':h<18?'Good afternoon':'Good evening';var n=typeof window.v183UserName==='function'?window.v183UserName():'';return n?w+', '+e(n):w}
 function herLine(){try{if(H.pin&&!herPinOk)return'your rhythm';if(H.mode==='cycle'){var i=herReady()&&herInfo(cur);return i&&i.ph?i.ph+' phase':'your cycle'}return({preg:'Pregnancy',post:'Post-partum',peri:'Perimenopause',meno:'Menopause'})[H.mode]||'your rhythm'}catch(e){return'your rhythm'}}
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function deco(){try{
  var sb=document.getElementById('secbar'),a=sb&&sb.querySelector('.apptl');if(a&&typeof tab!=='undefined'&&tab==='home'&&!a.querySelector('.v4lk'))a.innerHTML=LK;
  var bs=document.querySelectorAll('#mtog button');for(var i=0;i<bs.length;i++){var t=bs[i].textContent,c=t.replace(/^[^A-Za-z\u00C0-\u017F]+/,'').trim();if(c&&c!==t)bs[i].textContent=c}
  var hh=document.getElementById('hhome'),v=document.getElementById('v4hh');
- if(hh&&tab==='home'&&hmode==='her'){if(!v||v.nextElementSibling!==hh){if(v)v.remove();hh.insertAdjacentHTML('beforebegin','<div id="v4hh" class="v4hh full"><img src="img/her_moon.webp" alt="" decoding="async"><div class="v4g1">'+greet()+'</div><div class="v4g2">'+e(herLine())+'</div><div class="v4g3">Trust your body. Flow with your rhythm.</div><div class="v4g4"><span>✦</span></div></div>')}else{var g2=v.querySelector('.v4g2'),L=herLine();if(g2&&g2.textContent!==L)g2.textContent=L}}
+ if(hh&&tab==='home'&&hmode==='her'){if(!v||v.nextElementSibling!==hh){if(v)v.remove();hh.insertAdjacentHTML('beforebegin','<div id="v4hh" class="v4hh full"><img src="img/her_moon.webp" alt="" decoding="async"><div class="v4g1">'+greet()+'</div><div class="v4g2">'+e(herLine())+'</div><div class="v4g3">Trust your body. Flow with your rhythm.</div><div class="v4g4"><span>✦</span></div></div>')}else{var g1=v.querySelector('.v4g1'),g2=v.querySelector('.v4g2'),L=herLine();if(g1){var gh=greet();if(g1.innerHTML!==gh)g1.innerHTML=gh}if(g2&&g2.textContent!==L)g2.textContent=L}}
  else if(v)v.remove();
  var th=document.getElementById('t-her'),hb=document.getElementById('v4hb'),hub=th&&tab==='her'&&(typeof HV==='undefined'||!HV||HV==='home')&&!(H&&H.pin&&!herPinOk);
  if(hub){if(!hb||hb.parentNode!==th||th.firstElementChild!==hb){if(hb)hb.remove();th.insertAdjacentHTML('afterbegin','<div id="v4hb" class="v4hh v4sm full"><img src="img/her_moon.webp" alt="" decoding="async"><div class="v4g1">Her</div><div class="v4g2">cycle, care &amp; rhythm</div></div>')}}
@@ -19216,7 +19218,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v185 · 29 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v186 · 29 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -20508,10 +20510,13 @@ html[data-theme="bw"] .v183-tog.on{background:#111111 !important}
 
   /* ---------- 1. Personal Greeting ---------- */
   function cleanHandleName(raw, isHandle){
-    var s = String(raw||'').trim();
-    if(!s) return '';
-    if(s.indexOf('@') >= 0) s = s.split('@')[0];
-    s = s.trim().split(/\s+/)[0] || '';
+    var s = typeof raw === 'string' ? raw.trim() : '';
+    if(!s || s.indexOf('@') >= 0) return '';
+    try{
+      var u = window.CLOUD && CLOUD.S && CLOUD.S.user;
+      if(u && u.email && s.toLowerCase() === String(u.email).toLowerCase()) return '';
+    }catch(e){}
+    s = s.split(/\s+/)[0] || '';
     if(isHandle && /[._-]/.test(s)){
       var parts = s.split(/[._-]+/).filter(Boolean);
       if(parts.length && parts[0].length >= 2) s = parts[0];
@@ -20524,15 +20529,33 @@ html[data-theme="bw"] .v183-tog.on{background:#111111 !important}
     if(!s) return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  function v183PersonalName(){
+    try{
+      var saved = window.ATF186 ? window.ATF186.savedName() : '';
+      var n0 = cleanHandleName(saved, false); if(n0) return n0;
+      if(window.CLOUD && CLOUD.S){
+        var cs = CLOUD.S;
+        // A signed-out session must not reuse the previous account's profile.
+        var um = cs.user && cs.user.user_metadata;
+        if(cs.user){
+          if(um && um.full_name) { var n1 = cleanHandleName(um.full_name, false); if(n1) return n1; }
+          if(um && um.name) { var n2 = cleanHandleName(um.name, false); if(n2) return n2; }
+          var pr = cs.prof;
+          if(pr && pr.display_name) { var n3 = cleanHandleName(pr.display_name, false); if(n3) return n3; }
+          if(pr && pr.name) { var n4 = cleanHandleName(pr.name, false); if(n4) return n4; }
+        } else {
+          return '';
+        }
+      }
+    }catch(e){}
+    return '';
+  }
   function v183UserName(){
     try{
-      if(window.CLOUD && CLOUD.S){
-        var um = CLOUD.S.user && CLOUD.S.user.user_metadata;
-        if(um && um.full_name) { var n1 = cleanHandleName(um.full_name, false); if(n1) return n1; }
-        if(um && um.name) { var n2 = cleanHandleName(um.name, false); if(n2) return n2; }
-        var pr = CLOUD.S.prof;
-        if(pr && pr.display_name) { var n3 = cleanHandleName(pr.display_name, false); if(n3) return n3; }
-        if(pr && pr.name) { var n4 = cleanHandleName(pr.name, false); if(n4) return n4; }
+      var personal = v183PersonalName(); if(personal) return personal;
+      var cs = window.CLOUD && CLOUD.S;
+      if(cs && cs.user){
+        var pr = cs.prof;
         if(pr && pr.username) { var n5 = cleanHandleName(pr.username, true); if(n5) return n5; }
       }
       if(typeof C !== 'undefined' && C && C.prof && C.prof.name && C.prof.name !== 'You'){
@@ -20542,6 +20565,7 @@ html[data-theme="bw"] .v183-tog.on{background:#111111 !important}
     }catch(e){}
     return '';
   }
+  window.v183PersonalName = v183PersonalName;
   function v183GreetingText(){
     var h = new Date().getHours();
     var w = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
@@ -22355,6 +22379,195 @@ html[data-theme="bw"] .v183-tog.on{background:#111111 !important}
   }
 
   window.v185OpenBuilder = openBuilder;
+})();
+</script>
+<style id="v186css">
+.v186-name{margin:12px 0;min-width:0}
+.v186-name>label{display:block;margin:0 0 5px;font-size:13px;font-weight:600;color:var(--tx)}
+.v186-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+.v186-name .v186-row input{flex:1 1 auto;width:100%;min-width:0;height:44px;margin:0;padding:9px 12px;box-sizing:border-box;border-radius:12px;font-size:16px;background:var(--card2,#16111F);color:var(--tx,#fff);border:1px solid var(--t3,rgba(128,128,128,.4))}
+.v186-name .v186-row input::placeholder{color:var(--mu);opacity:1}
+.v186-name .v186-row input:focus{outline:2px solid var(--ac);outline-offset:1px}
+.v186-name .v186-row button{flex:0 0 auto;min-width:72px;min-height:44px;margin:0;padding:8px 14px;border-radius:12px;font-size:13px;letter-spacing:.02em;box-shadow:none}
+.v186-name .v186-note{margin:5px 0 0;font-size:12px;line-height:1.4;color:var(--mu)}
+html[data-theme="bw"] .v186-name .v186-row input{background:#F8F8FA !important;color:#09090B !important;border-color:#BDBDC4 !important}
+.v178 .greet h1 em{overflow-wrap:anywhere}
+</style>
+<script id="v186js">
+/* ===== v186 · Your name ===== */
+(function(){
+  var mem = {}, queue = Promise.resolve(), seq = 0;
+  function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function cs(){return window.CLOUD && CLOUD.S || null;}
+  function user(){var c=cs();return c && c.user || null;}
+  function scope(){var u=user();return u ? 'u:'+u.id : 'guest';}
+  function key(sc){return 'atf_yourname_v186:'+sc;}
+  function normal(v){
+    var a=Array.from(String(v==null?'':v).trim());
+    var out='';
+    for(var i=0;i<a.length;i++){if((out+a[i]).length>30)break;out+=a[i];}
+    return out.trim();
+  }
+  function valid(v){return typeof v==='string' && v.trim() && v.indexOf('@')<0 ? v.trim() : '';}
+  function read(sc){
+    sc=sc||scope();
+    if(Object.prototype.hasOwnProperty.call(mem,sc)) return mem[sc];
+    try{var o=JSON.parse(localStorage.getItem(key(sc))||'null');return o && typeof o==='object'?o:null;}catch(e){return null;}
+  }
+  function write(sc,o){
+    mem[sc]=o;
+    try{localStorage.setItem(key(sc),JSON.stringify(o));}catch(e){}
+  }
+  function savedName(){
+    var u=user(), l=read();
+    if(l && l.pending) return valid(l.name);
+    var um=u && u.user_metadata;
+    if(um && valid(um.display_name)) return valid(um.display_name);
+    // An explicit clear synced from another device wins over an older synced cache.
+    if(um && Object.prototype.hasOwnProperty.call(um,'display_name')) return '';
+    return l ? valid(l.name) : '';
+  }
+  function showToast(m){try{toast(m);}catch(e){}}
+  function hint(){
+    var u=user(), c=cs(), pr=c && c.prof;
+    return !!(u && pr && typeof pr.username==='string' && pr.username.indexOf('@')>=0 && !savedName() &&
+      !(typeof window.v183PersonalName==='function' && window.v183PersonalName()));
+  }
+  function html(where){
+    var id='v186-name-'+where;
+    var n=savedName();
+    var l=read();
+    return '<div class="v186-name" data-v186="'+where+'">'+
+      '<label for="'+id+'">Your name</label>'+
+      '<div class="v186-row"><input type="text" id="'+id+'" data-v186-input data-v186-scope="'+E(scope())+'" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="e.g. Tonia" value="'+E(n)+'">'+
+      '<button type="button" class="pri" data-v186-save aria-label="Save your name">Save</button></div>'+
+      '<p class="mu v186-note" data-v186-note>'+E(noteText(l))+'</p>'+
+    '</div>';
+  }
+  function noteText(l){
+    if(l && l.pending && user()) return 'Saved on this phone only. Connect to the internet and tap Save to sync.';
+    if(hint()) return 'Add your name so the app can greet you';
+    return 'Used to greet you in the app. Clear it and save to remove it.';
+  }
+  function updateFields(){
+    var n=savedName();
+    document.querySelectorAll('.v186-name').forEach(function(w){
+      var i=w.querySelector('[data-v186-input]');
+      if(i){i.value=n;i.setAttribute('data-v186-scope',scope());}
+      var t=w.querySelector('[data-v186-note]');
+      if(t)t.textContent=noteText(read());
+    });
+  }
+  function updateNotes(){
+    document.querySelectorAll('[data-v186-note]').forEach(function(t){t.textContent=noteText(read());});
+  }
+  function refresh(){
+    var y=window.scrollY;
+    try{if(typeof render==='function')render();}catch(e){console.warn('Name refresh',e);}
+    updateFields();
+    try{window.scrollTo(0,y);}catch(e){}
+  }
+  function sync(sc,u){
+    var job=queue.catch(function(){}).then(function(){
+      var l=read(sc);
+      if(!l || !l.pending) return true;
+      var current=user();
+      if(!current || 'u:'+current.id!==sc) throw new Error('Account changed');
+      var c=cs(), value=l.name, rev=l.rev;
+      var payload={data:{display_name:value}};
+      var request;
+      if(c.sb) request=Promise.resolve().then(function(){return c.sb.auth.updateUser(payload);});
+      else if(window.CLOUD.sb) request=window.CLOUD.sb().then(function(cl){
+        var now=user();if(!now || 'u:'+now.id!==sc)throw new Error('Account changed');
+        return cl.auth.updateUser(payload);
+      });
+      else return Promise.reject(new Error('Not connected'));
+      return Promise.resolve(request).then(function(r){
+        if(r && r.error) throw r.error;
+        if(!r) throw new Error('No response');
+        var now=user();
+        if(now && 'u:'+now.id===sc){
+          var latest=read(sc);
+          now.user_metadata=Object.assign({},now.user_metadata||{}, {display_name:value});
+          if(latest && latest.rev===rev) write(sc,{name:value,pending:false,rev:rev});
+        }else{
+          var latest2=read(sc);
+          if(latest2 && latest2.rev===rev)write(sc,{name:value,pending:false,rev:rev});
+        }
+        return true;
+      });
+    });
+    queue=job.catch(function(){});
+    return job;
+  }
+  function save(raw,opts){
+    opts=opts||{};
+    var rawTrim=String(raw==null?'':raw).trim();
+    if(rawTrim.indexOf('@')>=0){
+      showToast('Please enter your name, not an email address');
+      return Promise.resolve(false);
+    }
+    var name=normal(rawTrim), u=user(), sc=scope();
+    var rev=Date.now()+':'+(++seq);
+    write(sc,{name:name,pending:!!u,rev:rev});
+    if(!opts.legacy)refresh();
+    if(!u){
+      if(!opts.quiet)showToast(name?'Name saved':'Name cleared');
+      return Promise.resolve(true);
+    }
+    return sync(sc,u).then(function(){
+      updateNotes();
+      if(scope()===sc && !opts.quiet){
+        var l=read(sc);
+        if(l && l.rev===rev)showToast(name?'Name saved':'Name cleared');
+      }
+      return true;
+    },function(){
+      updateNotes();
+      showToast("Couldn't save name, try again");
+      return false;
+    });
+  }
+  function saveFrom(w){
+    if(!w)return;
+    var i=w.querySelector('[data-v186-input]');
+    if(!i)return;
+    if(i.getAttribute('data-v186-scope')!==scope()){
+      updateFields();
+      showToast('Your account changed. Please try again');
+      return;
+    }
+    save(i.value);
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest && ev.target.closest('[data-v186-save]');
+    if(!b)return;
+    ev.preventDefault();ev.stopPropagation();
+    saveFrom(b.closest('.v186-name'));
+  });
+  document.addEventListener('keydown',function(ev){
+    var i=ev.target;
+    if(i && i.matches && i.matches('[data-v186-input]') && ev.key==='Enter'){
+      ev.preventDefault();
+      if(ev.isComposing)return;
+      i.blur();
+      saveFrom(i.closest('.v186-name'));
+    }
+  });
+  // The older local Community profile editor updates the same greeting name.
+  document.addEventListener('change',function(ev){
+    var i=ev.target;
+    if(!i || i.id!=='cpn' || window.LANG==='pl')return;
+    var v=String(i.value||'').trim();
+    if(v && v!=='You' && v.indexOf('@')<0 && normal(v)!==savedName())save(normal(v),{quiet:true,legacy:true});
+  });
+  window.addEventListener('online',function(){
+    var u=user(),sc=scope(),l=read(sc);
+    if(u && l && l.pending){
+      sync(sc,u).then(function(){updateNotes();},function(){updateNotes();});
+    }
+  });
+  window.ATF186={html:html,save:save,savedName:savedName};
 })();
 </script>
 </body></html>
