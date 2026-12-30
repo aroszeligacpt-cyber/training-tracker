@@ -2938,7 +2938,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v188 · 30 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v190 · 30 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4946,7 +4946,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v188 · 30 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v190 · 30 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -7282,7 +7282,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v188 · 30 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v190 · 30 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -19220,7 +19220,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v188 · 30 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v190 · 30 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -23297,4 +23297,1848 @@ if(el)new MutationObserver(function(){sortModes(el);}).observe(el,{childList:tru
 })();
 
 </script>
+<!-- ATF-GUT-FIX-V1-START -->
+<script id="atf-gut-fix-v1">
+(function(){
+  if (typeof gdGen !== 'function' || typeof gdCtx !== 'function' || typeof gdWhy !== 'function') return;
+
+  // 1. Clean English Food Display Names (no Polish strings in English UI/titles)
+  var EN_MAP = {
+    'Buckwheat groats (kasza gryczana), dry': 'Buckwheat groats, dry',
+    'Buckwheat groats (kasza gryczana), cooked': 'Buckwheat groats, cooked',
+    'Millet (kasza jaglana), dry': 'Millet, dry',
+    'Millet (kasza jaglana), cooked': 'Millet, cooked',
+    'Barley groats (kasza jęczmienna), dry': 'Barley groats, dry',
+    'Chleb żytni razowy (wholegrain rye bread, zytni razowy)': 'Wholegrain rye bread',
+    'Chleb żytni (rye bread, zytni)': 'Rye bread',
+    'Chleb pszenny (Polish wheat bread)': 'Wheat bread',
+    'Bułka kajzerka (Polish roll)': 'Bread roll',
+    'Twaróg chudy (lean quark)': 'Lean quark',
+    'Twaróg półtłusty (semi-skimmed quark)': 'Semi-skimmed quark',
+    'Twaróg tłusty (full-fat quark)': 'Full-fat quark',
+    'Serek wiejski (Polish cottage cheese)': 'Cottage cheese',
+    'Maślanka (Polish buttermilk)': 'Buttermilk',
+    'Zsiadłe mleko (soured milk)': 'Soured milk',
+    'Ser żółty (Polish yellow cheese, Gouda/Edam)': 'Gouda cheese',
+    'Szynka wieprzowa (Polish pork ham)': 'Pork ham',
+    'Polędwica sopocka (smoked pork loin)': 'Smoked pork loin',
+    'Kiełbasa śląska (Polish sausage)': 'Pork sausage',
+    'Pierogi ruskie (potato & cheese)': 'Potato & cheese pierogi',
+    'Bigos (Polish hunter’s stew)': 'Cabbage & meat stew',
+    'Gołąbki (Polish cabbage rolls)': 'Stuffed cabbage rolls',
+    'Kotlet schabowy (Polish breaded pork chop)': 'Breaded pork chop',
+    'Pasztet (Polish pâté)': 'Pork pâté',
+    'Ogórki kiszone (fermented gherkins)': 'Fermented gherkins',
+    'Kapusta kiszona (sauerkraut)': 'Sauerkraut',
+    'Irish brown bread (wholemeal soda)': 'Irish brown soda bread'
+  };
+
+  function cleanEn(nm){
+    nm = String(nm || '');
+    if (EN_MAP[nm]) return EN_MAP[nm];
+    nm = nm.replace(/s*([^)]*(?:kasza|zytni|żytni|polish|twar[oó]g|serek|ma[sś]lanka|kie[lł]basa|szynka|chleb|bu[lł]ka|ser [zż][oó][lł]ty)[^)]*)/gi, '');
+    return nm.replace(/s{2,}/g, ' ').trim();
+  }
+
+  if (typeof fDisp === 'function') {
+    var _fDisp0 = fDisp;
+    fDisp = function(nm){
+      if (typeof LANG !== 'undefined' && LANG === 'pl') return _fDisp0.apply(this, arguments);
+      return cleanEn(_fDisp0.apply(this, arguments));
+    };
+  }
+
+  function shortClean(nm){
+    var s = cleanEn(nm).split(/[,(]/)[0]
+      .replace(/s+(raw|cooked|boiled|dry|fillet|unsweetened|drained|shelled|plain|firm|0% fat|5% fat|7% fat)$/i, '')
+      .replace(/s+breast$/i, '')
+      .trim();
+    return s || cleanEn(nm);
+  }
+  gdShort = shortClean;
+
+  function makeTitle(items){
+    var sorted = (items || []).slice().sort(function(a, b){ return b.kcal - a.kcal; });
+    var parts = [];
+    for (var i = 0; i < sorted.length && parts.length < 3; i++) {
+      var s = shortClean(sorted[i].name);
+      if (/^(olive oil|rapeseed oil|sesame oil|butter|chia seeds|flaxseed)$/i.test(s)) continue;
+      if (parts.indexOf(s) < 0) parts.push(s);
+    }
+    if (!parts.length && sorted.length) parts.push(shortClean(sorted[0].name));
+    parts = parts.map(function(x, i){ return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; });
+    return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1] : (parts[0] || 'Meal');
+  }
+  gdName = makeTitle;
+
+  // 2. Group-Aware Avoid List & Cultured Dairy Matching
+  var PLANT_MILK_RX = /\b(oat|almond|soya|soy|coconut|rice|cashew|pea|hemp|hazelnut)s+milk\b|milk drink|coconut milk|almond milk|oat milk|soya milk|rice milk/i;
+  var PLANT_YOG_RX = /\b(soya|soy|coconut|almond|oat)s+yoghurt|\b(soya|soy|coconut|almond|oat)s+yogurt|yoghurt alternative/i;
+  var NUT_BUTTER_RX = /\b(peanut|almond|cashew|hazelnut|nut|seed|sunflower|tahini)s+butter\b/i;
+
+  var DAIRY_RX = /\bmilk\b|yoghurt|yogurt|skyr|quark|twar[oó]g|kefir|buttermilk|ma[sś]lanka|cheese|cheddar|mozzarella|feta|halloumi|paneer|parmesan|grana|pecorino|brie|gouda|edam|emmental|ricotta|cottage cheese|cream cheese|serek|ser [zż][oó][lł]ty|\bcream\b|cr[eè]me|\bbutter\b|\bghee\b|\bwhey\b|\bcasein\b|custard|ice cream|kinder|milk chocolate|dairy milk/i;
+  var MILK_DRINK_RX = /\bmilk\b|buttermilk|ma[sś]lanka|kefir|whey|casein|cream\b|custard|ice cream/i;
+  var CULTURED_DAIRY_RX = /yoghurt|yogurt|skyr|quark|twar[oó]g|kefir|ayran|fromage frais/i;
+  var CHEESE_RX = /cheese|cheddar|mozzarella|feta|halloumi|paneer|parmesan|grana|pecorino|brie|gouda|edam|emmental|ricotta|quark|twar[oó]g|serek|ser [zż][oó][lł]ty/i;
+  var EGG_RX = /\begg\b|\beggs\b|egg white|egg yolk|egg noodle|mayonnaise|omelette|quiche|meringue|custard|brioche|duck egg/i;
+  var GLUTEN_RX = /\bwheat\b|wholewheat|wholemeal|bread|sourdough|bagel|pitta|\bwrap\b|muffin|crumpet|baguette|ciabatta|brioche|bun\b|\broll\b|pasta|spaghetti|noodle(?!.*rice)|couscous|bulgur|semolina|\brye\b|\bbarley\b|\bspelt\b|cracker|biscuit|cake\b|weetabix|bran flakes|soy sauce|chleb|bu[lł]ka|cha[lł]ka|kajzerka|pierogi|nale[sś]niki|p[aą]czek/i;
+  var NUT_RX = /almond|walnut|cashew|hazelnut|pecan|pistachio|macadamia|brazil nut|pine nut|peanut|nut butter|pesto/i;
+  var FISH_RX = /salmon|tuna|\bcod\b|haddock|hake|pollock|plaice|mackerel|sardine|trout|sea bass|coley|saithe|whiting|herring|kipper|anchov|fish|prawn|shrimp|crab|lobster|mussel|oyster|squid|calamari|scallop|seafood/i;
+  var SHELLFISH_RX = /prawn|shrimp|crab|lobster|mussel|oyster|squid|calamari|scallop|shellfish/i;
+  var MEAT_RX = /chicken|turkey|duck|beef|steak|sirloin|rump|rib-?eye|brisket|pork|bacon|rasher|\bham\b|gammon|lamb|venison|veal|mince(?!.*quorn|.*soya|.*soy|.*plant)|sausage(?!.*vegan|.*veggie|.*plant)|burger(?!.*veggie|.*plant|.*bean)|meatball|chorizo|salami|pepperoni|p[aâ]t[eé]|pasztet|kie[lł]basa|szynka|pol[eę]dwica|black pudding|bolognese/i;
+  var RED_MEAT_RX = /beef|steak|sirloin|rump|rib-?eye|brisket|pork|bacon|rasher|\bham\b|gammon|lamb|venison|veal|sausage(?!.*vegan|.*veggie|.*plant)|chorizo|salami|pepperoni|kie[lł]basa|szynka|pol[eę]dwica|black pudding/i;
+  var POULTRY_RX = /chicken|turkey|duck|poultry/i;
+  var SOY_RX = /\bsoy\b|\bsoya\b|tofu|tempeh|edamame|miso|tamari|tvp/i;
+  var BEEF_RX = /beef|steak|sirloin|rump|rib-?eye|brisket/i;
+  var PORK_RX = /pork|bacon|rasher|\bham\b|gammon|sausage|pepperoni|salami|chorizo|kie[lł]basa|szynka|pol[eę]dwica/i;
+  var COFFEE_RX = /coffee|espresso|americano|latte|cappuccino|flat white|mocha|caffeine/i;
+  var TOMATO_RX = /tomato|passata|ketchup|salsa/i;
+  var POTATO_RX = /potato(?!.*sweet)|chips|fries|hash brown|gnocchi/i;
+
+  function isDairyFood(nm){
+    if (PLANT_MILK_RX.test(nm) && !/milk chocolate|butter|cheese|cream(?!.*coconut)/i.test(nm)) return false;
+    if (PLANT_YOG_RX.test(nm)) return false;
+    if (NUT_BUTTER_RX.test(nm)) return false;
+    return DAIRY_RX.test(nm);
+  }
+
+  function matchesGroupTerm(nm, term){
+    var t = String(term || '').toLowerCase().trim();
+    if (!t) return false;
+    if (/^(dairy|lactose|milk products?|all dairy)$/.test(t)) return isDairyFood(nm);
+    if (/^(milk|cows? milk)$/.test(t)) return !PLANT_MILK_RX.test(nm) && (MILK_DRINK_RX.test(nm) || CULTURED_DAIRY_RX.test(nm));
+    if (/^(yoghurt|yogurt|yoghurts|yogurts)$/.test(t)) return !PLANT_YOG_RX.test(nm) && CULTURED_DAIRY_RX.test(nm);
+    if (/^(cheese|cheeses)$/.test(t)) return CHEESE_RX.test(nm);
+    if (/^(egg|eggs)$/.test(t)) return EGG_RX.test(nm);
+    if (/^(gluten|wheat)$/.test(t)) return GLUTEN_RX.test(nm);
+    if (/^(nut|nuts|tree nuts|peanuts?)$/.test(t)) return NUT_RX.test(nm);
+    if (/^(fish|seafood)$/.test(t)) return FISH_RX.test(nm);
+    if (/^(shellfish|prawns?|shrimp)$/.test(t)) return SHELLFISH_RX.test(nm);
+    if (/^(meat|all meat)$/.test(t)) return MEAT_RX.test(nm);
+    if (/^(red meat)$/.test(t)) return RED_MEAT_RX.test(nm);
+    if (/^(poultry)$/.test(t)) return POULTRY_RX.test(nm);
+    if (/^(beef)$/.test(t)) return BEEF_RX.test(nm);
+    if (/^(pork)$/.test(t)) return PORK_RX.test(nm);
+    if (/^(soy|soya|tofu)$/.test(t)) return SOY_RX.test(nm);
+    if (/^(vegetarian|veggie|no meat|meatless)$/.test(t)) return MEAT_RX.test(nm) || FISH_RX.test(nm);
+    if (/^(vegan|plant[- ]based)$/.test(t)) return MEAT_RX.test(nm) || FISH_RX.test(nm) || EGG_RX.test(nm) || isDairyFood(nm) || /\bhoney\b/i.test(nm);
+    if (/^(oat|oats|porridge)$/.test(t)) return /\boat|porridge|granola|muesli|flapjack/i.test(nm);
+    if (/^(rice)$/.test(t)) return /\brice\b|risotto/i.test(nm);
+    if (/^(coffee|caffeine)$/.test(t)) return COFFEE_RX.test(nm);
+    if (/^(tomato|tomatoes)$/.test(t)) return TOMATO_RX.test(nm);
+    if (/^(potato|potatoes)$/.test(t)) return POTATO_RX.test(nm);
+    return false;
+  }
+
+  var _avoidSet0 = typeof avoidSet === 'function' ? avoidSet : function(){ return {}; };
+  avoidSet = function(inp){
+    var m = _avoidSet0.apply(this, arguments) || {};
+    var list = (inp && inp.avoid) || [];
+    if (!list.length) return m;
+    var lowList = list.map(function(s){ return String(s || '').toLowerCase().trim(); }).filter(Boolean);
+    var dairyHint = lowList.filter(function(t){ return /^(milk|yoghurt|yogurt|cheese|cottage|cream|butter)$/.test(t); }).length >= 2;
+    for (var i = 0; i < FOODS.length; i++) {
+      var nm = FOODS[i].name;
+      if (m[nm]) continue;
+      if (dairyHint && isDairyFood(nm)) { m[nm] = 1; continue; }
+      for (var j = 0; j < lowList.length; j++) {
+        var t = lowList[j];
+        if (matchesGroupTerm(nm, t)) { m[nm] = 1; break; }
+        var st = typeof fstem === 'function' ? fstem(t) : t;
+        if (st && st.length >= 3 && nm.toLowerCase().indexOf(st) >= 0) {
+          if (t === 'milk' && PLANT_MILK_RX.test(nm)) continue;
+          if ((t === 'yoghurt' || t === 'yogurt') && PLANT_YOG_RX.test(nm)) continue;
+          if (t === 'butter' && NUT_BUTTER_RX.test(nm)) continue;
+          m[nm] = 1;
+          break;
+        }
+      }
+    }
+    return m;
+  };
+
+  // 3. Trigger Matching & Combined IBS+PCOS (both mode) Fresh Context
+  function triggerHits(nm, tl){
+    if (!tl) return '';
+    var keys = Object.keys(tl);
+    if (!keys.length) return '';
+    var base = typeof guFoodBase === 'function' ? guFoodBase(nm) : nm.toLowerCase();
+    if (tl[base]) return base;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!k) continue;
+      if (matchesGroupTerm(nm, k)) return k;
+      if (k.length >= 3 && base.indexOf(k) >= 0) return k;
+      if (base.length >= 3 && k.indexOf(base) >= 0) return k;
+    }
+    return '';
+  }
+
+  function isBoth(X){
+    return !!(typeof GM !== 'undefined' && GM && GM.mode === 'both' && X && X.c === 'pmos');
+  }
+
+  var _gdCtx0 = gdCtx;
+  function buildFreshIbsCtx(avObj){
+    var I0 = gdIn('ibs');
+    var I = Object.assign({}, I0, { lowf: true });
+    var FE = gdFodEx('ibs', I);
+    var tl = {}, tg = {};
+    if (I.trig !== false) {
+      try {
+        var tr = guTriggers();
+        if (tr && tr.ready) {
+          (tr.L || []).forEach(function(t){ tl[t.k] = 1; });
+          (tr.G || []).forEach(function(t){ tg[t.k] = 1; });
+        }
+      } catch(e){}
+      try {
+        var T0 = guTolSum(), TL = (GU.fod || {}).tol || {};
+        Object.keys(tg).forEach(function(k){ if ((TL[k] || T0[k]) === 'ok') delete tg[k]; });
+      } catch(e){}
+    }
+    return { c: 'ibs', I: I, FE: FE, tl: tl, tg: tg, fv: {}, av: avObj || {}, cache: {}, _gd: 1 };
+  }
+
+  gdCtx = function(c){
+    var X = _gdCtx0.apply(this, arguments);
+    if (X) {
+      X._gd = 1;
+      X.av = avoidSet({ avoid: (X.I && X.I.avoid) || [] });
+      if (isBoth(X)) {
+        X._ibsX = buildFreshIbsCtx({});
+        X.FE = X._ibsX.FE;
+      }
+      X.cache = {};
+    }
+    return X;
+  };
+
+  var _gdWhy0 = gdWhy;
+  function baseWhy(nm, X){
+    if (!X) return '';
+    if (X.av && X.av[nm]) return 'on your avoid list';
+    if (X.c === 'ibs' && X.I && X.I.trig !== false) {
+      var hit = triggerHits(nm, X.tl);
+      if (hit) return 'flagged in your trigger finder (' + hit + ')';
+    }
+    var r = _gdWhy0(nm, X);
+    if (r) return r;
+    if (isBoth(X)) {
+      var Y = X._ibsX || (X._ibsX = buildFreshIbsCtx({}));
+      var hit2 = Y.I.trig !== false ? triggerHits(nm, Y.tl) : '';
+      if (hit2) return 'flagged in your trigger finder (' + hit2 + ') (IBS)';
+      var r2 = _gdWhy0(nm, Y);
+      if (r2) return r2 + ' (IBS)';
+    }
+    return '';
+  }
+  gdWhy = function(nm, X){
+    if (!X) return '';
+    if (X.cache && Object.prototype.hasOwnProperty.call(X.cache, nm)) return X.cache[nm];
+    var r = baseWhy(nm, X);
+    if (X.cache) X.cache[nm] = r;
+    return r;
+  };
+
+  function isLowfActive(X){
+    return !!(X && ((X.c === 'ibs' && X.I && X.I.lowf) || isBoth(X)));
+  }
+
+  var _gdCap0 = gdCap;
+  gdCap = function(nm, X){
+    if (isBoth(X)) {
+      var t = gdTag(nm);
+      return t && t.f === 'M' && t.cap ? t.cap : 0;
+    }
+    return _gdCap0.apply(this, arguments);
+  };
+
+  // 4. Sensible Portion Bounds (strict caps: powder <=35g, chia <=15g, milk >=150ml, whole eggs 60g)
+  var PORTION_RULES = [
+    [/olive oil|rapeseed oil|sesame oil|sunflower oil|avocado oil|coconut oil|vegetable oil|\boil$/i, 0, 20],
+    [/^butter\b/i, 0, 20],
+    [/soy sauce/i, 5, 15],
+    [/milk/i, 150, 260],
+    [/peanut butter|almond butter|cashew butter|nut butter/i, 10, 35],
+    [/almond(?!.*milk)|walnut|cashew(?!.*milk)|hazelnut|pecan|pistachio|peanut/i, 10, 30],
+    [/chia seeds/i, 5, 15],
+    [/flaxseed|pumpkin seeds|sunflower seeds|seeds/i, 10, 25],
+    [/protein powder|whey|casein/i, 20, 35],
+    [/^egg$/i, 60, 180],
+    [/^egg, boiled$/i, 60, 180],
+    [/^egg white$/i, 60, 150],
+    [/cheddar|feta|mozzarella(?!.*light)|parmesan|cream cheese/i, 20, 50],
+    [/light mozzarella|halloumi|paneer/i, 40, 120],
+    [/cottage cheese|quark/i, 100, 260],
+    [/skyr|yoghurt|yogurt|kefir/i, 120, 280],
+    [/tuna, canned/i, 80, 150],
+    [/smoked salmon|chicken breast slices|deli/i, 60, 120],
+    [/back rashers|bacon/i, 45, 90],
+    [/oatcakes|rice cakes/i, 20, 50],
+    [/porridge oats/i, 40, 90],
+    [/bread|sourdough|bagel|pitta|wrap|tortilla|chleb/i, 50, 140],
+    [/rice, raw|quinoa, raw|buckwheat groats.*dry|millet.*dry|pasta, dry|wholewheat pasta, dry|noodles, dry|couscous, dry|bulgur.*dry/i, 40, 135],
+    [/lentils.*dry/i, 40, 95],
+    [/potatoes, raw|sweet potato, raw/i, 120, 380],
+    [/chickpeas|black beans|kidney beans|edamame/i, 45, 180],
+    [/hummus/i, 25, 60],
+    [/avocado/i, 30, 80],
+    [/spinach|rocket|lettuce/i, 40, 85],
+    [/strawberr|blueberr|raspberr|berr/i, 60, 120],
+    [/banana|kiwi|apple|pear|orange/i, 70, 150],
+    [/chicken|turkey|beef|pork|lamb|steak|mince|salmon|cod|haddock|hake|trout|sea bass|mackerel|prawn|tofu|tempeh/i, 85, 280],
+    [/carrot|pepper|tomato|cucumber|courgette|broccoli|green beans|pak choi|parsnip|aubergine|bean sprouts|sweetcorn|mushroom/i, 50, 150]
+  ];
+
+  function bounds(nm, X, highMeal){
+    var mn = 30, mx = 200;
+    for (var i = 0; i < PORTION_RULES.length; i++) {
+      if (PORTION_RULES[i][0].test(nm)) {
+        mn = PORTION_RULES[i][1];
+        mx = PORTION_RULES[i][2];
+        break;
+      }
+    }
+    if (highMeal) {
+      if (/chicken|turkey|beef|pork|steak|mince|salmon|cod|haddock|hake|trout|sea bass|prawn|tofu|tempeh/i.test(nm)) mx = Math.min(320, mx + 40);
+      if (/rice, raw|quinoa, raw|buckwheat.*dry|millet.*dry|pasta, dry|noodles, dry/i.test(nm)) mx = Math.min(145, mx + 10);
+      if (/potatoes, raw/i.test(nm)) mx = Math.min(430, mx + 50);
+      if (/bread|sourdough|wrap|tortilla/i.test(nm)) mx = Math.min(160, mx + 20);
+      if (/olive oil|rapeseed oil|sesame oil|butter/i.test(nm)) mx = Math.min(25, mx + 5);
+      // Note: protein powder stays capped <=35g, chia <=15g, avocado <=80g, peanut butter <=40g
+    }
+    var cp = gdCap(nm, X);
+    if (cp && cp > 0) {
+      mx = Math.min(mx, cp);
+      if (mn > mx) mn = Math.max(10, Math.floor(mx / 5) * 5);
+    }
+    return [mn, mx];
+  }
+
+  function snapG(nm, g, mn, mx){
+    if (/^egg(, boiled)?$/i.test(nm)) {
+      var nEggs = Math.max(1, Math.min(Math.floor(mx / 60), Math.round(g / 60)));
+      return Math.max(60, nEggs * 60);
+    }
+    var step = 5;
+    var v = Math.round(g / step) * step;
+    if (v < mn) v = mn;
+    if (v > mx) v = mx;
+    return v;
+  }
+
+  // 5. Curated Everyday Irish Coherent Dishes (135+ dishes)
+  // Format: [title, slots, style, [[foodName, 'c'|'p'|'f'|fixedG], ...], tier]
+  // tier: 2 = everyday Irish staple, 1 = standard, 0 = specialty/fallback (quinoa/hake/sea bass/tempeh/smoked tofu/corn tortilla/meat breakfast)
+  var DISHES = [
+    // === BREAKFASTS: SWEET (every porridge uses >=180ml low-FODMAP liquid; chia <=15g; powder <=35g) ===
+    ['Strawberry & walnut porridge', 'B', 'sweet', [['Porridge oats','c'],['Whey protein powder','p'],['Walnuts','f'],['Milk, lactose-free semi-skimmed',200],['Strawberries',80]], 2],
+    ['Blueberry & peanut butter porridge', 'B', 'sweet', [['Porridge oats','c'],['Whey protein powder','p'],['Peanut butter','f'],['Milk, lactose-free semi-skimmed',200],['Blueberries',80]], 2],
+    ['Banana & peanut butter porridge', 'B', 'sweet', [['Porridge oats','c'],['Whey protein powder','p'],['Peanut butter','f'],['Milk, semi-skimmed',200],['Banana',90]], 2],
+    ['Raspberry & pumpkin seed porridge', 'B', 'sweet', [['Porridge oats','c'],['Pea protein powder','p'],['Pumpkin seeds','f'],['Milk, lactose-free semi-skimmed',200],['Raspberries',80]], 2],
+    ['Blueberry & almond milk porridge', 'B', 'sweet', [['Porridge oats','c'],['Vegan protein powder','p'],['Walnuts','f'],['Almond milk, unsweetened',200],['Blueberries',80],['Chia seeds',10]], 2],
+    ['Blueberry & pumpkin seed oat porridge', 'B', 'sweet', [['Porridge oats','c'],['Pea protein powder','p'],['Pumpkin seeds','f'],['Rice milk',200],['Blueberries',80],['Chia seeds',10]], 2],
+    ['Strawberry & sunflower seed porridge', 'B', 'sweet', [['Porridge oats','c'],['Pea protein powder','p'],['Sunflower seeds','f'],['Coconut milk drink, unsweetened',200],['Strawberries',90]], 1],
+    ['Greek yoghurt with oats, raspberries & walnuts', 'B', 'sweet', [['Porridge oats','c'],['Greek yoghurt, 0% fat','p'],['Walnuts','f'],['Raspberries',80],['Chia seeds',10]], 2],
+    ['Skyr with oats, blueberries & almonds', 'B', 'sweet', [['Porridge oats','c'],['Skyr, plain','p'],['Almonds','f'],['Blueberries',80],['Chia seeds',10]], 2],
+    ['Skyr with strawberries, oats & pumpkin seeds', 'B', 'sweet', [['Porridge oats','c'],['Skyr, plain','p'],['Pumpkin seeds','f'],['Strawberries',90]], 2],
+    ['Quark, oats & strawberry bowl', 'B', 'sweet', [['Porridge oats','c'],['Quark','p'],['Pumpkin seeds','f'],['Strawberries',90]], 1],
+    ['Peanut butter & banana on wholemeal toast', 'B', 'sweet', [['Wholemeal bread','c'],['Greek yoghurt, 0% fat','p'],['Peanut butter','f'],['Banana',90]], 2],
+    ['Peanut butter & blueberries on sourdough toast', 'B', 'sweet', [['Sourdough bread','c'],['Pea protein powder','p'],['Peanut butter','f'],['Almond milk, unsweetened',180],['Blueberries',80]], 1],
+    ['Buckwheat porridge with blueberries & walnuts', 'B', 'sweet', [['Buckwheat groats (kasza gryczana), dry','c'],['Pea protein powder','p'],['Walnuts','f'],['Milk, lactose-free semi-skimmed',200],['Blueberries',80]], 0],
+    ['Buckwheat porridge with strawberries & pumpkin seeds', 'B', 'sweet', [['Buckwheat groats (kasza gryczana), dry','c'],['Pea protein powder','p'],['Pumpkin seeds','f'],['Rice milk',200],['Strawberries',90]], 0],
+    ['Millet porridge with strawberries & peanut butter', 'B', 'sweet', [['Millet (kasza jaglana), dry','c'],['Pea protein powder','p'],['Peanut butter','f'],['Milk, lactose-free semi-skimmed',200],['Strawberries',80]], 0],
+    ['Millet porridge with kiwi & sunflower seeds', 'B', 'sweet', [['Millet (kasza jaglana), dry','c'],['Vegan protein powder','p'],['Sunflower seeds','f'],['Coconut milk drink, unsweetened',200],['Kiwi',90]], 0],
+    ['Quinoa breakfast bowl with berries & pumpkin seeds', 'B', 'sweet', [['Quinoa, raw','c'],['Pea protein powder','p'],['Pumpkin seeds','f'],['Rice milk',200],['Raspberries',80]], 0],
+    ['Soya yoghurt with oats, berries & pumpkin seeds', 'B', 'sweet', [['Porridge oats','c'],['Soya yoghurt, plain','p'],['Pumpkin seeds','f'],['Blueberries',80]], 1],
+    ['Soya yoghurt with buckwheat & strawberries', 'B', 'sweet', [['Buckwheat groats (kasza gryczana), dry','c'],['Soya yoghurt, plain','p'],['Sunflower seeds','f'],['Strawberries',90]], 0],
+
+    // === BREAKFASTS: SAVOURY (everyday eggs/toast/omelette/bacon first; meat hash/wraps rare fallback) ===
+    ['Scrambled eggs & spinach on sourdough toast', 'B', 'savoury', [['Sourdough bread','c'],['Egg white','p'],['Butter','f'],['Egg',120],['Spinach, raw',55],['Cherry tomatoes',80]], 2],
+    ['Scrambled eggs & tomatoes on wholemeal toast', 'B', 'savoury', [['Wholemeal bread','c'],['Egg white','p'],['Butter','f'],['Egg',120],['Tomato',100]], 2],
+    ['Boiled eggs & avocado on sourdough toast', 'B', 'savoury', [['Sourdough bread','c'],['Egg white','p'],['Avocado','f'],['Egg',120],['Cherry tomatoes',80]], 2],
+    ['Eggs & avocado on wholemeal toast', 'B', 'savoury', [['Wholemeal bread','c'],['Egg white','p'],['Avocado','f'],['Egg',120],['Cherry tomatoes',80]], 2],
+    ['Cheddar & red pepper omelette with sourdough toast', 'B', 'savoury', [['Sourdough bread','c'],['Egg white','p'],['Cheddar cheese','f'],['Egg',120],['Peppers, red',80]], 2],
+    ['Cheddar & spinach omelette with wholemeal toast', 'B', 'savoury', [['Wholemeal bread','c'],['Egg white','p'],['Cheddar cheese','f'],['Egg',120],['Spinach, raw',55]], 2],
+    ['Bacon & eggs with sourdough toast & tomatoes', 'B', 'savoury', [['Sourdough bread','c'],['Egg white','p'],['Back rashers (bacon), raw','f'],['Egg',120],['Tomato',100]], 2],
+    ['Bacon & eggs with Irish brown soda bread', 'B', 'savoury', [['Irish brown bread (wholemeal soda)','c'],['Egg white','p'],['Back rashers (bacon), raw','f'],['Egg',120],['Tomato',100]], 2],
+    ['Smoked salmon & scrambled eggs on sourdough', 'B', 'savoury', [['Sourdough bread','c'],['Smoked salmon','p'],['Butter','f'],['Egg',60],['Spinach, raw',50]], 1],
+    ['Smoked salmon & avocado on wholemeal toast', 'B', 'savoury', [['Wholemeal bread','c'],['Smoked salmon','p'],['Avocado','f'],['Cucumber',80]], 1],
+    ['Cottage cheese & tomato on wholegrain rye toast', 'B', 'savoury', [['Chleb żytni razowy (wholegrain rye bread, zytni razowy)','c'],['Cottage cheese','p'],['Walnuts','f'],['Tomato',100],['Rocket',45]], 1],
+    ['Cottage cheese & tomatoes on sourdough toast', 'B', 'savoury', [['Sourdough bread','c'],['Cottage cheese','p'],['Olive oil','f'],['Cherry tomatoes',90],['Cucumber',70]], 2],
+    ['Tofu scramble with spinach & tomatoes on sourdough', 'B', 'savoury', [['Sourdough bread','c'],['Tofu, firm','p'],['Olive oil','f'],['Spinach, raw',60],['Cherry tomatoes',90]], 1],
+    ['Egg & spinach potato hash', 'B', 'savoury', [['Potatoes, raw','c'],['Egg white','p'],['Olive oil','f'],['Egg',120],['Spinach, raw',55],['Tomato',80]], 1],
+    ['Egg, pepper & cheddar corn tortilla wraps', 'B', 'savoury', [['Corn tortilla','c'],['Egg white','p'],['Cheddar cheese','f'],['Egg',120],['Peppers, red',80]], 0],
+    ['Crispy tempeh & potato breakfast hash', 'B', 'savoury', [['Potatoes, raw','c'],['Tempeh','p'],['Olive oil','f'],['Peppers, red',90],['Spinach, raw',55]], 0],
+    ['Turkey & potato breakfast hash', 'B', 'savoury', [['Potatoes, raw','c'],['Turkey breast, raw','p'],['Olive oil','f'],['Peppers, red',90],['Spinach, raw',55]], -1],
+    ['Chicken & potato breakfast hash', 'B', 'savoury', [['Potatoes, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Spinach, raw',55],['Cherry tomatoes',80]], -1],
+    ['Chicken & pepper corn tortilla breakfast wrap', 'B', 'savoury', [['Corn tortilla','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Peppers, red',90],['Tomato',80]], -1],
+
+    // === LUNCHES & DINNERS: POULTRY (everyday Irish staples) ===
+    ['Grilled chicken, basmati rice & carrots', 'L D', 'savoury', [['Basmati rice, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Carrots, raw',100],['Green beans',80]], 2],
+    ['Chicken & vegetable stir-fry with basmati rice', 'L D', 'savoury', [['Basmati rice, raw','c'],['Chicken breast, raw','p'],['Sesame oil','f'],['Peppers, red',90],['Pak choi',90],['Carrots, raw',70]], 2],
+    ['Roast chicken, boiled potatoes & green beans', 'L D', 'savoury', [['Potatoes, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',90]], 2],
+    ['Chicken thigh, brown rice & roasted courgette', 'L D', 'savoury', [['Brown rice, raw','c'],['Chicken thigh, skinless, raw','p'],['Olive oil','f'],['Courgette',100],['Peppers, red',80]], 2],
+    ['Chicken & tomato wholewheat pasta with spinach', 'L D', 'savoury', [['Wholewheat pasta, dry','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Spinach, raw',60]], 2],
+    ['Chicken, courgette & tomato pasta', 'L D', 'savoury', [['Wholewheat pasta, dry','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Courgette',90]], 2],
+    ['Chicken, sweet potato & green beans', 'L D', 'savoury', [['Sweet potato, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',80]], 2],
+    ['Chicken & pak choi rice noodle stir-fry', 'L D', 'savoury', [['Rice noodles, dry','c'],['Chicken breast, raw','p'],['Sesame oil','f'],['Pak choi',100],['Carrots, raw',80],['Peppers, red',70]], 2],
+    ['Chicken & cheddar sourdough sandwich with salad', 'L', 'savoury', [['Sourdough bread','c'],['Chicken breast, raw','p'],['Cheddar cheese','f'],['Cucumber',80],['Tomato',80],['Lettuce',45]], 2],
+    ['Chicken & avocado wholemeal wrap', 'L', 'savoury', [['Wholemeal wrap / tortilla','c'],['Chicken breast, raw','p'],['Avocado','f'],['Cucumber',80],['Tomato',80],['Lettuce',45]], 2],
+    ['Chicken & salad sourdough sandwich', 'L', 'savoury', [['Sourdough bread','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Cucumber',80],['Tomato',80],['Lettuce',45]], 2],
+    ['Turkey breast, basmati rice & green beans', 'L D', 'savoury', [['Basmati rice, raw','c'],['Turkey breast, raw','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',80]], 2],
+    ['Turkey mince, boiled potatoes & carrots', 'L D', 'savoury', [['Potatoes, raw','c'],['Turkey mince 7% fat, raw','p'],['Olive oil','f'],['Carrots, raw',110],['Green beans',80]], 2],
+    ['Turkey breast, sweet potato & carrots', 'L D', 'savoury', [['Sweet potato, raw','c'],['Turkey breast, raw','p'],['Olive oil','f'],['Carrots, raw',100],['Green beans',80]], 2],
+    ['Turkey & salad wholemeal wrap', 'L', 'savoury', [['Wholemeal wrap / tortilla','c'],['Turkey breast, raw','p'],['Avocado','f'],['Cucumber',80],['Tomato',80],['Lettuce',45]], 2],
+    ['Turkey breast, quinoa & red pepper bowl', 'L D', 'savoury', [['Quinoa, raw','c'],['Turkey breast, raw','p'],['Olive oil','f'],['Peppers, red',100],['Spinach, raw',55]], 0],
+    ['Chicken, quinoa & roasted peppers', 'L D', 'savoury', [['Quinoa, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Peppers, red',100],['Courgette',80]], 0],
+    ['Chicken, potatoes & roasted parsnip', 'L D', 'savoury', [['Potatoes, raw','c'],['Chicken breast, raw','p'],['Olive oil','f'],['Parsnip',90],['Carrots, raw',90]], 1],
+
+    // === LUNCHES & DINNERS: BEEF & PORK (everyday Irish staples) ===
+    ['Lean beef mince, basmati rice & roasted peppers', 'L D', 'savoury', [['Basmati rice, raw','c'],['Beef mince 5% fat, raw','p'],['Olive oil','f'],['Peppers, red',100],['Spinach, raw',55]], 2],
+    ['Spaghetti bolognese with lean beef & spinach', 'L D', 'savoury', [['Wholewheat pasta, dry','c'],['Beef mince 5% fat, raw','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',130],['Spinach, raw',55]], 2],
+    ['Lean beef mince, brown rice, courgette & tomato', 'L D', 'savoury', [['Brown rice, raw','c'],['Beef mince 5% fat, raw','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Courgette',90]], 2],
+    ['Beef & pepper stir-fry with basmati rice', 'L D', 'savoury', [['Basmati rice, raw','c'],['Sirloin steak, raw','p'],['Sesame oil','f'],['Peppers, red',100],['Carrots, raw',80],['Green beans',70]], 2],
+    ['Sirloin steak, boiled potatoes & green beans', 'L D', 'savoury', [['Potatoes, raw','c'],['Sirloin steak, raw','p'],['Butter','f'],['Green beans',100],['Carrots, raw',80]], 2],
+    ['Sirloin steak, sweet potato & green beans', 'L D', 'savoury', [['Sweet potato, raw','c'],['Sirloin steak, raw','p'],['Olive oil','f'],['Green beans',100],['Spinach, raw',55]], 2],
+    ['Beef & pak choi rice noodle stir-fry', 'L D', 'savoury', [['Rice noodles, dry','c'],['Beef mince 5% fat, raw','p'],['Sesame oil','f'],['Pak choi',100],['Peppers, red',80]], 2],
+    ['Pork loin, boiled potatoes & carrots', 'L D', 'savoury', [['Potatoes, raw','c'],['Pork loin, raw','p'],['Butter','f'],['Carrots, raw',100],['Green beans',80]], 2],
+    ['Pork tenderloin, basmati rice & courgette', 'L D', 'savoury', [['Basmati rice, raw','c'],['Pork tenderloin, raw','p'],['Olive oil','f'],['Courgette',100],['Carrots, raw',80]], 2],
+    ['Pork loin, potatoes & roasted parsnip', 'L D', 'savoury', [['Potatoes, raw','c'],['Pork loin, raw','p'],['Butter','f'],['Parsnip',80],['Carrots, raw',80]], 1],
+    ['Sirloin steak, quinoa & courgette', 'L D', 'savoury', [['Quinoa, raw','c'],['Sirloin steak, raw','p'],['Olive oil','f'],['Courgette',100],['Carrots, raw',80]], 0],
+    ['Pork tenderloin, quinoa & roasted carrots', 'L D', 'savoury', [['Quinoa, raw','c'],['Pork tenderloin, raw','p'],['Olive oil','f'],['Carrots, raw',100],['Courgette',80]], 0],
+
+    // === LUNCHES & DINNERS: FISH & SEAFOOD (everyday salmon/cod/tuna/prawns first; hake/sea bass/trout specialty) ===
+    ['Salmon fillet, boiled potatoes & green beans', 'L D', 'savoury', [['Potatoes, raw','c'],['Salmon fillet, raw','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',80]], 2],
+    ['Salmon fillet, basmati rice & roasted peppers', 'L D', 'savoury', [['Basmati rice, raw','c'],['Salmon fillet, raw','p'],['Olive oil','f'],['Peppers, red',100],['Spinach, raw',55]], 2],
+    ['Salmon fillet, brown rice & courgette', 'L D', 'savoury', [['Brown rice, raw','c'],['Salmon fillet, raw','p'],['Olive oil','f'],['Courgette',100],['Spinach, raw',55]], 2],
+    ['Salmon fillet, sweet potato & green beans', 'L D', 'savoury', [['Sweet potato, raw','c'],['Salmon fillet, raw','p'],['Olive oil','f'],['Green beans',100],['Spinach, raw',55]], 2],
+    ['Baked cod, boiled potatoes & carrots', 'L D', 'savoury', [['Potatoes, raw','c'],['Cod, raw','p'],['Butter','f'],['Carrots, raw',110],['Green beans',80]], 2],
+    ['Baked cod, basmati rice & courgette', 'L D', 'savoury', [['Basmati rice, raw','c'],['Cod, raw','p'],['Olive oil','f'],['Courgette',100],['Cherry tomatoes',80]], 2],
+    ['Jacket potato with tuna & cucumber salad', 'L', 'savoury', [['Potatoes, raw','c'],['Tuna, canned in water (drained)','p'],['Olive oil','f'],['Cucumber',90],['Cherry tomatoes',80]], 2],
+    ['Tuna, brown rice & cucumber salad', 'L', 'savoury', [['Brown rice, raw','c'],['Tuna, canned in water (drained)','p'],['Olive oil','f'],['Cucumber',100],['Cherry tomatoes',90]], 2],
+    ['Tuna & wholemeal pasta salad with cucumber', 'L', 'savoury', [['Wholewheat pasta, dry','c'],['Tuna, canned in water (drained)','p'],['Olive oil','f'],['Cucumber',90],['Cherry tomatoes',80]], 2],
+    ['Prawn & vegetable rice noodle stir-fry', 'L D', 'savoury', [['Rice noodles, dry','c'],['Prawns, raw','p'],['Sesame oil','f'],['Pak choi',100],['Carrots, raw',80],['Peppers, red',70]], 2],
+    ['Prawns, basmati rice & green beans', 'L D', 'savoury', [['Basmati rice, raw','c'],['Prawns, raw','p'],['Olive oil','f'],['Green beans',100],['Peppers, red',80]], 2],
+    ['Haddock, boiled potatoes & carrots', 'L D', 'savoury', [['Potatoes, raw','c'],['Haddock, raw','p'],['Butter','f'],['Carrots, raw',110],['Spinach, raw',55]], 1],
+    ['Salmon fillet, quinoa & carrots', 'L D', 'savoury', [['Quinoa, raw','c'],['Salmon fillet, raw','p'],['Olive oil','f'],['Carrots, raw',100],['Green beans',80]], 0],
+    ['Baked cod, quinoa & courgette', 'L D', 'savoury', [['Quinoa, raw','c'],['Cod, raw','p'],['Olive oil','f'],['Courgette',100],['Carrots, raw',80]], 0],
+    ['Baked hake, potatoes & green beans', 'L D', 'savoury', [['Potatoes, raw','c'],['Hake, raw','p'],['Olive oil','f'],['Green beans',100],['Tomato',80]], 0],
+    ['Rainbow trout, brown rice & green beans', 'L D', 'savoury', [['Brown rice, raw','c'],['Trout, rainbow farmed, raw','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',80]], 0],
+    ['Sea bass, potatoes & courgette', 'L D', 'savoury', [['Potatoes, raw','c'],['Sea bass, raw','p'],['Olive oil','f'],['Courgette',100],['Cherry tomatoes',80]], 0],
+    ['Tuna, quinoa, cucumber & tomato salad', 'L', 'savoury', [['Quinoa, raw','c'],['Tuna, canned in water (drained)','p'],['Olive oil','f'],['Cucumber',100],['Cherry tomatoes',90],['Rocket',45]], 0],
+
+    // === LUNCHES & DINNERS: VEGETARIAN & VEGAN ===
+    ['Jacket potato with cottage cheese & salad', 'L', 'savoury', [['Potatoes, raw','c'],['Cottage cheese','p'],['Olive oil','f'],['Cucumber',90],['Cherry tomatoes',80],['Rocket',45]], 2],
+    ['Cheddar & spinach potato frittata', 'L D', 'savoury', [['Potatoes, raw','c'],['Egg white','p'],['Cheddar cheese','f'],['Egg',120],['Spinach, raw',60],['Cherry tomatoes',80]], 2],
+    ['Halloumi, boiled potatoes & roasted peppers', 'L D', 'savoury', [['Potatoes, raw','c'],['Halloumi','p'],['Olive oil','f'],['Peppers, red',100],['Courgette',90]], 2],
+    ['Mozzarella, potatoes & tomato bake', 'L D', 'savoury', [['Potatoes, raw','c'],['Light mozzarella','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Rocket',45]], 1],
+    ['Egg & pak choi rice noodle stir-fry', 'L D', 'savoury', [['Rice noodles, dry','c'],['Egg white','p'],['Sesame oil','f'],['Egg',120],['Pak choi',100],['Peppers, red',80]], 2],
+    ['Tofu & pak choi rice noodle stir-fry', 'L D', 'savoury', [['Rice noodles, dry','c'],['Tofu, firm','p'],['Sesame oil','f'],['Pak choi',100],['Peppers, red',90],['Carrots, raw',70]], 1],
+    ['Tofu, basmati rice & edamame bowl', 'L D', 'savoury', [['Basmati rice, raw','c'],['Tofu, firm','p'],['Sesame oil','f'],['Edamame beans, shelled',60],['Spinach, raw',55],['Carrots, raw',80]], 1],
+    ['Tofu, sweet potato & green beans', 'L D', 'savoury', [['Sweet potato, raw','c'],['Tofu, firm','p'],['Olive oil','f'],['Green beans',100],['Spinach, raw',55]], 1],
+    ['Chickpea & spinach tomato curry with basmati rice', 'L D', 'savoury', [['Basmati rice, raw','c'],['Chickpeas, canned (drained)','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Spinach, raw',60]], 2],
+    ['Red lentil & tomato dhal with basmati rice', 'L D', 'savoury', [['Basmati rice, raw','c'],['Lentils, red, dry','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',120],['Spinach, raw',60]], 2],
+    ['Black bean, halloumi & sweet potato bowl', 'L D', 'savoury', [['Sweet potato, raw','c'],['Halloumi','p'],['Olive oil','f'],['Black beans, canned (drained)',110],['Spinach, raw',55]], 1],
+    ['Halloumi, quinoa & roasted vegetables', 'L D', 'savoury', [['Quinoa, raw','c'],['Halloumi','p'],['Olive oil','f'],['Courgette',100],['Peppers, red',90]], 0],
+    ['Feta, quinoa & roasted pepper salad', 'L', 'savoury', [['Quinoa, raw','c'],['Edamame beans, shelled','p'],['Feta','f'],['Peppers, red',90],['Cucumber',90],['Cherry tomatoes',80]], 0],
+    ['Smoked tofu, brown rice & green beans', 'L D', 'savoury', [['Brown rice, raw','c'],['Smoked tofu','p'],['Olive oil','f'],['Green beans',100],['Carrots, raw',90]], 0],
+    ['Smoked tofu, potatoes & carrots', 'L D', 'savoury', [['Potatoes, raw','c'],['Smoked tofu','p'],['Olive oil','f'],['Carrots, raw',100],['Green beans',80]], 0],
+    ['Tempeh, quinoa & roasted peppers', 'L D', 'savoury', [['Quinoa, raw','c'],['Tempeh','p'],['Olive oil','f'],['Peppers, red',100],['Courgette',90]], 0],
+    ['Tempeh, potatoes, courgette & tomato', 'L D', 'savoury', [['Potatoes, raw','c'],['Tempeh','p'],['Olive oil','f'],['Tomatoes, canned (chopped)',110],['Courgette',90]], 0],
+
+    // === SNACKS: SWEET (EVERY shake has >=180ml liquid; ZERO loose powder on rice cakes/oatcakes!) ===
+    ['Greek yoghurt with raspberries & walnuts', 'S', 'sweet', [['Raspberries','c'],['Greek yoghurt, 0% fat','p'],['Walnuts','f'],['Chia seeds',10]], 2],
+    ['Greek yoghurt with blueberries & pumpkin seeds', 'S', 'sweet', [['Blueberries','c'],['Greek yoghurt, 0% fat','p'],['Pumpkin seeds','f']], 2],
+    ['Skyr with strawberries & pumpkin seeds', 'S', 'sweet', [['Strawberries','c'],['Skyr, plain','p'],['Pumpkin seeds','f']], 2],
+    ['Skyr with blueberries & almonds', 'S', 'sweet', [['Blueberries','c'],['Skyr, plain','p'],['Almonds','f']], 2],
+    ['Skyr with apple & almonds', 'S', 'sweet', [['Apple','c'],['Skyr, plain','p'],['Almonds','f']], 2],
+    ['Quark with strawberries & pumpkin seeds', 'S', 'sweet', [['Strawberries','c'],['Quark','p'],['Pumpkin seeds','f']], 1],
+    ['Cottage cheese with blueberries & walnuts', 'S', 'sweet', [['Blueberries','c'],['Cottage cheese','p'],['Walnuts','f']], 2],
+    ['Soya yoghurt with berries & pumpkin seeds', 'S', 'sweet', [['Blueberries','c'],['Soya yoghurt, plain','p'],['Pumpkin seeds','f']], 1],
+    ['Strawberry & walnut protein shake', 'S', 'sweet', [['Strawberries','c'],['Whey protein powder','p'],['Walnuts','f'],['Milk, lactose-free semi-skimmed',200]], 2],
+    ['Banana & peanut butter protein shake', 'S', 'sweet', [['Banana','c'],['Whey protein powder','p'],['Peanut butter','f'],['Milk, semi-skimmed',200]], 2],
+    ['Berry & chia protein shake', 'S', 'sweet', [['Raspberries','c'],['Pea protein powder','p'],['Chia seeds','f'],['Milk, lactose-free semi-skimmed',200]], 2],
+    ['Blueberry & walnut almond milk shake', 'S', 'sweet', [['Blueberries','c'],['Vegan protein powder','p'],['Walnuts','f'],['Almond milk, unsweetened',200]], 2],
+    ['Blueberry & pumpkin seed rice milk shake', 'S', 'sweet', [['Blueberries','c'],['Pea protein powder','p'],['Pumpkin seeds','f'],['Rice milk',200]], 1],
+    ['Kiwi & sunflower seed coconut milk shake', 'S', 'sweet', [['Kiwi','c'],['Pea protein powder','p'],['Sunflower seeds','f'],['Coconut milk drink, unsweetened',200]], 1],
+    ['Oatcakes with peanut butter & banana', 'S', 'sweet', [['Oatcakes','c'],['Greek yoghurt, 0% fat','p'],['Peanut butter','f'],['Banana',80]], 2],
+
+    // === SNACKS: SAVOURY (real toppings, no loose protein powder!) ===
+    ['Oatcakes with cottage cheese & cherry tomatoes', 'S', 'savoury', [['Oatcakes','c'],['Cottage cheese','p'],['Pumpkin seeds','f'],['Cherry tomatoes',80]], 2],
+    ['Oatcakes with cheddar & cucumber', 'S', 'savoury', [['Oatcakes','c'],['Cheddar cheese','p'],['Cucumber',80],['Cherry tomatoes',60]], 2],
+    ['Oatcakes with chicken slices & cherry tomatoes', 'S', 'savoury', [['Oatcakes','c'],['Chicken breast slices (deli)','p'],['Pumpkin seeds','f'],['Cherry tomatoes',80]], 2],
+    ['Oatcakes with smoked salmon & cucumber', 'S', 'savoury', [['Oatcakes','c'],['Smoked salmon','p'],['Cucumber',80],['Rocket',40]], 1],
+    ['Sourdough toast with boiled egg & tomato', 'S', 'savoury', [['Sourdough bread','c'],['Egg','p'],['Tomato',80]], 2],
+    ['Sourdough toast with chicken slices & tomato', 'S', 'savoury', [['Sourdough bread','c'],['Chicken breast slices (deli)','p'],['Olive oil','f'],['Tomato',80]], 2],
+    ['Sourdough toast with cottage cheese & cucumber', 'S', 'savoury', [['Sourdough bread','c'],['Cottage cheese','p'],['Pumpkin seeds','f'],['Cucumber',80]], 2],
+    ['Sourdough toast with smoked salmon & cucumber', 'S', 'savoury', [['Sourdough bread','c'],['Smoked salmon','p'],['Olive oil','f'],['Cucumber',80]], 1],
+    ['Wholemeal toast with boiled egg & cherry tomatoes', 'S', 'savoury', [['Wholemeal bread','c'],['Egg','p'],['Cherry tomatoes',80]], 2],
+    ['Rice cakes with cottage cheese & cucumber', 'S', 'savoury', [['Rice cakes','c'],['Cottage cheese','p'],['Pumpkin seeds','f'],['Cucumber',80]], 2],
+    ['Rice cakes with chicken slices & peppers', 'S', 'savoury', [['Rice cakes','c'],['Chicken breast slices (deli)','p'],['Pumpkin seeds','f'],['Peppers, red',70]], 2],
+    ['Edamame, rice cakes & pumpkin seeds', 'S', 'savoury', [['Rice cakes','c'],['Edamame beans, shelled','p'],['Pumpkin seeds','f'],['Cucumber',70]], 1],
+    ['Wholemeal wrap with hummus & cucumber', 'S', 'savoury', [['Wholemeal wrap / tortilla','c'],['Chicken breast slices (deli)','p'],['Hummus','f'],['Cucumber',80]], 2],
+    ['Corn tortilla with chicken slices & peppers', 'S', 'savoury', [['Corn tortilla','c'],['Chicken breast slices (deli)','p'],['Pumpkin seeds','f'],['Peppers, red',70]], 0],
+    ['Corn tortilla with cheddar & tomato', 'S', 'savoury', [['Corn tortilla','c'],['Cheddar cheese','p'],['Tomato',80],['Cucumber',70]], 0],
+    ['Smoked tofu & sourdough snack', 'S', 'savoury', [['Sourdough bread','c'],['Smoked tofu','p'],['Cucumber',80],['Cherry tomatoes',60]], 0],
+    ['Smoked tofu & corn tortilla snack', 'S', 'savoury', [['Corn tortilla','c'],['Smoked tofu','p'],['Cucumber',80],['Cherry tomatoes',60]], 0],
+    ['Edamame & roasted pepper snack pot', 'S', 'savoury', [['Quinoa, raw','c'],['Edamame beans, shelled','p'],['Olive oil','f'],['Peppers, red',80],['Cucumber',70]], 0]
+  ];
+
+  // 6. Families & Helpers for Variety + Safety
+  function modLoadOf(items, X){
+    var load = 0, cnt = 0;
+    for (var i = 0; i < items.length; i++) {
+      var nm = items[i].name;
+      var t = gdTag(nm);
+      if (t && t.f === 'M') {
+        var cp = gdCap(nm, X) || t.cap || 50;
+        if (cp > 0) {
+          load += items[i].g / cp;
+          cnt++;
+        }
+      }
+    }
+    return { load: load, cnt: cnt };
+  }
+
+  function eggEqOf(items){
+    var eq = 0;
+    for (var i = 0; i < items.length; i++) {
+      var nm = items[i].name;
+      if (/^egg(, boiled)?$/i.test(nm)) eq += items[i].g / 60;
+      else if (/^egg white$/i.test(nm)) eq += items[i].g / 33;
+    }
+    return eq;
+  }
+
+  function hasTuna(items){
+    return items.some(function(x){ return /tuna/i.test(x.name); });
+  }
+
+  function hasFish(items){
+    return items.some(function(x){ return FISH_RX.test(x.name); });
+  }
+
+  function starchFamily(items){
+    for (var i = 0; i < items.length; i++) {
+      var nm = items[i].name.toLowerCase();
+      if (/sweet potato/.test(nm)) return 'sweet_potato';
+      if (/potato/.test(nm)) return 'potato';
+      if (/rice cake/.test(nm)) return 'rice_cakes';
+      if (/rice noodle/.test(nm)) return 'noodles';
+      if (/rice/.test(nm) && !/rice milk/.test(nm)) return 'rice';
+      if (/pasta|spaghetti/.test(nm)) return 'pasta';
+      if (/oatcake/.test(nm)) return 'oatcakes';
+      if (/porridge oats/.test(nm)) return 'oats';
+      if (/corn tortilla/.test(nm)) return 'corn_tortilla';
+      if (/wrap/.test(nm)) return 'wrap';
+      if (/bread|sourdough|chleb|rye/.test(nm)) return 'bread';
+      if (/quinoa/.test(nm)) return 'quinoa';
+      if (/buckwheat/.test(nm)) return 'buckwheat';
+      if (/millet/.test(nm)) return 'millet';
+    }
+    return '';
+  }
+
+  function protFamily(items){
+    for (var i = 0; i < items.length; i++) {
+      var nm = items[i].name.toLowerCase();
+      if (/chicken/.test(nm)) return 'chicken';
+      if (/turkey/.test(nm)) return 'turkey';
+      if (/beef|steak/.test(nm)) return 'beef';
+      if (/pork|bacon|rasher/.test(nm)) return 'pork';
+      if (/salmon/.test(nm)) return 'salmon';
+      if (/tuna/.test(nm)) return 'tuna';
+      if (/cod|haddock|hake|trout|sea bass|prawn/.test(nm)) return 'white_fish';
+      if (/^egg\b|egg white/.test(nm)) return 'egg';
+      if (/tofu|tempeh/.test(nm)) return 'tofu';
+      if (/lentil|chickpea|black bean|edamame/.test(nm)) return 'legume';
+      if (/skyr|greek yoghurt|quark|cottage cheese|halloumi|mozzarella|cheddar|soya yoghurt/.test(nm)) return 'dairy_prot';
+      if (/protein powder|whey/.test(nm)) return 'powder';
+    }
+    return '';
+  }
+
+  function solveDish(dish, tg, X, opts){
+    var spec = dish[3];
+    var highMeal = !!(opts && opts.highMeal);
+    var entries = [];
+    var tK = tg.protein * 4 + tg.carbs * 4 + tg.fat * 9;
+
+    for (var i = 0; i < spec.length; i++) {
+      var nm = spec[i][0], role = spec[i][1];
+      var f = fByName(nm);
+      if (!f) return null;
+      if (gdWhy(nm, X)) return null;
+      var bd = bounds(nm, X, highMeal);
+      if (bd[1] < bd[0]) return null;
+      var isVar = typeof role === 'string';
+      var g0 = isVar ? Math.round((bd[0] + bd[1]) / 2) : Math.min(bd[1], Math.max(bd[0], role));
+      if (!isVar) {
+        var isMilk = /milk/i.test(nm);
+        var sc = isMilk ? 1 : (tK < 280 ? 0.8 : (tK > 850 ? 1.15 : 1));
+        g0 = snapG(nm, role * sc, bd[0], bd[1]);
+        if (isMilk && g0 < 150) return null; // Never allow tiny milk in porridge/shakes!
+      }
+      entries.push({ f: f, nm: nm, role: role, isVar: isVar, mn: bd[0], mx: bd[1], g: g0 });
+    }
+
+    var lowf = isLowfActive(X);
+    if (lowf) {
+      var mods = entries.filter(function(e){ var t = gdTag(e.nm); return t && t.f === 'M'; });
+      if (mods.length > 2) return null;
+      if (mods.length === 2) {
+        var c0 = gdCap(mods[0].nm, X) || (gdTag(mods[0].nm).cap || 50);
+        var c1 = gdCap(mods[1].nm, X) || (gdTag(mods[1].nm).cap || 50);
+        var m0 = Math.floor((c0 * 0.55) / 5) * 5;
+        var m1 = Math.floor((c1 * 0.45) / 5) * 5;
+        if (m0 < mods[0].mn || m1 < mods[1].mn) return null;
+        mods[0].mx = Math.min(mods[0].mx, m0);
+        mods[1].mx = Math.min(mods[1].mx, m1);
+      }
+    }
+
+    var vars = entries.filter(function(e){ return e.isVar; });
+    if (!vars.length) return null;
+
+    function totals(){
+      var k = 0, p = 0, c = 0, fa = 0;
+      for (var j = 0; j < entries.length; j++) {
+        var e = entries[j], s = e.g / 100;
+        k += e.f.kcal * s; p += e.f.protein * s; c += e.f.carbs * s; fa += e.f.fat * s;
+      }
+      return { k: k, p: p, c: c, f: fa };
+    }
+    function loss(T){
+      var dk = (T.k - tK) / Math.max(tK, 120);
+      var dp = (T.p - tg.protein) / Math.max(tg.protein, 15);
+      var dc = (T.c - tg.carbs) / Math.max(tg.carbs, 15);
+      var df = (T.f - tg.fat) / Math.max(tg.fat, 8);
+      return dk * dk * 5.8 + dp * dp * 4.2 + dc * dc * 1.4 + df * df * 1.8;
+    }
+
+    for (var vi = 0; vi < vars.length; vi++) {
+      var v = vars[vi];
+      var guess = v.g;
+      if (v.role === 'p' && v.f.protein > 1) guess = (tg.protein * 0.8) / (v.f.protein / 100);
+      else if (v.role === 'c' && v.f.carbs > 1) guess = (tg.carbs * 0.8) / (v.f.carbs / 100);
+      else if (v.role === 'f' && v.f.fat > 1) guess = (tg.fat * 0.5) / (v.f.fat / 100);
+      v.g = snapG(v.nm, guess, v.mn, v.mx);
+    }
+
+    for (var iter = 0; iter < 10; iter++) {
+      for (var vi2 = 0; vi2 < vars.length; vi2++) {
+        var e = vars[vi2];
+        var step = /^egg(, boiled)?$/i.test(e.nm) ? 60 : 5;
+        var bestG = e.g, bestL = loss(totals());
+        var lo = e.mn, hi = e.mx;
+        var coarseStep = Math.max(step, Math.round((hi - lo) / 24 / step) * step);
+        for (var g = lo; g <= hi; g += coarseStep) {
+          e.g = g;
+          var L = loss(totals());
+          if (L < bestL) { bestL = L; bestG = g; }
+        }
+        var fLo = Math.max(lo, bestG - coarseStep), fHi = Math.min(hi, bestG + coarseStep);
+        for (var g2 = fLo; g2 <= fHi; g2 += step) {
+          e.g = g2;
+          var L2 = loss(totals());
+          if (L2 < bestL) { bestL = L2; bestG = g2; }
+        }
+        e.g = bestG;
+      }
+    }
+
+    var keptEntries = entries.filter(function(e){ return e.g > 0; });
+    if (keptEntries.length < 2) return null;
+    var items = keptEntries.map(function(e){ return calc(e.f, e.g); });
+    var ml = modLoadOf(items, X);
+    if (lowf && (ml.cnt > 2 || ml.load > 1.08)) return null;
+
+    if (X.c === 'ibs' || isBoth(X)) {
+      var cnt = gdCnt(items);
+      var b = (opts && opts.base) || { fr: 0, cf: 0 };
+      if (cnt.fr + b.fr > 3 || cnt.cf + b.cf > 3) return null;
+    }
+
+    if (opts && opts.maxEggEq != null) {
+      if (eggEqOf(items) > opts.maxEggEq + 0.05) return null;
+    }
+    if (opts && opts.noTuna && hasTuna(items)) return null;
+
+    var T = sumItems(items);
+    var maxErr = (opts && opts.maxErr != null) ? opts.maxErr : ((opts && opts.relax) ? 0.35 : 0.18);
+    if (tK > 0 && Math.abs(T.kcal - tK) / tK > maxErr) return null;
+    if (T.kcal < ((opts && opts.minKcal) || 120)) return null;
+
+    return {
+      id: dish[0],
+      n: dish[0],
+      style: dish[2],
+      tier: dish[4] != null ? dish[4] : 1,
+      items: items,
+      tot: T,
+      err: loss(totals()),
+      vars: keptEntries.map(function(e, idx){ return { idx: idx, isVar: e.isVar, role: e.role, mn: Math.max(e.mn, 5), mx: e.mx }; })
+    };
+  }
+
+  // 7. Favourites Matching
+  function favMatchers(X){
+    var list = (X && X.I && X.I.fav) || [];
+    var out = [];
+    list.forEach(function(term){
+      var t = String(term || '').toLowerCase().trim();
+      if (!t) return;
+      var st = typeof fstem === 'function' ? fstem(t) : t;
+      var names = {};
+      FOODS.forEach(function(f){
+        var low = f.name.toLowerCase();
+        if (low === t || low.indexOf(st) >= 0) {
+          if (!gdWhy(f.name, X)) names[f.name] = 1;
+        }
+      });
+      if (Object.keys(names).length) out.push({ term: t, names: names });
+    });
+    return out;
+  }
+
+  // 8. Candidate Generation for One Slot (with starch/protein/fish variety, everyday preference, IBS fibre sweet spot)
+  function slotCandidates(sl, tg, X, opts){
+    opts = opts || {};
+    var rnd = opts.rnd || Math.random;
+    var skipN = opts.skip || [];
+    var usedProts = opts.usedProts || {};
+    var usedStarches = opts.usedStarches || {};
+    var fishMeals = opts.fishMeals || 0;
+    var favs = opts.favs || favMatchers(X);
+    var favUsed = opts.favUsed || {};
+    var ibsFibGoal = opts.ibsFibGoal || 0; // per-meal fibre goal for IBS (20-30g/day scaled)
+    var dayFib = opts.dayFib || 0;
+    var out = [];
+
+    for (var i = 0; i < DISHES.length; i++) {
+      var d = DISHES[i];
+      if (d[1].indexOf(sl) < 0) continue;
+      if (skipN.indexOf(d[0]) >= 0) continue;
+      var solved = solveDish(d, tg, X, opts);
+      if (!solved) continue;
+
+      var sf = starchFamily(solved.items);
+      var pf = protFamily(solved.items);
+      var isFish = hasFish(solved.items);
+
+      var sc = -solved.err * 12;
+
+      // Everyday Irish supermarket preference (tier 2 = +4, tier 1 = +1.5, tier 0 = -3.5, tier -1 = -7.5)
+      if (solved.tier === 2) sc += 4.2;
+      else if (solved.tier === 1) sc += 1.5;
+      else if (solved.tier === 0) sc -= 3.5;
+      else if (solved.tier < 0) sc -= 7.5;
+
+      // Starch variety across the day (strongly avoid repeating same starch!)
+      if (sf && usedStarches[sf]) {
+        sc -= usedStarches[sf] >= 2 ? 18.0 : 11.5;
+      }
+
+      // Protein variety across the day
+      if (pf && usedProts[pf]) {
+        sc -= usedProts[pf] >= 2 ? 14.0 : 7.5;
+      }
+
+      // Limit fish to 1 main meal per day (unless meat is avoided / relax)
+      if (isFish && fishMeals >= 1 && !opts.relax) {
+        sc -= 14.0;
+      }
+
+      // Fibre targeting:
+      // - IBS / both: aim for 20-30g/day sweet spot (scaled to kcal), penalise excessive fibre (>32g/day)
+      // - PCOS only: favour healthy high fibre (25-40g/day) + wholegrains + lower-GI
+      var fib = solved.tot.fibre || 0;
+      if (X.c === 'ibs' || isBoth(X)) {
+        if (ibsFibGoal > 0) {
+          var mealFibT = ibsFibGoal * (opts.frac || 0.25);
+          if (dayFib + fib > 32) sc -= (dayFib + fib - 32) * 0.7;
+          else sc -= Math.abs(fib - mealFibT) * 0.35;
+          if (dayFib < 14 && fib >= 5) sc += 1.2;
+        }
+      } else if (X.c === 'pmos') {
+        sc += Math.min(11, fib) * 0.35;
+      }
+
+      if (X.c === 'pmos') {
+        solved.items.forEach(function(x){
+          var t = gdTag(x.name);
+          if (t && t.wg) sc += 0.8;
+          if (X.I && X.I.lgi && t && t.gi === 'L') sc += 0.7;
+        });
+      }
+      if (isLowfActive(X)) {
+        var ml = modLoadOf(solved.items, X);
+        if (ml.cnt >= 2) sc -= 3.0;
+        else if (ml.cnt === 1) sc -= 0.4;
+      }
+
+      // Favourites: strong bonus ONCE per day, NO bonus (slight penalty) on repeat
+      var hitFav = [];
+      for (var fi = 0; fi < favs.length; fi++) {
+        var fm = favs[fi];
+        if (solved.items.some(function(x){ return fm.names[x.name]; })) {
+          hitFav.push(fm.term);
+          if (!favUsed[fm.term]) sc += 20.0;
+          else sc -= 3.5;
+        }
+      }
+
+      sc += rnd() * 3.5;
+      solved.sc = sc;
+      solved.sf = sf;
+      solved.pf = pf;
+      solved.isFish = isFish;
+      solved.hitFav = hitFav;
+      out.push(solved);
+    }
+
+    if (!out.length && !opts.relax) {
+      var o2 = Object.assign({}, opts, { relax: true });
+      return slotCandidates(sl, tg, X, o2);
+    }
+
+    out.sort(function(a, b){ return b.sc - a.sc; });
+    return out;
+  }
+
+  // 9. Day-Level Macro Polish + Coherent Shortfall Closer
+  function dayTotOf(mp){
+    var k = 0, p = 0, c = 0, fa = 0;
+    for (var i = 0; i < mp.length; i++) {
+      var it = mp[i].items;
+      for (var j = 0; j < it.length; j++) {
+        k += it[j].kcal; p += it[j].protein; c += it[j].carbs; fa += it[j].fat;
+      }
+    }
+    return { k: k, p: p, c: c, f: fa };
+  }
+
+  function polishDay(mp, R, X, metaList){
+    var tK = R.kcal, tP = R.protein, tC = R.carbs, tF = R.fat;
+    var lowf = isLowfActive(X);
+
+    function dayLoss(T){
+      var dk = (T.k - tK) / Math.max(tK, 400);
+      var dp = (T.p - tP) / Math.max(tP, 40);
+      var dc = (T.c - tC) / Math.max(tC, 40);
+      var df = (T.f - tF) / Math.max(tF, 20);
+      return dk * dk * 16 + dp * dp * 9 + dc * dc * 2.5 + df * df * 3.0;
+    }
+
+    for (var pass = 0; pass < 6; pass++) {
+      var improved = false;
+      for (var mi = 0; mi < mp.length; mi++) {
+        var m = mp[mi], meta = metaList[mi];
+        if (!meta) continue;
+        var mKT = m.kT || (tK / mp.length);
+        for (var vi = 0; vi < meta.length; vi++) {
+          var v = meta[vi];
+          if (!v.isVar) continue;
+          var x = m.items[v.idx];
+          if (!x) continue;
+          var f = fByName(x.name);
+          if (!f) continue;
+          var step = /^egg(, boiled)?$/i.test(x.name) ? 60 : 5;
+          var curG = x.g;
+          var baseL = dayLoss(dayTotOf(mp));
+          var bestG = curG, bestL = baseL;
+
+          for (var dir = -1; dir <= 1; dir += 2) {
+            for (var mult = 1; mult <= 10; mult++) {
+              var ng = curG + dir * step * mult;
+              if (ng < v.mn || ng > v.mx) break;
+              var nx = calc(f, ng);
+              var old = m.items[v.idx];
+              m.items[v.idx] = nx;
+              var mk = sumItems(m.items).kcal;
+              var maxDrift = mp.length === 2 ? 0.32 : 0.25;
+              var ok = mk >= 120 && Math.abs(mk - mKT) / Math.max(mKT, 120) <= maxDrift;
+              if (ok && lowf) {
+                var ml = modLoadOf(m.items, X);
+                if (ml.load > 1.08) ok = false;
+              }
+              if (ok) {
+                var L = dayLoss(dayTotOf(mp));
+                if (L < bestL - 1e-6) { bestL = L; bestG = ng; }
+              }
+              m.items[v.idx] = old;
+            }
+          }
+          if (bestG !== curG) {
+            m.items[v.idx] = calc(f, bestG);
+            improved = true;
+          }
+        }
+      }
+      if (!improved) break;
+    }
+  }
+
+  // Coherent side adder when high-calorie or strict-avoid plans still fall >3% short on kcal or >7% short on protein
+  function closeShortfall(mp, R, X){
+    var lowf = isLowfActive(X);
+    var tK = R.kcal, tP = R.protein;
+
+    function canAddToMeal(m, nm, g){
+      if (gdWhy(nm, X)) return false;
+      var f = fByName(nm);
+      if (!f) return false;
+      if (m.items.some(function(x){ return x.name === nm; })) return false;
+      // Don't add a second bread to a meal that already has bread
+      if (/bread|sourdough|chleb|wrap|tortilla/i.test(nm) && m.items.some(function(x){ return /bread|sourdough|chleb|wrap|tortilla/i.test(x.name); })) return false;
+      // Style coherence: no fruit/sweet yoghurt on meat/fish meals
+      var isSweetItem = /banana|strawberr|blueberr|raspberr|kiwi|yoghurt|skyr|quark|cottage cheese|peanut butter|walnut|almond/i.test(nm);
+      var isSavMeal = m.items.some(function(x){ return MEAT_RX.test(x.name) || FISH_RX.test(x.name) || /spinach|tomato|pepper|cucumber|courgette|broccoli|green beans|pak choi|parsnip|tofu|tempeh|cheddar|feta|halloumi|mozzarella|^egg\b|egg white|olive oil|sesame oil|butter(?!.*peanut|.*almond|.*cashew)/i.test(x.name); });
+      if (isSweetItem && isSavMeal) return false;
+      var bd = bounds(nm, X, true);
+      if (g < bd[0] || g > bd[1]) return false;
+      var testItems = m.items.concat([calc(f, g)]);
+      if (lowf) {
+        var ml = modLoadOf(testItems, X);
+        if (ml.cnt > 2 || ml.load > 1.08) return false;
+      }
+      if (X.c === 'ibs' || isBoth(X)) {
+        var allItems = mp.reduce(function(a, mm){ return a.concat(mm === m ? testItems : mm.items); }, []);
+        var cnt = gdCnt(allItems);
+        if (cnt.fr > 3 || cnt.cf > 3) return false;
+      }
+      return true;
+    }
+
+    // Pass 1: Protein shortfall (>7% under) -> add a coherent protein side (yoghurt/skyr/cottage cheese on sweet/snack, or extra clean protein)
+    var T = dayTotOf(mp);
+    if ((tP - T.p) / Math.max(tP, 1) > 0.07) {
+      var protSides = [
+        ['Greek yoghurt, 0% fat', 200],
+        ['Skyr, plain', 200],
+        ['Cottage cheese', 180],
+        ['Quark', 180],
+        ['Soya yoghurt, plain', 200]
+      ];
+      for (var ps = 0; ps < protSides.length; ps++) {
+        T = dayTotOf(mp);
+        if ((tP - T.p) / Math.max(tP, 1) <= 0.05) break;
+        var pnm = protSides[ps][0], pg = protSides[ps][1];
+        for (var mi = 0; mi < mp.length; mi++) {
+          var m = mp[mi];
+          if (m.slot !== 'B' && m.slot !== 'S') continue;
+          if (!canAddToMeal(m, pnm, pg)) continue;
+          var pf = fByName(pnm);
+          var addK = pf.kcal * pg / 100;
+          if (T.k + addK <= tK * 1.045) {
+            m.items.push(calc(pf, pg));
+            break;
+          }
+        }
+      }
+    }
+
+    // Pass 2: Calorie shortfall (>3.5% under) -> add coherent side (bread roll on savoury main, olive oil drizzle, or nuts/banana on sweet meal/snack)
+    for (var step = 0; step < 3; step++) {
+      T = dayTotOf(mp);
+      var kShort = tK - T.k;
+      if (kShort / Math.max(tK, 1) <= 0.035) break;
+      var added = false;
+
+      // Try savoury side (sourdough / wholemeal bread or olive oil) on dinner/lunch
+      var savSides = [
+        ['Sourdough bread', Math.min(110, Math.max(50, Math.round((kShort / 2.7) / 5) * 5))],
+        ['Wholemeal bread', Math.min(110, Math.max(50, Math.round((kShort / 2.4) / 5) * 5))],
+        ['Olive oil', Math.min(15, Math.max(5, Math.round((kShort / 9.0) / 5) * 5))],
+        ['Rapeseed oil', Math.min(15, Math.max(5, Math.round((kShort / 9.0) / 5) * 5))]
+      ];
+      for (var si = 0; si < savSides.length && !added; si++) {
+        var snm = savSides[si][0], sg = savSides[si][1];
+        for (var mi2 = mp.length - 1; mi2 >= 0; mi2--) {
+          var m2 = mp[mi2];
+          if (m2.slot !== 'L' && m2.slot !== 'D') continue;
+          if (!canAddToMeal(m2, snm, sg)) continue;
+          var sf2 = fByName(snm);
+          if (T.k + sf2.kcal * sg / 100 <= tK * 1.035) {
+            m2.items.push(calc(sf2, sg));
+            added = true;
+            break;
+          }
+        }
+      }
+      if (added) continue;
+
+      // Try sweet/snack side (walnuts, pumpkin seeds, banana, oatcakes)
+      var swSides = [
+        ['Walnuts', 25],
+        ['Pumpkin seeds', 25],
+        ['Sunflower seeds', 25],
+        ['Banana', 110],
+        ['Oatcakes', 40]
+      ];
+      for (var swi = 0; swi < swSides.length && !added; swi++) {
+        var wnm = swSides[swi][0], wg = swSides[swi][1];
+        for (var mi3 = 0; mi3 < mp.length; mi3++) {
+          var m3 = mp[mi3];
+          if (m3.slot !== 'B' && m3.slot !== 'S') continue;
+          if (!canAddToMeal(m3, wnm, wg)) continue;
+          var wf = fByName(wnm);
+          if (T.k + wf.kcal * wg / 100 <= tK * 1.035) {
+            m3.items.push(calc(wf, wg));
+            added = true;
+            break;
+          }
+        }
+      }
+      if (!added) break;
+    }
+  }
+
+  // 10. Balanced Meal Splits & Unique Meal Labels
+  var BAL_SPLIT = {
+    2: [['B', 'Breakfast', 0.45], ['D', 'Dinner', 0.55]],
+    3: [['B', 'Breakfast', 0.28], ['L', 'Lunch', 0.36], ['D', 'Dinner', 0.36]],
+    4: [['B', 'Breakfast', 0.25], ['L', 'Lunch', 0.30], ['D', 'Dinner', 0.30], ['S', 'Snack', 0.15]],
+    5: [['B', 'Breakfast', 0.22], ['S', 'Morning snack', 0.12], ['L', 'Lunch', 0.28], ['S', 'Afternoon snack', 0.12], ['D', 'Dinner', 0.26]],
+    6: [['B', 'Breakfast', 0.20], ['S', 'Morning snack', 0.10], ['L', 'Lunch', 0.24], ['S', 'Afternoon snack', 0.11], ['D', 'Dinner', 0.24], ['S', 'Evening snack', 0.11]]
+  };
+
+  function labelMeals(mp){
+    var snacks = mp.filter(function(m){ return m.slot === 'S'; }).length;
+    var snNames = snacks === 1 ? ['Snack'] : snacks === 2 ? ['Morning snack', 'Afternoon snack'] : ['Morning snack', 'Afternoon snack', 'Evening snack'];
+    var si = 0;
+    mp.forEach(function(m){
+      if (m.slot === 'B') m.name = 'Breakfast';
+      else if (m.slot === 'L') m.name = 'Lunch';
+      else if (m.slot === 'D') m.name = 'Dinner';
+      else if (m.slot === 'S') m.name = snNames[si++] || ('Snack ' + si);
+    });
+  }
+  gdLabels = labelMeals;
+
+  // 11. Safe Style-Matched Fallback Builder (every porridge/shake gets >=180ml milk; never mixes fruit+meat)
+  function fallbackMeal(sl, tg, X, skipNames){
+    skipNames = skipNames || [];
+    var sweetProt = ['Greek yoghurt, 0% fat','Skyr, plain','Quark','Cottage cheese','Soya yoghurt, plain','Pea protein powder','Vegan protein powder','Whey protein powder'];
+    var savProt = ['Chicken breast, raw','Turkey breast, raw','Cod, raw','Haddock, raw','Salmon fillet, raw','Tofu, firm','Egg','Edamame beans, shelled','Lentils, red, dry','Chickpeas, canned (drained)','Chicken breast slices (deli)','Smoked tofu','Tempeh'];
+    var sweetCarb = ['Porridge oats','Sourdough bread','Wholemeal bread','Oatcakes','Buckwheat groats (kasza gryczana), dry','Millet (kasza jaglana), dry','Quinoa, raw'];
+    var savCarb = ['Potatoes, raw','Basmati rice, raw','Brown rice, raw','Sourdough bread','Wholemeal bread','Wholewheat pasta, dry','Rice noodles, dry','Quinoa, raw','Sweet potato, raw','Corn tortilla','Oatcakes'];
+    var sweetFat = ['Walnuts','Almonds','Pumpkin seeds','Sunflower seeds','Peanut butter','Chia seeds'];
+    var savFat = ['Olive oil','Rapeseed oil','Butter','Sesame oil','Pumpkin seeds','Avocado'];
+    var sweetVeg = ['Blueberries','Strawberries','Raspberries','Kiwi'];
+    var savVeg = ['Cucumber','Cherry tomatoes','Carrots, raw','Peppers, red','Green beans','Courgette','Spinach, raw'];
+    var milks = ['Milk, lactose-free semi-skimmed','Almond milk, unsweetened','Rice milk','Coconut milk drink, unsweetened','Milk, semi-skimmed'];
+
+    function pickList(arr, offset){
+      var ok = arr.filter(function(nm){ return fByName(nm) && !gdWhy(nm, X); });
+      if (!ok.length) return null;
+      return ok[offset % ok.length];
+    }
+
+    for (var tryIdx = 0; tryIdx < 10; tryIdx++) {
+      var useSweet = (sl === 'B' || sl === 'S') && (tryIdx % 2 === 0);
+      var p = pickList(useSweet ? sweetProt : savProt, tryIdx);
+      if (!p) { useSweet = !useSweet; p = pickList(useSweet ? sweetProt : savProt, tryIdx); }
+      var c = pickList(useSweet ? sweetCarb : savCarb, tryIdx);
+      var fa = pickList(useSweet ? sweetFat : savFat, tryIdx);
+      var v = pickList(useSweet ? sweetVeg : savVeg, tryIdx);
+      var spec = [];
+      if (c) spec.push([c, 'c']);
+      if (p && p !== c) spec.push([p, 'p']);
+      if (fa && fa !== p && fa !== c) spec.push([fa, 'f']);
+      // Always include 200ml milk if protein powder or oats/porridge is used!
+      if (useSweet && (/protein powder|whey/i.test(p || '') || /oats|buckwheat|millet/i.test(c || ''))) {
+        var mlk = pickList(milks, tryIdx);
+        if (mlk) spec.push([mlk, 200]);
+        else if (/protein powder|whey/i.test(p || '')) continue; // Never dry protein powder without milk!
+      }
+      if (v && v !== c && v !== p && v !== fa) spec.push([v, 75]);
+      if (spec.length < 2) continue;
+      var title = makeTitle(spec.map(function(s){ return { name: s[0], kcal: 100 }; }));
+      if (skipNames.indexOf(title) >= 0 && tryIdx < 7) continue;
+      var solved = solveDish([title, sl, useSweet ? 'sweet' : 'savoury', spec, 0], tg, X, { relax: true, maxErr: 0.75, minKcal: 120, highMeal: true });
+      if (solved) {
+        solved.n = makeTitle(solved.items);
+        if (skipNames.indexOf(solved.n) >= 0 && tryIdx < 7) continue;
+        return solved;
+      }
+    }
+    return null;
+  }
+
+  // 12. Replace gdGen, gdMeal, gdAlts cleanly
+  function effectiveMealCount(reqMeals, kcal){
+    var m = Math.max(2, Math.min(6, Number(reqMeals) || 4));
+    while (m > 3 && kcal / m < 310) m--;
+    if (m === 3 && kcal < 850) m = 2;
+    if (m === 2 && kcal > 2200) m = kcal > 3300 ? 4 : 3;
+    return m;
+  }
+
+  gdGen = function(c, seed){
+    var X = gdCtx(c);
+    var I = X.I;
+    var R0 = gdRes(c);
+    var R = Object.assign({}, R0);
+    var reqM = Math.max(2, Math.min(6, Number(I.meals) || 4));
+    var effM = effectiveMealCount(reqM, R.kcal);
+    var warns = [];
+    if (R.warn) warns.push(R.warn);
+    if (effM < reqM) {
+      warns.push('Using ' + effM + ' meals at this calorie level so portions and protein stay realistic (you asked for ' + reqM + ').');
+    } else if (effM > reqM) {
+      warns.push('Using ' + effM + ' meals at ' + Math.round(R.kcal) + ' kcal so portions stay realistic and hit your targets (you asked for ' + reqM + ').');
+    }
+    var highMeal = (effM <= 3 && R.kcal > 2600) || (R.kcal / effM > 950);
+    var ibsFibGoal = Math.min(30, Math.max(20, Math.round((R.kcal / 1000) * 12.5)));
+
+    var sp = BAL_SPLIT[effM] || BAL_SPLIT[4];
+    var favs = favMatchers(X);
+    var s0 = (Number(seed) || 1);
+
+    var bestPlan = null, bestScore = -1e9;
+    for (var attempt = 0; attempt < 5; attempt++) {
+      var rnd = typeof rng === 'function' ? rng((s0 + attempt * 37) * 7 + 3) : Math.random;
+      var mp = [], metaList = [], usedNames = [], usedProts = {}, usedStarches = {}, favUsed = {};
+      var baseCnt = { fr: 0, cf: 0 };
+      var dayEggEq = 0, tunaUsed = false, fishMeals = 0, dayFib = 0;
+      var ok = true;
+
+      for (var i = 0; i < sp.length; i++) {
+        var sl = sp[i][0], label = sp[i][1], frac = sp[i][2];
+        var tg = { protein: R.protein * frac, carbs: R.carbs * frac, fat: R.fat * frac };
+        var mealKT = Math.round(R.kcal * frac);
+        var opts = {
+          rnd: rnd,
+          skip: usedNames,
+          usedProts: usedProts,
+          usedStarches: usedStarches,
+          fishMeals: fishMeals,
+          base: baseCnt,
+          favs: favs,
+          favUsed: favUsed,
+          maxEggEq: Math.max(0, 6.0 - dayEggEq),
+          noTuna: tunaUsed,
+          ibsFibGoal: ibsFibGoal,
+          dayFib: dayFib,
+          frac: frac,
+          highMeal: highMeal,
+          minKcal: sl === 'S' ? 120 : 220
+        };
+        var cands = slotCandidates(sl, tg, X, opts);
+        if (!cands.length) {
+          opts.maxEggEq = Math.max(0, 6.0 - dayEggEq);
+          opts.relax = true;
+          opts.maxErr = 0.45;
+          cands = slotCandidates(sl, tg, X, opts);
+        }
+        var pick = cands[0] || fallbackMeal(sl, tg, X, usedNames);
+        if (!pick) { ok = false; break; }
+
+        if (cands.length >= 2 && (!cands[0].hitFav || !cands[0].hitFav.some(function(t){ return !favUsed[t]; }))) {
+          if (cands[0].sc - cands[1].sc < 2.2 && rnd() < 0.4) pick = cands[1];
+        }
+
+        usedNames.push(pick.n);
+        if (pick.pf) usedProts[pick.pf] = (usedProts[pick.pf] || 0) + 1;
+        if (pick.sf) usedStarches[pick.sf] = (usedStarches[pick.sf] || 0) + 1;
+        if (pick.isFish) fishMeals++;
+        (pick.hitFav || []).forEach(function(t){ favUsed[t] = 1; });
+        var mc = gdCnt(pick.items);
+        baseCnt.fr += mc.fr; baseCnt.cf += mc.cf;
+        dayEggEq += eggEqOf(pick.items);
+        if (hasTuna(pick.items)) tunaUsed = true;
+        dayFib += (pick.tot && pick.tot.fibre) || 0;
+
+        mp.push({
+          no: i + 1,
+          name: label,
+          type: sl === 'S' ? 'snack' : 'meal',
+          slot: sl,
+          alt: pick.n,
+          items: pick.items,
+          kT: mealKT
+        });
+        metaList.push(pick.vars || null);
+      }
+
+      if (!ok || mp.length !== sp.length) continue;
+
+      polishDay(mp, R, X, metaList);
+      closeShortfall(mp, R, X);
+      labelMeals(mp);
+
+      var tot = sumItems(mp.reduce(function(a, m){ return a.concat(m.items); }, []));
+      var kErr = Math.abs(tot.kcal - R.kcal) / Math.max(R.kcal, 1);
+      var pErr = Math.abs(tot.protein - R.protein) / Math.max(R.protein, 1);
+      var cErr = Math.abs(tot.carbs - R.carbs) / Math.max(R.carbs, 1);
+      var fErr = Math.abs(tot.fat - R.fat) / Math.max(R.fat, 1);
+      var favHits = Object.keys(favUsed).length;
+      var fibPen = (X.c === 'ibs' || isBoth(X))
+        ? (tot.fibre < 20 ? (20 - tot.fibre) * 0.5 : (tot.fibre > 32 ? (tot.fibre - 32) * 0.35 : 0))
+        : (tot.fibre < 25 ? (25 - tot.fibre) * 0.35 : 0);
+      var sc = -kErr * 55 - pErr * 34 - cErr * 10 - fErr * 12 + favHits * 6 - fibPen;
+      if (sc > bestScore) {
+        bestScore = sc;
+        bestPlan = { mp: mp, tot: tot };
+      }
+      if (kErr <= 0.025 && pErr <= 0.06 && cErr <= 0.12 && fErr <= 0.12 && (favHits >= Math.min(favs.length, 2)) && fibPen === 0) break;
+    }
+
+    if (!bestPlan) {
+      warns.push('Your exclusions leave very few matching foods — try removing one or two exclusions for better variety.');
+      bestPlan = { mp: [], tot: { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 } };
+    } else {
+      // Mandatory explicit shortfall warnings (zero silent shortfalls!)
+      var ft = bestPlan.tot;
+      var kDiff = (ft.kcal - R.kcal) / Math.max(R.kcal, 1);
+      if (Math.abs(kDiff) > 0.05) {
+        var sign = kDiff > 0 ? '+' : '';
+        warns.push('Calories land at ' + Math.round(ft.kcal) + ' kcal vs your ' + Math.round(R.kcal) + ' kcal target (' + sign + Math.round(kDiff * 100) + '%) due to your current exclusions and sensible portion caps.');
+      }
+      var pShort = (R.protein - ft.protein) / Math.max(R.protein, 1);
+      if (pShort > 0.10) {
+        warns.push('Protein lands at ' + Math.round(ft.protein) + ' g vs your ' + Math.round(R.protein) + ' g target (-' + Math.round(pShort * 100) + '%) — consider relaxing an exclusion or adding a meal.');
+      }
+    }
+
+    if (warns.length) R.warn = warns.join(' ');
+    return {
+      res: R,
+      mp: bestPlan.mp,
+      c: c,
+      seed: s0,
+      name: '',
+      id: null,
+      frac: sp.map(function(s){ return s[2]; })
+    };
+  };
+
+  gdMeal = function(sl, tg, X, opts){
+    var L = slotCandidates(sl, tg, X, opts || {});
+    return L.map(function(o){
+      return { n: o.n, items: o.items, sc: o.sc, hit: o.hitFav || [] };
+    });
+  };
+
+  gdAlts = function(D, mi){
+    if (!D || !D.mp || !D.mp[mi]) return [];
+    var X = gdCtx(D.c);
+    var m = D.mp[mi];
+    var fr = (D.frac && D.frac[mi]) || (1 / D.mp.length);
+    var tg = { protein: D.res.protein * fr, carbs: D.res.carbs * fr, fat: D.res.fat * fr };
+    var skip = [m.alt || ''];
+    if (typeof obHas === 'function' && obHas(m)) skip.push(m.oth.alt || '');
+    var usedStarches = {}, usedProts = {}, otherEgg = 0, otherTuna = false, otherFish = 0;
+    D.mp.forEach(function(om, idx){
+      if (idx === mi) return;
+      if (om.alt) skip.push(om.alt);
+      var it = (typeof gdA === 'function' ? gdA(om) : om.items) || [];
+      otherEgg += eggEqOf(it);
+      if (hasTuna(it)) otherTuna = true;
+      if (hasFish(it)) otherFish++;
+      var sf = starchFamily(it); if (sf) usedStarches[sf] = (usedStarches[sf] || 0) + 1;
+      var pf = protFamily(it); if (pf) usedProts[pf] = (usedProts[pf] || 0) + 1;
+    });
+    var L = slotCandidates(m.slot || 'L', tg, X, {
+      base: typeof gdBase === 'function' ? gdBase(D.mp, mi) : { fr: 0, cf: 0 },
+      skip: skip,
+      usedStarches: usedStarches,
+      usedProts: usedProts,
+      fishMeals: otherFish,
+      maxEggEq: Math.max(0, 6.0 - otherEgg),
+      noTuna: otherTuna,
+      highMeal: (D.mp.length <= 3 && D.res.kcal > 2600) || (D.res.kcal / D.mp.length > 950),
+      minKcal: m.slot === 'S' ? 120 : 200
+    });
+    if (!L.length) {
+      L = slotCandidates(m.slot || 'L', tg, X, {
+        base: typeof gdBase === 'function' ? gdBase(D.mp, mi) : { fr: 0, cf: 0 },
+        skip: skip,
+        maxEggEq: Math.max(0, 6.0 - otherEgg),
+        noTuna: otherTuna,
+        relax: true,
+        maxErr: 0.45,
+        minKcal: 120
+      });
+    }
+    return L.map(function(o){
+      return { n: o.n, items: o.items, sc: o.sc, hit: o.hitFav || [] };
+    });
+  };
+
+  // 13. UI Display Polish: clean English names + show FODMAP tags in combined IBS+PCOS (both) mode!
+  if (typeof gdMealsHtml === 'function') {
+    var _gdMealsHtml0 = gdMealsHtml;
+    gdMealsHtml = function(D, mode){
+      var h = _gdMealsHtml0.apply(this, arguments);
+      // In combined IBS+PCOS mode (GM.mode==='both'), also show FODMAP tags on PCOS/PMOS view
+      if (D && D.c === 'pmos' && typeof GM !== 'undefined' && GM && GM.mode === 'both' && typeof gdFTag === 'function') {
+        D.mp.forEach(function(m){
+          var it = (typeof gdA === 'function' ? gdA(m) : m.items) || [];
+          it.forEach(function(x){
+            var tag = gdFTag(x.name);
+            var safe = typeof esc === 'function' ? esc(x.name) : x.name;
+            var needle = '<span class="gdn">' + safe + '<small class="mu">';
+            var pos = h.indexOf(needle);
+            if (pos >= 0) {
+              var endSmall = h.indexOf('</small>', pos + needle.length);
+              if (endSmall > pos && h.slice(pos, endSmall).indexOf('gdtag') < 0 || (endSmall > pos && h.slice(pos, endSmall).indexOf('FODMAP') < 0)) {
+                h = h.slice(0, endSmall) + ' · ' + tag + h.slice(endSmall);
+              }
+            }
+          });
+        });
+      }
+      if (typeof LANG === 'undefined' || LANG !== 'pl') {
+        Object.keys(EN_MAP).forEach(function(k){
+          if (h.indexOf(k) >= 0) h = h.split(k).join(EN_MAP[k]);
+        });
+      }
+      return h;
+    };
+  }
+
+  window.ATF_GUT_FIX_V1 = { version: 3, dishes: DISHES.length, cleanEn: cleanEn, matchesGroupTerm: matchesGroupTerm };
+})();
+
+</script>
+<!-- ATF-GUT-FIX-V1-END -->
+<!-- ATF-THEME-FIX-V1-START -->
+<style id="atf-theme-fix-v1">
+/* ===== ATF theme fix · inner screens use the home screen colours of the active theme ===== */
+@media screen {
+  /* inner page background = home background (dark presets are pure black, like the home screen) */
+  html[data-theme="purple"] body:not(.v178-home):not(.hasbg),
+  html[data-theme="red"] body:not(.v178-home):not(.hasbg),
+  html[data-theme="orange"] body:not(.v178-home):not(.hasbg),
+  html[data-theme="blue"] body:not(.v178-home):not(.hasbg) {
+    background:#000000 !important; background-color:#000000 !important; background-image:none !important;
+  }
+  html[data-theme="purple"]:has(body:not(.v178-home)),
+  html[data-theme="red"]:has(body:not(.v178-home)),
+  html[data-theme="orange"]:has(body:not(.v178-home)),
+  html[data-theme="blue"]:has(body:not(.v178-home)) {
+    background:#000000 !important; background-color:#000000 !important;
+  }
+  html[data-theme="bw"]:has(body) { background:#FFFFFF !important; background-color:#FFFFFF !important; }
+  html[data-theme="custom"]:has(body) { background:var(--c-bg) !important; background-color:var(--c-bg) !important; }
+
+  /* card surfaces + borders = home cards */
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="purple"] body #hmenu .mpanel {
+    background:linear-gradient(160deg,#08060D 0%,#06050A 55%,#040307 100%) !important;
+    border-color:rgba(200,85,255,.46) !important;
+  }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="red"] body #hmenu .mpanel {
+    background:linear-gradient(160deg,#0C0506 0%,#080405 55%,#040202 100%) !important;
+    border-color:rgba(255,42,60,.50) !important;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="orange"] body #hmenu .mpanel {
+    background:linear-gradient(160deg,#0C0704 0%,#080503 55%,#040201 100%) !important;
+    border-color:rgba(234,88,12,.50) !important;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="blue"] body #hmenu .mpanel {
+    background:linear-gradient(160deg,#04070D 0%,#03050A 55%,#020306 100%) !important;
+    border-color:rgba(37,99,235,.50) !important;
+  }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="bw"] body #hmenu .mpanel {
+    background:#FFFFFF !important; background-image:none !important;
+    border-color:rgba(0,0,0,.14) !important;
+  }
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="custom"][data-custom-mode="dark"] body #hmenu .mpanel {
+    background:linear-gradient(160deg,var(--c-card2) 0%,var(--c-card) 55%,var(--c-card-end) 100%) !important;
+    border-color:rgba(var(--c-ac-rgb),.50) !important;
+  }
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2) .card,
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2) .htile,
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2) .mbox,
+  html[data-theme="custom"][data-custom-mode="light"] body #hmenu .mpanel {
+    background:var(--c-card) !important; background-image:none !important;
+    border-color:rgba(0,0,0,.12) !important;
+  }
+
+  /* meal blocks and other raised panels inside cards: same family as the home card surface */
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .mc:not(.rcard),
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .mitem,
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .pacc {
+    background:#08060D !important; background-image:none !important;
+  }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .mc:not(.rcard),
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .mitem,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .pacc {
+    background:#0C0506 !important; background-image:none !important;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .mc:not(.rcard),
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .mitem,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .pacc {
+    background:#0C0704 !important; background-image:none !important;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .mc:not(.rcard),
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .mitem,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .pacc {
+    background:#04070D !important; background-image:none !important;
+  }
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .mc:not(.rcard),
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .mitem,
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .pacc {
+    background:var(--c-card) !important; background-image:none !important;
+  }
+
+  /* toasts follow the card surface */
+  html[data-theme="purple"] body #toast,
+  html[data-theme="purple"] body #undo { background:#08060D !important; color:#F5F3FA !important; border-color:rgba(200,85,255,.46) !important; }
+  html[data-theme="red"] body #toast,
+  html[data-theme="red"] body #undo { background:#0C0506 !important; border-color:rgba(255,42,60,.50) !important; }
+  html[data-theme="orange"] body #toast,
+  html[data-theme="orange"] body #undo { background:#0C0704 !important; border-color:rgba(234,88,12,.50) !important; }
+  html[data-theme="blue"] body #toast,
+  html[data-theme="blue"] body #undo { background:#04070D !important; border-color:rgba(37,99,235,.50) !important; }
+  html[data-theme="custom"] body #toast,
+  html[data-theme="custom"] body #undo { background:var(--c-card) !important; color:var(--c-tx) !important; border-color:rgba(var(--c-ac-rgb),.46) !important; }
+
+  /* dumbbell icon drawn as a mask: was fixed lavender, now follows the accent */
+  html body:not(.thx-none):not(.thx-none2) .dbi { background-color:var(--ac2) !important; }
+  html body:not(.thx-none):not(.thx-none2) .pill .dbi,
+  html body:not(.thx-none):not(.thx-none2) .prp .dbi { background-color:currentColor !important; }
+
+  /* surface tokens used by inner panels, inputs and chips: pull them down to the home card tone on the dark presets */
+  html[data-theme="purple"] body:not(.v178-home) { --bg:#000000 !important; --card:#07050B !important; --card2:#0B0811 !important; --t1:#08060D !important; --t2:#0C0912 !important; }
+  html[data-theme="red"] body:not(.v178-home) { --bg:#000000 !important; --card:#080405 !important; --card2:#0C0506 !important; --t1:#0A0405 !important; --t2:#0E0607 !important; }
+  html[data-theme="orange"] body:not(.v178-home) { --bg:#000000 !important; --card:#080503 !important; --card2:#0C0704 !important; --t1:#0A0603 !important; --t2:#0E0804 !important; }
+  html[data-theme="blue"] body:not(.v178-home) { --bg:#000000 !important; --card:#03050A !important; --card2:#04070D !important; --t1:#03060C !important; --t2:#050912 !important; }
+
+  /* Custom theme: the generic custom button fill (8% accent) was overriding the selected
+     Community tab, the selected post-type chip and the Post button, leaving dark --on text
+     on a nearly transparent fill. Restore the accent fill those controls use on the presets. */
+  html[data-theme="custom"] body:not(.thx-none):not(.thx-none2) .ctabs button.on,
+  html[data-theme="custom"] body:not(.thx-none):not(.thx-none2) .k4chip.on,
+  html[data-theme="custom"] body:not(.thx-none):not(.thx-none2) .k4go {
+    background:var(--c-ac) !important; background-image:none !important;
+    color:var(--c-on) !important; border-color:transparent !important;
+  }
+
+
+  /* Custom (dark): the general 8% accent button fill painted boxes behind plain text controls
+     that are transparent in the presets. Restore the preset behaviour. */
+  html[data-theme="custom"] body .v178 button:not(.circ):not(.pill):not(.bell),
+  html[data-theme="custom"] body .cib,
+  html[data-theme="custom"] body .k4sb,
+  html[data-theme="custom"] body .tdtabs button,
+  html[data-theme="custom"] body #v178nav button,
+  html[data-theme="custom"] body nav.tabs button,
+  html[data-theme="custom"] body .cnav button,
+  html[data-theme="custom"] body .cnav .cib {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    border-style: none !important;
+    box-shadow: none !important;
+  }
+  /* tick circles keep their ring, but not the stray fill */
+  html[data-theme="custom"] body .v178 button.tk:not(.ok) {
+    background-color: transparent !important;
+  }
+  /* primary buttons: no extra outline in Custom */
+  html[data-theme="custom"] body button.pri,
+  html[data-theme="custom"] body .btn.pri {
+    border-color: transparent !important;
+  }
+
+  /* inner page header band blends with the page background */
+  html[data-theme="purple"] body:not(.v178-home) header,
+  html[data-theme="red"] body:not(.v178-home) header,
+  html[data-theme="orange"] body:not(.v178-home) header,
+  html[data-theme="blue"] body:not(.v178-home) header {
+    background: #000000 !important;
+  }
+  html[data-theme="bw"] body:not(.v178-home) header { background: #FFFFFF !important; }
+  html[data-theme="custom"] body:not(.v178-home) header { background: var(--c-bg) !important; }
+
+  /* danger buttons on light surfaces: darker red text */
+  html[data-theme="custom"][data-custom-mode="light"] body .dang,
+  html[data-theme="custom"][data-custom-mode="light"] body button.dang,
+  html[data-theme="bw"] body .dang,
+  html[data-theme="bw"] body button.dang {
+    color: #991B1B !important;
+  }
+  html[data-theme="custom"][data-custom-mode="light"] body .dang,
+  html[data-theme="bw"] body .dang {
+    background: #FEE2E2 !important;
+    border-color: rgba(153, 27, 27, .35) !important;
+  }
+
+  /* Legal page colour-name labels */
+  html[data-theme="bw"] body b[style*="#22c55e"],
+  html[data-theme="custom"][data-custom-mode="light"] body b[style*="#22c55e"] { color: #166534 !important; }
+  html[data-theme="bw"] body b[style*="#ef4444"],
+  html[data-theme="custom"][data-custom-mode="light"] body b[style*="#ef4444"] { color: #B91C1C !important; }
+  html[data-theme="custom"][data-custom-mode="dark"] body b[style*="#ef4444"] { color: #FCA5A5 !important; }
+  html[data-theme="red"] body b[style*="#ef4444"],
+  html[data-theme="orange"] body b[style*="#ef4444"],
+  html[data-theme="blue"] body b[style*="#ef4444"] { color: #FCA5A5 !important; }
+
+  /* selected Community controls in Red, Orange and Blue: solid accent fill like Purple */
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .ctabs button.on,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .k4chip.on,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .k4go {
+    background: #FF2A3C !important; background-image: none !important; color: #FFFFFF !important; border-color: transparent !important;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .ctabs button.on,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .k4chip.on,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .k4go {
+    background: #EA580C !important; background-image: none !important; color: #FFFFFF !important; border-color: transparent !important;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .ctabs button.on,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .k4chip.on,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .k4go {
+    background: #2563EB !important; background-image: none !important; color: #FFFFFF !important; border-color: transparent !important;
+  }
+
+  /* trainer cards use the home card surface */
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="purple"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: linear-gradient(160deg,#08060D 0%,#06050A 55%,#040307 100%) !important;
+    border-color: rgba(200,85,255,.46) !important;
+  }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: linear-gradient(160deg,#0C0506 0%,#080405 55%,#040202 100%) !important;
+    border-color: rgba(255,42,60,.50) !important;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: linear-gradient(160deg,#0C0704 0%,#080503 55%,#040201 100%) !important;
+    border-color: rgba(234,88,12,.50) !important;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: linear-gradient(160deg,#04070D 0%,#03050A 55%,#020306 100%) !important;
+    border-color: rgba(37,99,235,.50) !important;
+  }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: #FFFFFF !important; background-image: none !important;
+    border-color: rgba(0,0,0,.14) !important;
+  }
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: linear-gradient(160deg,var(--c-card2) 0%,var(--c-card) 55%,var(--c-card-end) 100%) !important;
+    border-color: rgba(var(--c-ac-rgb),.50) !important;
+  }
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2) .tdcard,
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2) .tdpart {
+    background: var(--c-card) !important; background-image: none !important;
+    border-color: rgba(0,0,0,.12) !important;
+  }
+
+
+  /* light surfaces: Her cycle day number is painted white, so it disappears */
+  html[data-theme="custom"][data-custom-mode="light"] body .hphase svg text[fill="#fff"],
+  html[data-theme="bw"] body .hphase svg text[fill="#fff"] {
+    fill: var(--tx) !important;
+  }
+
+  /* light surfaces: fertile calendar days used a dark fallback, with dark numbers */
+  html[data-theme="custom"][data-custom-mode="light"] body .hcal .hd.fert,
+  html[data-theme="bw"] body .hcal .hd.fert {
+    background: color-mix(in srgb, var(--ac) 18%, #ffffff) !important;
+    color: var(--tx) !important;
+  }
+  html[data-theme="custom"][data-custom-mode="light"] body .hleg i.fert,
+  html[data-theme="bw"] body .hleg i.fert {
+    background: color-mix(in srgb, var(--ac) 28%, #ffffff) !important;
+  }
+
+  /* light custom and Black & White: plain links kept the browser blue */
+  html[data-theme="custom"][data-custom-mode="light"] body a { color: var(--c-ac) !important; }
+  html[data-theme="bw"] body a { color: #111111 !important; }
+
+  /* Custom: Her phase badge follows the accent */
+  html[data-theme="custom"] body .hbadge {
+    background: var(--c-ac) !important;
+    color: var(--c-on) !important;
+  }
+
+  /* Black & White: period days are black, but the number was also black */
+  html[data-theme="bw"] body .hcal .hd.per {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+
+
+  /* selected home mode tabs and the menu mode switch keep the accent fill */
+  html[data-theme="custom"] body .v178 .seg button.on:not(.circ):not(.pill):not(.bell) {
+    background-color: var(--c-ac) !important;
+    background-image: none !important;
+    color: var(--c-on) !important;
+  }
+
+  /* Her calendar: distinct day states and four phase shades derived from the theme accent */
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-ac:var(--c-ac); --hc-on:var(--c-on);
+  }
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:var(--hc-ac);
+    --hc-Follicular:color-mix(in srgb, var(--hc-ac) 55%, var(--c-card));
+    --hc-Ovulation:color-mix(in srgb, var(--hc-ac) 40%, #ffffff);
+    --hc-Luteal:color-mix(in srgb, var(--hc-ac) 45%, #a1a1aa);
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 32%, var(--c-card)); --hc-base:var(--c-card); --hc-line:#F5F5F7;
+  }
+  html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="custom"][data-custom-mode="dark"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 3%, var(--c-card)) !important; background-image:none !important; color:var(--c-tx) !important; -webkit-text-fill-color:var(--c-tx) !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:var(--hc-ac);
+    --hc-Follicular:color-mix(in srgb, var(--hc-ac) 48%, #ffffff);
+    --hc-Ovulation:color-mix(in srgb, var(--hc-ac) 35%, #737373);
+    --hc-Luteal:color-mix(in srgb, var(--hc-ac) 55%, #000000);
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 30%, var(--c-card)); --hc-base:var(--c-card); --hc-line:#111111;
+  }
+  html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="custom"][data-custom-mode="light"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 4%, var(--c-card)) !important; background-image:none !important; color:var(--c-tx) !important; -webkit-text-fill-color:var(--c-tx) !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].fert { background:var(--hc-fert) !important; background-image:none !important; color:var(--c-tx) !important; -webkit-text-fill-color:var(--c-tx) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].pred { background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; background-image:none !important; color:var(--c-tx) !important; -webkit-text-fill-color:var(--c-tx) !important; border:2px dashed var(--hc-ac) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per { background:var(--hc-ac) !important; background-image:none !important; color:var(--hc-on) !important; -webkit-text-fill-color:var(--hc-on) !important; border-color:var(--hc-ac) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].tod { border:2px solid var(--hc-line) !important; text-decoration:underline; text-underline-offset:3px; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].ov { outline:2px solid var(--hc-Ovulation) !important; outline-offset:-4px !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per.ov { outline:2px solid var(--hc-on) !important; outline-offset:-4px !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#d946ef"] { --pc:var(--hc-Menstrual) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#d946ef"] { background:var(--hc-Menstrual) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#d946ef"] { stroke:var(--hc-Menstrual) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#d946ef"] { stroke-opacity:.78 !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#a855f7"] { --pc:var(--hc-Follicular) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#a855f7"] { background:var(--hc-Follicular) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#a855f7"] { stroke:var(--hc-Follicular) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#a855f7"] { stroke-opacity:.78 !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#f0abfc"] { --pc:var(--hc-Ovulation) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#f0abfc"] { background:var(--hc-Ovulation) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#f0abfc"] { stroke:var(--hc-Ovulation) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#f0abfc"] { stroke-opacity:.78 !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#7e22ce"] { --pc:var(--hc-Luteal) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#7e22ce"] { background:var(--hc-Luteal) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#7e22ce"] { stroke:var(--hc-Luteal) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#7e22ce"] { stroke-opacity:.78 !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].efl { box-shadow:inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel.efl { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per .hdot { background:var(--hc-on) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.per { background:var(--hc-ac) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.pred { border:2px dashed var(--hc-ac) !important; background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.fert { background:var(--hc-fert) !important; }
+  html[data-theme="custom"]:not([data-hc-none]) body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.ov { border:2px solid var(--hc-Ovulation) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-ac:#D91F30; --hc-on:#FFFFFF;
+  }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:var(--hc-ac);
+    --hc-Follicular:color-mix(in srgb, var(--hc-ac) 55%, var(--card));
+    --hc-Ovulation:color-mix(in srgb, var(--hc-ac) 40%, #ffffff);
+    --hc-Luteal:color-mix(in srgb, var(--hc-ac) 45%, #a1a1aa);
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 32%, var(--card)); --hc-base:var(--card); --hc-line:#F5F5F7;
+  }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 3%, var(--card)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].fert { background:var(--hc-fert) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].pred { background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:2px dashed var(--hc-ac) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per { background:var(--hc-ac) !important; background-image:none !important; color:var(--hc-on) !important; -webkit-text-fill-color:var(--hc-on) !important; border-color:var(--hc-ac) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].tod { border:2px solid var(--hc-line) !important; text-decoration:underline; text-underline-offset:3px; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].ov { outline:2px solid var(--hc-Ovulation) !important; outline-offset:-4px !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per.ov { outline:2px solid var(--hc-on) !important; outline-offset:-4px !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#d946ef"] { --pc:var(--hc-Menstrual) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#d946ef"] { background:var(--hc-Menstrual) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#d946ef"] { stroke:var(--hc-Menstrual) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#d946ef"] { stroke-opacity:.78 !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#a855f7"] { --pc:var(--hc-Follicular) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#a855f7"] { background:var(--hc-Follicular) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#a855f7"] { stroke:var(--hc-Follicular) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#a855f7"] { stroke-opacity:.78 !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#f0abfc"] { --pc:var(--hc-Ovulation) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#f0abfc"] { background:var(--hc-Ovulation) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#f0abfc"] { stroke:var(--hc-Ovulation) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#f0abfc"] { stroke-opacity:.78 !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#7e22ce"] { --pc:var(--hc-Luteal) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#7e22ce"] { background:var(--hc-Luteal) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#7e22ce"] { stroke:var(--hc-Luteal) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#7e22ce"] { stroke-opacity:.78 !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].efl { box-shadow:inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel.efl { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per .hdot { background:var(--hc-on) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.per { background:var(--hc-ac) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.pred { border:2px dashed var(--hc-ac) !important; background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.fert { background:var(--hc-fert) !important; }
+  html[data-theme="red"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.ov { border:2px solid var(--hc-Ovulation) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-ac:#F59E5B; --hc-on:#160A03;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:var(--hc-ac);
+    --hc-Follicular:color-mix(in srgb, var(--hc-ac) 55%, var(--card));
+    --hc-Ovulation:color-mix(in srgb, var(--hc-ac) 40%, #ffffff);
+    --hc-Luteal:color-mix(in srgb, var(--hc-ac) 45%, #a1a1aa);
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 32%, var(--card)); --hc-base:var(--card); --hc-line:#F5F5F7;
+  }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 3%, var(--card)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].fert { background:var(--hc-fert) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].pred { background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:2px dashed var(--hc-ac) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per { background:var(--hc-ac) !important; background-image:none !important; color:var(--hc-on) !important; -webkit-text-fill-color:var(--hc-on) !important; border-color:var(--hc-ac) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].tod { border:2px solid var(--hc-line) !important; text-decoration:underline; text-underline-offset:3px; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].ov { outline:2px solid var(--hc-Ovulation) !important; outline-offset:-4px !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per.ov { outline:2px solid var(--hc-on) !important; outline-offset:-4px !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#d946ef"] { --pc:var(--hc-Menstrual) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#d946ef"] { background:var(--hc-Menstrual) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#d946ef"] { stroke:var(--hc-Menstrual) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#d946ef"] { stroke-opacity:.78 !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#a855f7"] { --pc:var(--hc-Follicular) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#a855f7"] { background:var(--hc-Follicular) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#a855f7"] { stroke:var(--hc-Follicular) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#a855f7"] { stroke-opacity:.78 !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#f0abfc"] { --pc:var(--hc-Ovulation) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#f0abfc"] { background:var(--hc-Ovulation) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#f0abfc"] { stroke:var(--hc-Ovulation) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#f0abfc"] { stroke-opacity:.78 !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#7e22ce"] { --pc:var(--hc-Luteal) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#7e22ce"] { background:var(--hc-Luteal) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#7e22ce"] { stroke:var(--hc-Luteal) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#7e22ce"] { stroke-opacity:.78 !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].efl { box-shadow:inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel.efl { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per .hdot { background:var(--hc-on) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.per { background:var(--hc-ac) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.pred { border:2px dashed var(--hc-ac) !important; background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.fert { background:var(--hc-fert) !important; }
+  html[data-theme="orange"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.ov { border:2px solid var(--hc-Ovulation) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-ac:#2563EB; --hc-on:#FFFFFF;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:var(--hc-ac);
+    --hc-Follicular:color-mix(in srgb, var(--hc-ac) 55%, var(--card));
+    --hc-Ovulation:color-mix(in srgb, var(--hc-ac) 40%, #ffffff);
+    --hc-Luteal:color-mix(in srgb, var(--hc-ac) 45%, #a1a1aa);
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 32%, var(--card)); --hc-base:var(--card); --hc-line:#F5F5F7;
+  }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 3%, var(--card)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].fert { background:var(--hc-fert) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].pred { background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; background-image:none !important; color:var(--tx) !important; -webkit-text-fill-color:var(--tx) !important; border:2px dashed var(--hc-ac) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per { background:var(--hc-ac) !important; background-image:none !important; color:var(--hc-on) !important; -webkit-text-fill-color:var(--hc-on) !important; border-color:var(--hc-ac) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].tod { border:2px solid var(--hc-line) !important; text-decoration:underline; text-underline-offset:3px; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].ov { outline:2px solid var(--hc-Ovulation) !important; outline-offset:-4px !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per.ov { outline:2px solid var(--hc-on) !important; outline-offset:-4px !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#d946ef"] { --pc:var(--hc-Menstrual) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#d946ef"] { background:var(--hc-Menstrual) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#d946ef"] { stroke:var(--hc-Menstrual) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#d946ef"] { stroke-opacity:.78 !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#a855f7"] { --pc:var(--hc-Follicular) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#a855f7"] { background:var(--hc-Follicular) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#a855f7"] { stroke:var(--hc-Follicular) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#a855f7"] { stroke-opacity:.78 !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#f0abfc"] { --pc:var(--hc-Ovulation) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#f0abfc"] { background:var(--hc-Ovulation) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#f0abfc"] { stroke:var(--hc-Ovulation) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#f0abfc"] { stroke-opacity:.78 !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#7e22ce"] { --pc:var(--hc-Luteal) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#7e22ce"] { background:var(--hc-Luteal) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#7e22ce"] { stroke:var(--hc-Luteal) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#7e22ce"] { stroke-opacity:.78 !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].efl { box-shadow:inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel.efl { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per .hdot { background:var(--hc-on) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.per { background:var(--hc-ac) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.pred { border:2px dashed var(--hc-ac) !important; background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.fert { background:var(--hc-fert) !important; }
+  html[data-theme="blue"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.ov { border:2px solid var(--hc-Ovulation) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-ac:#111111; --hc-on:#FFFFFF;
+  }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) {
+    --hc-Menstrual:#111111;
+    --hc-Follicular:#777777;
+    --hc-Ovulation:#b3b3b3;
+    --hc-Luteal:#444444;
+    --hc-fert:color-mix(in srgb, var(--hc-ac) 13%, #FFFFFF); --hc-base:#FFFFFF; --hc-line:#111111;
+  }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal[data-hc], html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday] { background:color-mix(in srgb, var(--hc-ac) 4%, #FFFFFF) !important; background-image:none !important; color:#111111 !important; -webkit-text-fill-color:#111111 !important; border:1px solid transparent !important; box-shadow:inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].fert { background:var(--hc-fert) !important; background-image:none !important; color:#111111 !important; -webkit-text-fill-color:#111111 !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].pred { background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; background-image:none !important; color:#111111 !important; -webkit-text-fill-color:#111111 !important; border:2px dashed var(--hc-ac) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per { background:var(--hc-ac) !important; background-image:none !important; color:var(--hc-on) !important; -webkit-text-fill-color:var(--hc-on) !important; border-color:var(--hc-ac) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].tod { border:2px solid var(--hc-line) !important; text-decoration:underline; text-underline-offset:3px; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].ov { outline:2px solid var(--hc-Ovulation) !important; outline-offset:-4px !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per.ov { outline:2px solid var(--hc-on) !important; outline-offset:-4px !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#d946ef"] { --pc:var(--hc-Menstrual) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#d946ef"] { background:var(--hc-Menstrual) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#d946ef"] { stroke:var(--hc-Menstrual) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#d946ef"] { stroke-opacity:.78 !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#a855f7"] { --pc:var(--hc-Follicular) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#a855f7"] { background:var(--hc-Follicular) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#a855f7"] { stroke:var(--hc-Follicular) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#a855f7"] { stroke-opacity:.78 !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#f0abfc"] { --pc:var(--hc-Ovulation) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#f0abfc"] { background:var(--hc-Ovulation) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#f0abfc"] { stroke:var(--hc-Ovulation) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#f0abfc"] { stroke-opacity:.78 !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday][style*="--pc:#7e22ce"] { --pc:var(--hc-Luteal) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i[style*="#7e22ce"] { background:var(--hc-Luteal) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[stroke="#7e22ce"] { stroke:var(--hc-Luteal) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hphase svg circle[r="58"][stroke="#7e22ce"] { stroke-opacity:.78 !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].efl { box-shadow:inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].sel.efl { box-shadow:0 0 0 2px var(--hc-base), 0 0 0 4px var(--hc-line), inset 0 0 0 2px #ef4444, inset 0 -3px 0 var(--pc,transparent) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .hcal .hd[data-hday].per .hdot { background:var(--hc-on) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.per { background:var(--hc-ac) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.pred { border:2px dashed var(--hc-ac) !important; background:color-mix(in srgb,var(--hc-ac) 12%,var(--hc-base)) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.fert { background:var(--hc-fert) !important; }
+  html[data-theme="bw"] body:not(.thx-none):not(.thx-none2):not(.thx-none3) .card:has(.hcal .hd[data-hday]) .hleg i.ov { border:2px solid var(--hc-Ovulation) !important; }
+}
+</style>
+<script id="atf-theme-fix-v1-js">
+(function(){
+  // Keep the iOS/Android status-bar colour (theme-color) equal to the page background actually painted.
+  function sync(){
+    try{
+      var b=document.body; if(!b) return;
+      var mt=document.querySelector('meta[name=theme-color]'); if(!mt) return;
+      var cs=getComputedStyle(b), col=cs.backgroundColor;
+      if(!col || col==='rgba(0, 0, 0, 0)' || col==='transparent') col=getComputedStyle(document.documentElement).backgroundColor;
+      var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(col||'');
+      if(!m) return;
+      var hex='#'+[m[1],m[2],m[3]].map(function(x){return ('0'+(+x).toString(16)).slice(-2)}).join('').toUpperCase();
+      if(mt.content.toUpperCase()!==hex) mt.content=hex;
+    }catch(e){}
+  }
+  var q=false;
+  function later(){ if(q) return; q=true; setTimeout(function(){ q=false; sync(); },60); }
+  function start(){
+    sync();
+    try{
+      new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-custom-mode','style','class']});
+      if(document.body) new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class','style']});
+    }catch(e){}
+    window.addEventListener('pageshow',later);
+    var mt0=document.querySelector('meta[name=theme-color]');
+    if(mt0) new MutationObserver(later).observe(mt0,{attributes:true,attributeFilter:['content']});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  window.addEventListener('load',function(){ sync(); setTimeout(sync,400); });
+})();
+</script>
+<!-- ATF-THEME-FIX-V1-END -->
 </body></html>
