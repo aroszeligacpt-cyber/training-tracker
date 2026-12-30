@@ -2938,7 +2938,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v187 · 29 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v188 · 30 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4946,7 +4946,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v187 · 29 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v188 · 30 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -5765,7 +5765,7 @@ function herRing(i){var fr=i.cd/i.C,r=58,L=2*Math.PI*r,segs=[['Menstrual',0,i.L]
  return'<svg width="150" height="150" viewBox="-75 -75 150 150">'+segs.map(function(s){var a=s[1]/i.C,b=s[2]/i.C;return'<circle r="'+r+'" fill="none" stroke="'+PHC[s[0]]+'" stroke-opacity="'+(s[0]===i.ph?1:.35)+'" stroke-width="12" stroke-dasharray="'+(L*(b-a)-2).toFixed(1)+' 999" transform="rotate('+(-90+a*360)+')"/>'}).join('')+
  '<circle r="7" fill="#fff" cx="'+(r*Math.cos((fr-0.5/i.C)*2*Math.PI-Math.PI/2)).toFixed(1)+'" cy="'+(r*Math.sin((fr-0.5/i.C)*2*Math.PI-Math.PI/2)).toFixed(1)+'" stroke="'+PHC[i.ph]+'" stroke-width="3"/><text y="-4" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">'+i.cd+'</text><text y="16" text-anchor="middle" fill="#9a94ad" font-size="11">day of '+i.C+'</text></svg>'}
 function herLock(){return'<div class="card full hcard" style="text-align:center"><div style="font-size:38px">🔒</div><h2>Her is locked</h2><p class="mu">Enter your 4-digit PIN</p><input id="hpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:160px;text-align:center;font-size:24px;letter-spacing:8px;margin:8px auto"><br><button class="pri" data-hpu="1" style="margin-top:8px">Unlock</button></div>'}
-function herSetup(){return'<div class="card full hcard"><h2>🌸 Set up Her</h2><p class="mu">A few details so we can estimate your cycle. You can change them anytime.</p><label>Mode</label><select data-hset="mode">'+HMODES.map(function(m){return'<option value="'+m[0]+'"'+(H.mode===m[0]?' selected':'')+'>'+m[1]+'</option>'}).join('')+'</select>'+herSetupFields()+'<button class="pri" data-hsave="1" style="width:100%;margin-top:12px">Save</button>'+herDisc()+'</div>'}
+function herSetup(){return'<div class="card full hcard"><h2>🌸 Set up Her</h2><p class="mu">A few details so we can estimate your cycle. You can change them anytime.</p><label>Mode</label><select data-hset="mode">'+((window.LANG!=='pl'&&document.documentElement.lang!=='pl')?['cycle','peri','meno','post','preg'].map(function(k){var m=HMODES.filter(function(x){return x[0]===k})[0];return [m[0],k==='post'?'Post-partum':m[1]]}):HMODES).map(function(m){return'<option value="'+m[0]+'"'+(H.mode===m[0]?' selected':'')+'>'+m[1]+'</option>'}).join('')+'</select>'+herSetupFields()+'<button class="pri" data-hsave="1" style="width:100%;margin-top:12px">Save</button>'+herDisc()+'</div>'}
 function herSetupFields(){if(H.mode==='preg')return'<label>First day of last period (LMP)</label><input type="date" data-hset="lmp" value="'+(H.lmp||'')+'">';if(H.mode==='post')return'<label>Birth date</label><input type="date" data-hset="birth" value="'+(H.birth||'')+'">';
  return'<label>'+(H.mode==='meno'?'Last period start (if any)':'Last period start date')+'</label><input type="date" data-hset="last" value="'+(H.last||'')+'"><div class="g2"><div><label>Avg cycle length (days)</label><input type="number" inputmode="numeric" data-hset="cyc" value="'+H.cyc+'"></div><div><label>Period length (days)</label><input type="number" inputmode="numeric" data-hset="len" value="'+H.len+'"></div></div>'}
 function herNav(){return'<div class="hnav">'+[['cal','📅','Calendar'],['log','📝','Log today'],['pf','🧘','Pelvic floor'],['rep','📊','Report'],['set','⚙️','Settings']].map(function(x){return'<button data-hv="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>'}
@@ -5808,7 +5808,7 @@ function herRep(){var mo=HSEL&&HSEL.rm||cur.slice(0,7),R=herReport(mo),av=functi
  return'<div class="card full hcard"><h2>📊 '+hD(mo+'-01').toLocaleDateString('en-IE',{month:'long',year:'numeric'})+'</h2><table class="hrep"><tr><th>Phase</th><th>Workouts</th><th>PRs</th><th>Energy</th><th>Mood</th><th>Cravings</th></tr>'+
  Object.keys(R).map(function(p){var x=R[p];return'<tr><td><i style="background:'+PHC[p]+'"></i>'+p+'</td><td>'+x.w+'</td><td>'+x.pr+'</td><td>'+av(x.en)+'</td><td>'+av(x.mo)+'</td><td>'+x.cr+'</td></tr>'}).join('')+'</table>'+(herPatterns()?'<p class="hnote">🔎 '+esc(herPatterns())+'</p>':'<p class="mu" style="font-size:12px">Log energy for 8+ days to unlock pattern insights.</p>')+'</div>'+herDisc()}
 function herSet(){var st=herStats(),np='Notification' in window?(function(){try{return Notification.permission}catch(e){return'unavailable'}})():'unavailable',tg=function(k,v,l,s){return'<div class="pacc"><button class="ck'+(v?' on':'')+'" data-htg="'+k+'">'+(v?'✓':'')+'</button><span><b>'+l+'</b>'+(s?'<br><small class="mu">'+s+'</small>':'')+'</span></div>'};
- return'<div class="card full hcard"><h2>⚙️ Her settings</h2><label>Mode</label><select data-hset="mode">'+HMODES.map(function(m){return'<option value="'+m[0]+'"'+(H.mode===m[0]?' selected':'')+'>'+m[1]+'</option>'}).join('')+'</select>'+herSetupFields()+
+ return'<div class="card full hcard"><h2>⚙️ Her settings</h2><label>Mode</label><select data-hset="mode">'+((window.LANG!=='pl'&&document.documentElement.lang!=='pl')?['cycle','peri','meno','post','preg'].map(function(k){var m=HMODES.filter(function(x){return x[0]===k})[0];return [m[0],k==='post'?'Post-partum':m[1]]}):HMODES).map(function(m){return'<option value="'+m[0]+'"'+(H.mode===m[0]?' selected':'')+'>'+m[1]+'</option>'}).join('')+'</select>'+herSetupFields()+
  tg('learn',H.learn,'Learn from logged periods',st.gaps?'Learned: cycle '+st.cyc+' d from '+st.gaps+' cycle'+(st.gaps>1?'s':'')+(st.lens?' · period '+st.len+' d':''):'Needs 2+ logged period starts')+'<button class="pri" data-hsave="1" style="width:100%;margin-top:8px">Save</button></div>'+
  '<div class="card full hcard"><h3>🏋️ Training & 🥗 nutrition</h3>'+tg('nudges',H.nudges,'Cycle-aware nudges','Phase tips on Training home & Workout')+tg('bump',H.bump.on,'Late-luteal kcal bump','Optional, low evidence: resting energy use may rise ~30–120 kcal/day after ovulation. Adds kcal in the last 7 days of your cycle (off by default)')+
  (H.bump.on?'<div class="hsc">'+[50,100,150].map(function(v){return'<button class="'+(Math.max(50,Math.min(150,+H.bump.kcal||100))===v?'on':'')+'" data-hbk="'+v+'">+'+v+'</button>'}).join('')+'</div>':'')+'</div>'+
@@ -5837,7 +5837,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
  if(D.hbx){H.dis[t+'|'+D.hbx]=1;herSave();rHome();return}
  if(D.hbb){if(D.hbb==='pill'){H.pill[t]=1;herSave();toast('Pill logged ✓');rHome()}else if(D.hbb==='pelvic')herGo('pf');return}
  if(D.hpu){var v=(document.getElementById('hpin')||{}).value;if(v===H.pin){herPinOk=true;herRe()}else toast('Wrong PIN');return}
- if(D.hsave){herReadSetup();if(!herReady()){toast(H.mode==='cycle'?'Enter your last period start date':'Enter the date');return}herSave();toast('Saved');herRe();return}
+ if(D.hsave){herReadSetup();if(!herReady()){toast(H.mode==='cycle'?'Enter your last period start date':'Enter the date');return}herSave();toast('Saved');if(window.ATBabySize){window.ATBabySize.reset();if(H.mode==='preg'&&H.show&&H.lmp&&!(H.pin&&!herPinOk)&&window.LANG!=='pl'&&document.documentElement.lang!=='pl'){tab='home';hmode='her';render();var atbsEl=document.getElementById('atbs-card');if(atbsEl&&atbsEl.getBoundingClientRect().bottom>window.innerHeight-80){window.scrollTo(0,Math.max(0,atbsEl.getBoundingClientRect().top+window.scrollY-112));}else{window.scrollTo(0,0);}return;}}herRe();return}
  if(D.hday){HSEL=HSEL||{};HSEL.d=D.hday;herR();var e=document.getElementById('hed');e&&e.scrollIntoView({block:'start'});return}
  if(D.hmon){HSEL={m:D.hmon};herR();return}
  if(D.hps){var d=D.hps,ex=(H.periods||[]).filter(function(p){return p.s===d})[0];if(ex)H.periods.splice(H.periods.indexOf(ex),1);else{H.periods.push({s:d,e:''});H.periods.sort(function(a,b){return a.s<b.s?-1:1});var l=herLog(d);if(!l.flow||l.flow==='none')l.flow='medium';if(!H.last||d>H.last)H.last=d}herSave();herR();return}
@@ -7282,7 +7282,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v187 · 29 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v188 · 30 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -9793,7 +9793,7 @@ function mInsights(from,to){var D=mDays(from,to).filter(function(d){return L.mn.
  MTRIG.forEach(function(t){var w=[],wo=[];D.forEach(function(d){var v=+L.mn.days[d].hf,nx=L.mn.days[add(d,1)];if(nx&&nx.hf!=null)v=Math.max(v,+nx.hf);(mTrig(d).indexOf(t[0])>=0?w:wo).push(v)});
   if(w.length>=3&&wo.length>=3){var a=avg(w),b=avg(wo);if(Math.abs(a-b)>=1)out.push({k:t[1].replace(/^\S+\s/,''),a:a,b:b,nw:w.length,nwo:wo.length,up:a>b})}});return{n:D.length,L:out.sort(function(x,y){return Math.abs(y.a-y.b)-Math.abs(x.a-x.b)})}}
 function mInsTxt(t){return t.up?'On days with '+t.k.toLowerCase()+' logged, hot flushes (same or next day) averaged '+t.a.toFixed(1)+' vs '+t.b.toFixed(1)+' without ('+t.nw+' vs '+t.nwo+' days). Could be coincidence — worth testing by cutting back for 2 weeks.':'Days with '+t.k.toLowerCase()+' averaged '+t.a.toFixed(1)+' hot flushes vs '+t.b.toFixed(1)+' without — no sign it makes things worse so far.'}
-var MD=null;
+var MD=null;window.ATHerToday=function(){MD=today();};
 function mLogHtml(){var d=MD||today(),x=mDay(d)||{trig:[]},au=mAuto(d).filter(function(k){return(x.off||[]).indexOf(k)<0}),sc=function(k,lab,labs){return'<label>'+lab+'</label><div class="hsc">'+labs.map(function(t,v){return'<button class="'+(x[k]!=null&&+x[k]===v?'on':'')+'" data-lmv="'+k+'|'+v+'">'+t+'</button>'}).join('')+'</div>'},s5=function(k,lab){return'<label>'+lab+' <small class="mu">(1 = poor, 5 = great)</small></label><div class="hsc">'+[1,2,3,4,5].map(function(v){return'<button class="'+(+x[k]===v?'on':'')+'" data-lmv="'+k+'|'+v+'">'+(k==='mood'?HMOOD[v-1]:v)+'</button>'}).join('')+'</div>'};
  return'<div class="card full hcard notidy" id="mlog"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><button class="sm" data-lmday="'+add(d,-1)+'" style="flex:0" aria-label="Previous day">‹</button><h3 style="margin:0;text-align:center">'+fmt(d,{weekday:'short',day:'numeric',month:'short'})+'</h3><button class="sm" data-lmday="'+add(d,1)+'" style="flex:0" aria-label="Next day"'+(d>=today()?' disabled':'')+'>›</button></div>'+
  '<label>Hot flushes today</label><div class="lstep"><button data-lhf="-1" aria-label="One less">−</button><b id="lhfv">'+(x.hf!=null?x.hf:'–')+'</b><button data-lhf="1" aria-label="One more">+</button></div>'+
@@ -9900,6 +9900,7 @@ function ppRepHtml(){var to=today(),from=H.birth?(H.birth>add(to,-183)?H.birth:a
 // ================= v97: PREGNANCY baby size =================
 var BSZ={4:['poppy seed','•',null,null],5:['sesame seed','•',0.2,null],6:['pea','🫛',0.6,null],7:['grape','🍇',1.0,null],8:['raspberry','🍇',1.6,null],9:['strawberry','🍓',2.2,null],10:['small apricot','🍑',3.0,null],11:['fig','🟣',4.1,null],12:['plum','🟣',5.4,null],13:['peach','🍑',7.4,null],14:['kiwi fruit','🥝',8.5,90],15:['apple','🍎',10.1,114],16:['avocado','🥑',11.6,144],17:['pomegranate','🔴',12.0,179],18:['bell pepper','🫑',14.2,222],19:['beef tomato','🍅',15.3,272],20:['banana','🍌',25.6,330],21:['carrot','🥕',26.7,398],22:['sweet potato','🍠',27.8,476],23:['large mango','🥭',28.9,565],24:['corn on the cob','🌽',30.0,665],25:['courgette','🥒',34.6,778],26:['cucumber','🥒',35.6,902],27:['head of cauliflower','🥦',36.6,1039],28:['aubergine','🍆',37.6,1189],29:['butternut squash','🎃',38.6,1350],30:['cabbage','🥬',39.9,1523],31:['coconut','🥥',41.1,1707],32:['bunch of celery','🥬',42.4,1901],33:['pineapple','🍍',43.7,2103],34:['cantaloupe melon','🍈',45.0,2312],35:['honeydew melon','🍈',46.2,2527],36:['romaine lettuce','🥬',47.4,2745],37:['leek','🥬',48.6,2966],38:['stick of rhubarb','🌿',49.8,3186],39:['watermelon','🍉',50.7,3403],40:['pumpkin','🎃',51.2,3617]};
 var PWK=null;
+window.ATBabyData={get weeks(){return BSZ;},current:function(){return pregWk();}};
 function pregWk(){var dd=hDiff(today(),H.lmp);return Math.floor(dd/7)}
 function babyCard(){var cw=pregWk(),w=Math.max(4,Math.min(40,PWK==null?cw:PWK)),b=BSZ[w],sc=0.35+0.65*(w-4)/36,fs=Math.round(16+46*sc);
  var svg='<svg viewBox="0 0 160 170" class="lbelly" role="img" aria-label="Illustration: baby about the size of a '+b[0]+'"><defs><radialGradient id="lbg" cx="55%" cy="55%" r="60%"><stop offset="0" stop-color="var(--her,#d946ef)" stop-opacity=".35"/><stop offset="1" stop-color="var(--her,#d946ef)" stop-opacity=".08"/></radialGradient></defs>'+
@@ -16969,6 +16970,7 @@ function homeCards(){if(!on())return'';var t=todayIso(),h='';
  var ch=nextChange(t);if(ch){var key=ch.ph+'|'+(phStart(ch.d)||ch.d);if(!CS.seen[key])h+='<div class="v161c v161hu" data-sw="card" data-v161k="'+key+'"><div class="v161t">'+E_(huText(ch))+'</div><div class="v161b"><button class="sm pri" data-v161ap="'+key+'">'+E_(T('Apply','Zastosuj'))+'</button><button class="sm" data-v161no="'+key+'">'+E_(T('Not now','Nie teraz'))+'</button><button class="sm hx v161w" data-v161why="ph:'+ch.ph+'">'+E_(T('Why?','Dlaczego?'))+'</button></div></div>'}
  return h?'<div class="v161hw full">'+h+'</div>':''}
 function bindCards(){[].forEach.call(document.querySelectorAll('.v161c[data-sw]'),function(el){try{if(window.V159bind)V159bind(el)}catch(e){}el._swDismiss=function(){if(el.dataset.v161k){CS.seen[el.dataset.v161k]='later'}else if(el.dataset.v161rf){CS.rf[el.dataset.v161rf]=1}sv()}})}
+window.ATSyncHome={html:homeCards,bind:bindCards};
 
 // ---------- day sync (soften today's logged session; undo restores) ----------
 function syncDay(d){if(!d||!S.days||!S.days[d]||!S.days[d].workout)return;var W=S.days[d].workout,sf=soft(d),ch=false;
@@ -19218,7 +19220,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v187 · 29 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v188 · 30 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -20110,6 +20112,11 @@ html:has(body:not(.thl)), html body.v178-home:not(.thl) { background:#000000 !im
     }[phase] || ['Nourish your body, support your hormones.', 'Hydrate & add magnesium-rich foods'];
 
     // 6-day strip centered around cur
+    if(window.ATBabySize&&window.ATBabySize.active()){
+      var atbsW=Math.floor(hDiff(todayIso(),H.lmp)/7);
+      focusMap=['Gentle<br>Strength',atbsW<28?'Train at a moderate intensity.':'Listen to your body. Rest when you need to.'];
+      wellMap=['Nourish yourself','Follow the nutrition guidance from your GP or midwife.'];
+    }
     var dayCells = '';
     for(var off = -3; off <= 2; off++){
       var dIso = add(cur, off);
@@ -20127,18 +20134,19 @@ html:has(body:not(.thl)), html body.v178-home:not(.thl) { background:#000000 !im
       ['preg', 'Pregnancy', 'Trimester-aware training', I.preg]
     ];
 
-    return '<div class="v178">'+headerHtml(true)+segHtml('her')+'<div class="main" style="padding-top:0">'+
-      '<div class="greet"><img class="moon" src="img/her_moon.webp" alt="" decoding="async">'+
-        '<div class="tx"><h1>'+greetHtml+'</h1><div class="st">Trust your body. Flow with your cycle.</div><div class="hr2"><b></b>'+starSvg+'</div></div>'+
-      '</div>'+
-      '<div class="rcard cyc">'+
+    var atbsCycle = '<div class="rcard cyc">'+
         '<div class="L"><div class="lbl">Cycle Day</div><div class="n">'+cd+'</div><div class="ph">'+E(phase)+'</div><div class="dv"></div>'+
           '<div class="fw">'+Svg(I.drop,{s:15,c:'#C79BFF',w:1.5})+E(fertText)+'</div>'+
           '<div class="cp">'+E(phaseCopy)+'</div>'+
           '<button type="button" class="pill" data-v178="herInsights">View cycle insights '+Svg(I.chev,{s:13,c:'#C9B4FF',w:1.8})+'</button>'+
         '</div>'+
         '<div class="R">'+herRingSvg(156, cd/Math.max(1,cycLen))+'<div class="in"><div class="k">CYCLE PHASE</div><div class="o">'+E(phase)+'</div>'+orchidSvg+'<div class="d">Day '+cd+' of '+cycLen+'</div></div></div>'+
+      '</div>';
+    return '<div class="v178">'+headerHtml(true)+segHtml('her')+'<div class="main" style="padding-top:0">'+
+      '<div class="greet"><img class="moon" src="img/her_moon.webp" alt="" decoding="async">'+
+        '<div class="tx"><h1>'+greetHtml+'</h1><div class="st">'+(window.ATBabySize&&window.ATBabySize.active()?'Trust your body. Take care each day.':'Trust your body. Flow with your cycle.')+'</div><div class="hr2"><b></b>'+starSvg+'</div></div>'+
       '</div>'+
+      (window.ATBabySize ? window.ATBabySize.main(atbsCycle) : atbsCycle)+
       '<div class="duo">'+
         '<div class="rcard ed foc"><img class="bot" src="img/her_botanical.webp" alt="" decoding="async"><div class="shade"></div><div class="lbl">Today&#39;s Focus</div>'+
           '<div class="ct"><div class="h">'+focusMap[0]+'</div><div class="s">'+E(focusMap[1])+'</div>'+
@@ -20148,7 +20156,7 @@ html:has(body:not(.thl)), html body.v178-home:not(.thl) { background:#000000 !im
           '<div class="ct"><button type="button" class="pill" data-v178="herHome">Learn more '+Svg(I.chev,{s:12,c:'#C9B4FF',w:1.8})+'</button></div></div>'+
       '</div>'+
       '<div class="rcard wk"><div><div class="lbl">This Week</div><div class="days">'+dayCells+'</div></div>'+
-        '<button type="button" class="note" data-v178="herInsights"><span>Consistent movement supports hormone balance.</span>'+Svg(I.chev,{s:14,c:'#8E86A6',w:1.8})+'</button></div>'+
+        '<button type="button" class="note" data-v178="herInsights"><span>'+(window.ATBabySize&&window.ATBabySize.active()?'Gentle movement and rest support you during pregnancy.':'Consistent movement supports hormone balance.')+'</span>'+Svg(I.chev,{s:14,c:'#8E86A6',w:1.8})+'</button></div>'+
       '<div class="sec"><div class="lbl">Life Stages &amp; Support</div></div>'+
       '<div class="rcard list">'+stages.map(function(st){
         var isAct = activeMode === st[0];
@@ -20202,9 +20210,9 @@ html:has(body:not(.thl)), html body.v178-home:not(.thl) { background:#000000 !im
     if(!isHome) return;
     var el = document.getElementById('t-home');
     if(!el) return;
-    if(hmode === 'diet'){ el.innerHTML = renderDiet(); if(typeof window.v183HydratePhotos==='function') setTimeout(window.v183HydratePhotos, 0); }
-    else if(hmode === 'her') el.innerHTML = renderHer();
-    else el.innerHTML = renderTraining();
+    if(hmode === 'diet'){ el.innerHTML = renderDiet(); if(window.ATHerParity)window.ATHerParity.otherHome(el,'diet'); if(typeof window.v183HydratePhotos==='function') setTimeout(window.v183HydratePhotos, 0); }
+    else if(hmode === 'her') el.innerHTML = window.ATHerParity ? window.ATHerParity.enhance(renderHer()) : renderHer();
+    else { el.innerHTML = renderTraining(); if(window.ATHerParity)window.ATHerParity.otherHome(el,'train'); }
   }
 
   // Wrap rHome, setMode, and render so v178 always stays in sync
@@ -22721,5 +22729,572 @@ html:not([lang="pl"]) #t-home .v178 .v187-macros .mcol .p{margin-top:3px}
   window.ATF187={fit:fit};
   fit();
 })();
+</script>
+<style id="atbs-css">
+/* ===== Pregnancy: weekly baby size on Her home (English) ===== */
+html:not([lang="pl"]) #t-home .v178 .atbs{
+ --bs-a:#C855FF;--bs-accent:#E08CFF;--bs-tx:var(--tx,#F5F3FA);--bs-mu:#C8C1D6;
+ --bs-line:color-mix(in srgb,var(--bs-a) 30%,transparent);
+ display:block;box-sizing:border-box;width:100%;min-width:0;padding:14px 16px 14px;margin:0;
+ color:var(--bs-tx);font-family:var(--v4sans,system-ui,sans-serif);
+}
+html[data-theme="red"] #t-home .v178 .atbs{--bs-a:#FB515C;--bs-accent:#FF707D;--bs-mu:#D0C5C6;}
+html[data-theme="orange"] #t-home .v178 .atbs{--bs-a:#F79055;--bs-accent:#FF9B61;--bs-mu:#D5C9C1;}
+html[data-theme="blue"] #t-home .v178 .atbs{--bs-a:#3B82F6;--bs-accent:#79AEFF;--bs-mu:#C4CBD8;}
+html[data-theme="bw"] #t-home .v178 .atbs{--bs-a:#111111;--bs-accent:#111111;--bs-tx:#111111;--bs-mu:#4A4A52;}
+html[data-theme="custom"] #t-home .v178 .atbs{--bs-a:var(--c-ac-tx);--bs-accent:var(--c-ac-tx);--bs-tx:var(--c-tx);--bs-mu:var(--c-mu);}
+html:not([lang="pl"]) #t-home .v178 .atbs *{box-sizing:border-box;min-width:0}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-nav{display:flex;align-items:center;gap:6px}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-nav>span{font-size:11px;color:var(--bs-mu);text-align:center;min-width:66px;white-space:nowrap}
+html:not([lang="pl"]) body #t-home .v178 .atbs button[data-atbs]{
+ display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;min-height:34px;
+ padding:0!important;margin:0;border-radius:50%;border:1px solid var(--bs-line)!important;
+ background:color-mix(in srgb,var(--bs-a) 9%,transparent)!important;color:var(--bs-accent)!important;box-shadow:none!important;cursor:pointer;
+}
+html:not([lang="pl"]) body #t-home .v178 .atbs button[data-atbs]:disabled{opacity:.3;cursor:default}
+html:not([lang="pl"]) body #t-home .v178 .atbs button:focus-visible,
+html:not([lang="pl"]) #t-home .v178 .atbs summary:focus-visible{outline:2px solid var(--bs-accent);outline-offset:2px}
+html:not([lang="pl"]) #t-home .v178 .atbs button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-main{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center;gap:8px;margin:2px 0 10px}
+html:not([lang="pl"]) #t-home .v178 .atbs svg.atbs-art{display:block;width:100%;max-width:195px;height:auto;justify-self:center;overflow:visible}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-body{stroke:var(--bs-accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-hair{fill:var(--bs-a);fill-opacity:.48;stroke:var(--bs-accent);stroke-width:1.6;stroke-linejoin:round}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-womb{fill:var(--bg,#06050A);fill-opacity:.55;stroke:var(--bs-accent);stroke-opacity:.65;stroke-width:1;stroke-dasharray:2.5 3.5}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-arm{stroke:var(--bs-accent);stroke-opacity:.75;stroke-width:1.5;stroke-linecap:round}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-orbit{stroke:var(--bs-a);stroke-opacity:.18;stroke-width:1}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-branch{fill:none;stroke:var(--bs-a);stroke-opacity:.4;stroke-width:1.2;stroke-linecap:round}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-star{fill:var(--bs-accent);opacity:.8}
+html[data-theme="bw"] #t-home .v178 .atbs .atbs-fruit{filter:grayscale(1)}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-week{font-family:'Cormorant Garamond',Georgia,serif;font-size:43px;line-height:.98;font-weight:500;letter-spacing:-.5px;margin:0;padding:0;color:var(--bs-tx)!important;background:none;text-transform:none;-webkit-text-fill-color:currentColor}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-status{font-size:11px;color:var(--bs-mu);margin-top:5px;line-height:1.3}
+html:not([lang="pl"]) body #t-home .v178 .atbs button.atbs-now{width:auto;height:auto;min-height:24px;min-width:0;border:0!important;background:none!important;border-radius:0;font-size:11px;text-decoration:underline;text-underline-offset:2px;justify-content:flex-start;text-align:left}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-divider{height:1px;background:var(--bs-line);margin:12px 0 10px;width:32px}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-size{font-size:12.5px;line-height:1.4;color:var(--bs-tx)!important;margin:0;font-weight:400;overflow-wrap:break-word}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-size em{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:29px;line-height:1.02;font-style:italic;font-weight:500;color:var(--bs-accent)!important;margin-top:3px;overflow-wrap:break-word}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px;row-gap:3px;padding:10px 11px;border:1px solid var(--bs-line);border-radius:12px;background:color-mix(in srgb,var(--bs-a) 6%,transparent)}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-statname{grid-column:1/-1;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--bs-accent)!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats b{grid-column:1/-1;font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;line-height:1;font-weight:600;color:var(--bs-tx)!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats b small{font-family:var(--v4sans,system-ui,sans-serif);font-size:12px;font-weight:500;color:inherit!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats>div>span{grid-column:1/-1;font-size:10.5px;line-height:1.35;color:var(--bs-mu)!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-progress{margin-top:13px}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-track{height:3px;border-radius:9px;background:color-mix(in srgb,var(--bs-a) 17%,transparent);overflow:hidden}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-track i{display:block;height:100%;border-radius:inherit;background:var(--bs-a)}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-due{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-top:7px;font-size:11px;line-height:1.4;color:var(--bs-tx)!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-notes{margin-top:10px;padding-top:9px;border-top:1px solid var(--bs-line);font-size:10.5px;line-height:1.45;color:var(--bs-mu)!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-notes p{margin:0;font-size:inherit;line-height:inherit;color:var(--bs-mu)!important}
+@media(max-width:380px){
+ html:not([lang="pl"]) #t-home .v178 .atbs{padding:12px 13px}
+ html:not([lang="pl"]) #t-home .v178 .atbs .atbs-week{font-size:38px}
+ html:not([lang="pl"]) #t-home .v178 .atbs .atbs-size em{font-size:26px}
+}
+@media(min-width:700px){
+ html:not([lang="pl"]) #t-home .v178 .atbs .atbs-main{grid-template-columns:220px minmax(0,1fr);gap:24px}
+}
+
+html:not([lang="pl"]) body #t-home .v178 .atbs button[data-atbs]{border-radius:50%!important;min-height:36px!important;min-width:36px!important;width:36px;height:36px}
+html:not([lang="pl"]) body #t-home .v178 .atbs button.atbs-now{border-radius:3px!important;min-height:24px!important;min-width:0!important;width:auto;height:auto;border:0!important}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-week,
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-stats b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+html:not([lang="pl"]) #t-home .v178 .atbs .atbs-womb{fill-opacity:.92}
+</style>
+<script id="atbs-js">
+(function(){
+'use strict';
+function enabled(){
+ return typeof H!=='undefined'&&H&&H.mode==='preg'&&H.show&&window.LANG!=='pl'&&document.documentElement.lang!=='pl';
+}
+function locked(){return !!(H&&H.pin&&!herPinOk);}
+function article(s){return /^[aeiou]/.test(s)?'an ':'a ';}
+var selected=null,savedKey='';
+function key(){return H.mode+'|'+(H.lmp||'');}
+  var leaf = '<path d="M51 29C53 14 67 9 82 12C79 27 68 34 51 29Z" fill="#8FCB78"/><path d="M54 27L75 16" fill="none" stroke="#D2EDB4" stroke-width="2" stroke-linecap="round"/>';
+  var stem = '<path d="M49 31C48 22 51 15 56 10" fill="none" stroke="#A77950" stroke-width="5" stroke-linecap="round"/>';
+  function roundFruit(a,c,extra){
+    return stem+leaf+'<path d="M50 28C35 19 17 25 14 45C10 67 23 89 39 89C44 89 47 86 51 86C56 86 59 90 65 88C81 84 91 63 86 43C82 24 65 20 50 28Z" fill="'+a+'" stroke="'+c+'" stroke-width="2"/><path d="M26 48C26 39 31 34 38 33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>'+(extra||'');
+  }
+  function leafy(a,c){
+    var s='',arr=[[-48,28],[48,28],[-24,42],[24,42],[0,49]];
+    arr.forEach(function(q,i){s+='<g transform="rotate('+q[0]+' 50 86)"><path d="M50 88C'+(50-q[1]/1.4)+' 76 28 49 35 31C39 18 46 12 50 9C59 15 66 24 67 36C72 55 62 76 50 88Z" fill="'+(i<2?c:a)+'" stroke="'+c+'" stroke-width="2"/><path d="M50 85V23M50 58L39 45M50 44L60 34M50 70L62 55" fill="none" stroke="#E6F3C8" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></g>';});
+    return s;
+  }
+  function dots(list,color,r){return list.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+color+'"/>';}).join('');}
+  var berry='';
+  [[50,25],[37,31],[50,34],[63,31],[29,43],[42,44],[57,44],[70,43],[28,56],[41,57],[56,57],[70,56],[34,69],[48,69],[62,69],[42,80],[55,80],[49,88]].forEach(function(p,i){berry+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="'+(i%3===0?'#F0788E':i%3===1?'#DF4567':'#EA5877')+'" stroke="#B92F50" stroke-width="1"/><circle cx="'+(p[0]-2.5)+'" cy="'+(p[1]-3)+'" r="2.2" fill="#FFD0D5" opacity=".7"/>';});
+  var grapes='';
+  [[32,36],[50,34],[68,36],[23,53],[41,52],[59,52],[77,53],[32,69],[50,69],[68,69],[41,84],[59,84]].forEach(function(p){grapes+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#9864C9" stroke="#70449F" stroke-width="1.5"/><circle cx="'+(p[0]-3)+'" cy="'+(p[1]-3)+'" r="3" fill="#D7B9F5"/>';});
+  function florets(a,c){
+    var s='<path d="M27 57C26 85 73 96 80 58L50 72Z" fill="#86B96D" stroke="#5D9455" stroke-width="2"/>';
+    [[29,55,17],[49,55,19],[70,56,17],[35,37,18],[61,35,19],[48,24,17]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+a+'" stroke="'+c+'" stroke-width="2"/>';});
+    s+='<path d="M34 37q5-6 10 0M54 25q6-5 10 1M62 43q6-5 11 1M25 56q5-5 10 0M45 52q6-6 12 0" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/><path d="M29 61C20 78 37 90 50 92C42 77 37 67 29 61ZM74 59C87 76 69 91 50 92C57 77 65 65 74 59Z" fill="#8DC775" stroke="#5D9455" stroke-width="1.5"/>';
+    return s;
+  }
+  var apple=roundFruit('#F06462','#C84348','<path d="M72 40C79 49 77 66 68 77" fill="none" stroke="#FFAAA0" stroke-opacity=".45" stroke-width="3"/>');
+  var ART={
+    4:'<ellipse cx="50" cy="53" rx="23" ry="32" transform="rotate(30 50 53)" fill="#E9D8BE" stroke="#B9A083" stroke-width="3"/><path d="M46 30C32 54 42 73 57 77M57 34C49 51 53 66 65 69" fill="none" stroke="#B9A083" stroke-width="2"/>',
+    5:'<path d="M50 13C64 28 81 48 76 66C71 87 30 88 24 66C19 48 37 28 50 13Z" transform="rotate(25 50 50)" fill="#F5E6C8" stroke="#C7AC83" stroke-width="3"/>',
+    6:'<path d="M13 57C22 21 65 12 88 29C88 68 54 91 13 57Z" fill="#A7D875" stroke="#659F49" stroke-width="3"/><path d="M20 56C38 33 66 27 81 34C72 65 45 76 20 56Z" fill="#DCEFB4"/>'+dots([[36,54],[51,46],[66,39]],'#78B650',11),
+    7:stem+leaf+grapes,
+    8:berry+leaf.replace('translate','translate'),
+    9:'<path d="M50 91C30 80 13 59 17 40C20 23 37 23 50 31C64 22 82 25 85 41C89 60 70 81 50 91Z" fill="#EE5266" stroke="#C7354D" stroke-width="2"/><path d="M50 17L57 29L74 22L68 36L82 42L64 44L50 35L35 45L20 40L34 33L27 21L44 28Z" fill="#8CCB73"/><g fill="#FFE5BC"><ellipse cx="35" cy="51" rx="2" ry="3.5"/><ellipse cx="51" cy="48" rx="2" ry="3.5"/><ellipse cx="67" cy="51" rx="2" ry="3.5"/><ellipse cx="34" cy="66" rx="2" ry="3.5"/><ellipse cx="50" cy="64" rx="2" ry="3.5"/><ellipse cx="65" cy="65" rx="2" ry="3.5"/><ellipse cx="49" cy="79" rx="2" ry="3.5"/></g>',
+    10:roundFruit('#F7AC55','#D98536','<path d="M51 30C39 45 39 68 49 85" fill="none" stroke="#DF8E3B" stroke-width="3"/>'),
+    11:stem+'<path d="M48 25C44 38 18 48 18 68C18 94 81 96 84 67C85 47 59 39 55 25Z" fill="#92578D" stroke="#6C3C70" stroke-width="2"/><path d="M34 57C27 65 28 74 33 79" fill="none" stroke="#D5A4CA" stroke-width="4" stroke-linecap="round"/>'+leaf,
+    12:stem+leaf+'<ellipse cx="50" cy="57" rx="31" ry="34" fill="#985BC0" stroke="#714096" stroke-width="2"/><path d="M51 27C39 43 39 74 48 89" fill="none" stroke="#76449F" stroke-width="3"/><path d="M29 51Q31 40 39 36" fill="none" stroke="#DDBCEF" stroke-width="4" stroke-linecap="round"/>',
+    13:roundFruit('#FFB28C','#DF8568','<path d="M51 30C39 44 39 69 49 85" fill="none" stroke="#E89476" stroke-width="3"/>'),
+    14:'<ellipse cx="50" cy="52" rx="40" ry="37" fill="#9A704B" stroke="#795536" stroke-width="2"/><ellipse cx="50" cy="52" rx="35" ry="32" fill="#A8CC60"/><ellipse cx="50" cy="52" rx="12" ry="11" fill="#F0EEC0"/><g fill="#4A3829"><ellipse cx="50" cy="33" rx="1.8" ry="3"/><ellipse cx="50" cy="70" rx="1.8" ry="3"/><ellipse cx="29" cy="52" rx="3" ry="1.8"/><ellipse cx="71" cy="52" rx="3" ry="1.8"/><ellipse cx="35" cy="37" rx="2" ry="3" transform="rotate(-45 35 37)"/><ellipse cx="65" cy="67" rx="2" ry="3" transform="rotate(-45 65 67)"/><ellipse cx="65" cy="37" rx="2" ry="3" transform="rotate(45 65 37)"/><ellipse cx="35" cy="67" rx="2" ry="3" transform="rotate(45 35 67)"/></g>',
+    15:apple,
+    16:'<path d="M50 9C66 9 68 29 73 40C80 52 89 59 85 73C80 96 20 96 15 73C11 57 23 49 28 36C33 23 36 9 50 9Z" fill="#527E43" stroke="#3D652F" stroke-width="2"/><path d="M50 16C60 16 62 33 68 44C75 56 80 62 77 72C72 88 28 88 23 72C20 60 29 52 34 39C39 27 41 16 50 16Z" fill="#D8E79A"/><ellipse cx="50" cy="65" rx="16" ry="18" fill="#A97043" stroke="#895632" stroke-width="2"/><path d="M42 61Q43 54 49 53" fill="none" stroke="#D8A574" stroke-width="3" stroke-linecap="round"/>',
+    17:'<path d="M36 28L34 12L45 19L52 9L57 20L68 13L65 31Z" fill="#C8444F"/><circle cx="50" cy="57" r="34" fill="#D94D59" stroke="#AE3545" stroke-width="2"/><circle cx="57" cy="60" r="23" fill="#F7D8BC"/>'+dots([[47,49],[58,46],[67,53],[44,60],[56,57],[68,65],[51,70],[60,73]],'#C92F4C',4.8)+'<path d="M24 50Q26 36 37 32" fill="none" stroke="#F59A91" stroke-width="4" stroke-linecap="round"/>',
+    18:'<path d="M50 30C49 18 54 13 62 11" fill="none" stroke="#78B85B" stroke-width="7" stroke-linecap="round"/><path d="M49 29C25 18 12 34 15 57C17 78 28 91 39 86C46 83 47 82 51 85C57 91 65 89 71 83C86 75 90 48 81 34C74 24 61 25 49 29Z" fill="#F4B942" stroke="#D79727" stroke-width="2"/><path d="M50 31C34 42 36 72 42 83M53 31C68 44 68 70 61 84" fill="none" stroke="#DBA02C" stroke-width="3"/><path d="M26 47Q27 37 35 36" fill="none" stroke="#FFE7A1" stroke-width="4" stroke-linecap="round"/>',
+    19:'<ellipse cx="50" cy="59" rx="39" ry="31" fill="#E9534B" stroke="#BE3D3B" stroke-width="2"/><path d="M50 29L35 22L37 33L20 34L36 42L50 37L64 44L64 33L81 31L63 28L65 18Z" fill="#8BCB72"/><path d="M22 58Q23 47 31 45" fill="none" stroke="#FFB0A0" stroke-width="4" stroke-linecap="round"/>',
+    20:'<path d="M18 25C17 53 32 68 51 67C68 66 79 52 85 37L91 40C90 73 69 91 43 87C19 83 8 55 12 29Z" fill="#F6D45E" stroke="#D5AC35" stroke-width="2.5"/><path d="M18 37C22 68 40 81 57 76C70 73 79 62 84 52" fill="none" stroke="#FFE99A" stroke-width="4" stroke-linecap="round"/><path d="M12 29L10 19L18 17L20 28M85 37L89 28L95 31L91 41" fill="#9D7741" stroke="#9D7741" stroke-width="3" stroke-linejoin="round"/>',
+    21:'<path d="M65 33C53 17 58 8 65 7C72 13 73 22 72 29C80 13 91 15 93 20C91 30 81 36 72 39Z" fill="#8BCB72"/><path d="M50 29C60 23 78 33 78 44C77 55 27 91 15 89C8 82 35 36 50 29Z" fill="#F39A43" stroke="#D77B2D" stroke-width="2"/><path d="M48 40L55 47M35 57L43 61M62 51L66 43M27 73L32 75" stroke="#FFE0A7" stroke-width="3" stroke-linecap="round"/>',
+    22:'<path d="M14 83C20 73 17 53 34 35C50 19 72 15 88 12C82 29 85 52 68 69C50 86 29 80 14 83Z" fill="#B96C83" stroke="#925268" stroke-width="2"/><path d="M30 66C40 51 51 37 70 29M40 73C55 67 65 57 72 45" fill="none" stroke="#E6A6B1" stroke-width="3" stroke-linecap="round"/>',
+    23:'<path d="M57 23C77 22 87 39 83 58C78 81 53 94 32 86C12 79 13 59 26 46C40 32 39 24 57 23Z" fill="#F5B743" stroke="#D8952C" stroke-width="2"/><path d="M58 26C77 26 84 42 80 58C73 52 64 43 49 38C48 31 52 27 58 26Z" fill="#EE8050"/>'+stem+leaf+'<path d="M29 64Q27 74 37 77" fill="none" stroke="#FFE4A0" stroke-width="4" stroke-linecap="round"/>',
+    24:'<ellipse cx="52" cy="43" rx="20" ry="35" transform="rotate(20 52 43)" fill="#F6D366" stroke="#D6AF3D" stroke-width="2"/><g transform="rotate(20 52 43)" fill="none" stroke="#DDBB48" stroke-width="2"><path d="M44 12V75M52 9V78M60 13V74M34 27H70M32 38H72M32 49H72M34 60H70"/></g><path d="M39 90C17 77 12 49 17 31C34 43 43 62 47 77C59 55 73 43 89 39C84 70 70 89 39 90Z" fill="#8DC46D" stroke="#619F4C" stroke-width="2"/><path d="M40 89C45 64 63 50 75 47C66 68 56 82 40 89Z" fill="#B4DC8B"/>',
+    25:'<path d="M72 24L80 12L89 18L82 32Z" fill="#9A8050"/><path d="M75 23C91 31 85 46 73 59C56 77 35 94 20 86C6 78 17 61 33 46C49 31 62 14 75 23Z" fill="#609D54" stroke="#427C40" stroke-width="2.5"/><path d="M72 30C57 40 35 62 23 78M80 38C66 57 45 76 31 84" fill="none" stroke="#A5CD7D" stroke-width="2.5" stroke-linecap="round"/>',
+    26:'<path d="M82 15C95 20 91 39 79 58C64 81 38 94 20 85C7 78 14 62 28 57C51 49 60 29 66 20C71 13 76 12 82 15Z" fill="#8CC46B" stroke="#588F43" stroke-width="3"/><path d="M77 25C68 51 48 69 25 75" fill="none" stroke="#C9E7A4" stroke-width="3" stroke-linecap="round"/>'+dots([[64,43],[53,58],[38,69],[70,53],[55,70],[30,79]],'#598F43',2),
+    27:florets('#F6E9CC','#CDBB98'),
+    28:'<g transform="rotate(-28 50 50)"><path d="M66 30C77 28 87 41 85 57C83 80 61 93 37 89C16 86 10 70 21 59C31 49 45 53 53 40C57 33 59 30 66 30Z" fill="#8C4EAA" stroke="#69377F" stroke-width="2"/><path d="M69 29L76 12L84 15L77 33L87 36L73 40L68 51L63 40L51 39L60 31L57 23Z" fill="#8CC875" stroke="#619F4C" stroke-width="1.5"/><path d="M29 65C23 72 27 78 36 79" fill="none" stroke="#D3A6E7" stroke-width="4" stroke-linecap="round"/></g>',
+    29:'<path d="M53 10C65 7 72 15 68 29L62 49C62 56 79 61 76 77C73 96 36 97 27 80C19 65 33 55 39 46C44 36 40 14 53 10Z" transform="rotate(25 50 50)" fill="#E9B96F" stroke="#C5914B" stroke-width="2"/><path d="M54 12L57 5L63 6L62 13" fill="#8E7549"/><path d="M36 74Q35 83 44 85" fill="none" stroke="#FFE1A8" stroke-width="4" stroke-linecap="round"/>',
+    30:'<circle cx="50" cy="51" r="36" fill="#91C975" stroke="#609D4D" stroke-width="2"/><path d="M50 86C20 78 14 52 22 34C38 35 48 48 51 59C55 39 68 28 82 34C88 56 75 80 50 86Z" fill="#B5DC90" stroke="#70AA57" stroke-width="2"/><path d="M50 85C34 68 34 43 41 29C45 21 55 21 61 30C70 46 64 70 50 85Z" fill="#D4ECAF" stroke="#78AE5D" stroke-width="2"/><path d="M50 86V38M50 72L27 52M50 72L75 51" fill="none" stroke="#F0F6D9" stroke-width="2.5"/>',
+    31:'<circle cx="50" cy="52" r="38" fill="#9C6C48" stroke="#775034" stroke-width="2"/><ellipse cx="50" cy="55" rx="30" ry="29" fill="#FFF6E5"/><ellipse cx="50" cy="55" rx="22" ry="21" fill="#E9DCC4"/><path d="M23 35Q32 16 49 17M75 31L67 24" fill="none" stroke="#C69B70" stroke-width="3" stroke-linecap="round"/>',
+    32:'<path d="M32 88L22 28L34 25L43 76L43 14H55L54 75L66 24L78 27L66 90Z" fill="#B9DF8E" stroke="#78AA55" stroke-width="2"/><path d="M25 34C12 34 12 18 23 18C25 7 39 10 39 20C49 25 40 38 25 34ZM44 23C35 17 39 6 48 8C54 1 65 8 60 17C65 26 53 31 44 23ZM66 33C57 26 63 15 71 17C78 8 90 16 84 25C94 32 82 42 66 33Z" fill="#80BC60"/><path d="M30 42L38 83M48 34L48 83M68 41L60 83" stroke="#E0F1BC" stroke-width="2.5"/>',
+    33:'<path d="M48 37L30 13L45 20L43 5L53 20L63 6L62 23L77 16L59 40Z" fill="#8DC775" stroke="#619F4C" stroke-width="2"/><ellipse cx="51" cy="61" rx="27" ry="32" fill="#F2C450" stroke="#CF9E32" stroke-width="2"/><path d="M29 43L66 87M24 60L51 92M36 34L77 77M49 30L79 61M72 42L35 87M78 59L51 92M65 33L25 75M51 30L23 59" fill="none" stroke="#D6A837" stroke-width="2"/>',
+    34:'<ellipse cx="50" cy="52" rx="37" ry="38" fill="#D6CD83" stroke="#AAA565" stroke-width="2"/><path d="M24 29Q50 43 76 28M16 49Q50 65 84 47M20 70Q50 84 81 66M37 17Q22 51 36 86M62 16Q78 51 65 87M12 37L87 78M13 76L88 35" fill="none" stroke="#F4ECC0" stroke-width="2.5"/>',
+    35:'<ellipse cx="50" cy="53" rx="38" ry="36" fill="#DDE8A2" stroke="#B3C47D" stroke-width="2"/><path d="M29 30Q20 53 32 78M50 19Q39 53 50 87M72 30Q82 54 70 78" fill="none" stroke="#C5D68C" stroke-width="2"/><path d="M49 18L52 10" stroke="#967B4E" stroke-width="5" stroke-linecap="round"/>',
+    36:leafy('#A5D37E','#659F4C'),
+    37:'<path d="M44 60L29 12C42 17 49 34 52 44L55 7C65 20 62 39 59 48L79 17C81 35 69 53 62 65Z" fill="#78B765" stroke="#548F45" stroke-width="2"/><path d="M43 48L62 52L57 88C55 95 36 92 34 85Z" fill="#F4F0D9" stroke="#B9C49E" stroke-width="2"/><path d="M43 49L39 68Q49 73 59 69L62 52" fill="#B7D88E"/><path d="M37 91L32 97M46 92L46 98M54 91L59 97" stroke="#D8CBAE" stroke-width="2"/>',
+    38:'<path d="M40 61C17 57 12 35 20 23C29 27 34 13 46 17C55 8 70 15 73 23C89 23 91 43 78 50C72 62 59 62 51 66Z" fill="#91C773" stroke="#619F4D" stroke-width="2"/><path d="M30 91L43 35L52 29L43 92ZM48 91L57 42L65 35L60 91Z" fill="#E77C83" stroke="#C55765" stroke-width="2"/><path d="M47 43L29 32M47 43L65 28M51 49L76 42" fill="none" stroke="#D0E9B2" stroke-width="2"/>',
+    39:'<path d="M9 31C9 70 27 88 50 88C74 88 92 69 92 31Z" fill="#78B65D" stroke="#548F43" stroke-width="2"/><path d="M15 31C16 65 30 81 50 81C71 81 85 64 86 31Z" fill="#EDF3CB"/><path d="M20 31C21 61 33 76 50 76C68 76 80 60 81 31Z" fill="#F16E78"/><g fill="#553B3D"><ellipse cx="35" cy="45" rx="2.5" ry="4"/><ellipse cx="51" cy="43" rx="2.5" ry="4"/><ellipse cx="66" cy="45" rx="2.5" ry="4"/><ellipse cx="43" cy="59" rx="2.5" ry="4"/><ellipse cx="59" cy="59" rx="2.5" ry="4"/></g>',
+    40:'<path d="M47 31L48 13L60 11L57 32Z" fill="#8BAA59"/><ellipse cx="50" cy="59" rx="40" ry="29" fill="#EF9940" stroke="#C9782C" stroke-width="2"/><ellipse cx="50" cy="59" rx="23" ry="30" fill="#F5AA4D" stroke="#D98935" stroke-width="2"/><path d="M50 30C42 45 42 74 50 88" fill="none" stroke="#D98935" stroke-width="2"/>'
+  };
+
+function illustration(w,b){
+ var p=(w-4)/36;
+ var grow=(-9+15*p);
+ var cx=111+grow*.35,cy=145;
+ var rx=31+17*p,ry=32+16*p;
+ var size=w<=5?23:w<=8?42+ (w-6)*3:48+30*(w-9)/31;
+ var body='M80 59C72 51 69 40 72 29C75 13 91 7 103 12C112 16 115 23 115 30C115 33 118 36 121 39C123 41 119 43 116 43C117 46 117 48 116 50C116 55 111 57 104 57L104 65'+
+  'C105 72 115 75 124 79C133 84 137 92 132 99C129 103 130 106 134 108C'+(151+grow*.6)+' 115 '+(167+grow)+' 124 '+(170+grow)+' 141C'+(174+grow)+' 160 '+(164+grow)+' 180 143 192C132 198 124 205 123 218L47 218'+
+  'C48 211 51 201 47 190C41 177 42 162 51 145C57 132 53 124 52 110C51 96 52 82 65 75C75 70 81 67 80 59Z';
+ return '<svg class="atbs-art" viewBox="0 0 190 224" role="img" aria-label="Illustration: baby about the size of '+article(b[0])+b[0]+'">'+
+ '<defs><radialGradient id="atbs-glow"><stop offset="0" style="stop-color:var(--bs-a);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--bs-a);stop-opacity:0"/></radialGradient>'+
+ '<linearGradient id="atbs-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bs-a);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--bs-a);stop-opacity:.09"/></linearGradient></defs>'+
+ '<circle cx="99" cy="115" r="91" fill="url(#atbs-glow)"/>'+
+ '<circle cx="99" cy="115" r="82" fill="none" class="atbs-orbit"/>'+
+ '<path d="M22 153C8 126 26 112 20 88M18 132C9 128 7 120 8 114C17 115 22 122 18 132ZM20 112C28 109 31 102 29 96C21 98 17 104 20 112ZM17 150C27 147 31 140 30 134C21 135 16 141 17 150Z" class="atbs-branch"/>'+
+ '<path d="M158 41l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z" class="atbs-star"/>'+
+ '<circle cx="29" cy="55" r="1.6" class="atbs-star"/><circle cx="177" cy="104" r="1.5" class="atbs-star"/>'+
+ '<path d="M113 24C106 5 82 5 71 17C62 26 65 37 62 47C60 58 54 66 48 74C63 76 77 67 83 55L85 38C90 27 101 22 113 24Z" class="atbs-hair"/>'+
+ '<path d="'+body+'" fill="var(--bg,#06050A)" class="atbs-body"/>'+
+ '<path d="'+body+'" fill="url(#atbs-fill)" class="atbs-body"/>'+
+ '<path d="M114 25C110 9 89 6 78 15C69 22 69 32 69 42C68 53 61 63 53 71C66 69 77 62 81 52C81 39 85 31 94 25C101 21 108 22 114 25Z" class="atbs-hair"/>'+
+ '<path d="M104 35q3 2 6 0" fill="none" class="atbs-arm"/>'+
+ '<path d="M72 83C59 104 59 137 66 159C71 175 83 185 99 190C105 192 111 190 115 187" fill="none" class="atbs-arm"/>'+
+ '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" class="atbs-womb"/>'+
+ '<svg x="'+(cx-size/2).toFixed(1)+'" y="'+(cy-size/2).toFixed(1)+'" width="'+size.toFixed(1)+'" height="'+size.toFixed(1)+'" viewBox="0 0 100 100" aria-hidden="true" class="atbs-fruit">'+(ART[w]||'')+'</svg>'+
+ '<path d="M89 200L91 218" fill="none" class="atbs-arm"/>'+
+ '</svg>';
+}
+function card(){
+ if(!enabled())return '';
+ if(locked())return '<div class="atbs-gate">'+herLock()+'</div>';
+ if(!H.lmp)return '';
+ if(savedKey!==key()){selected=null;savedKey=key();}
+ var cw=window.ATBabyData.current();
+ if(!isFinite(cw))return '';
+ var w=Math.max(4,Math.min(40,selected==null?cw:selected)),b=window.ATBabyData.weeks[w];
+ var tri=w<14?1:w<28?2:3,due=add(H.lmp,280),left=Math.max(0,hDiff(due,todayIso()));
+ var pct=Math.max(0,Math.min(100,hDiff(todayIso(),H.lmp)/280*100));
+ var len=b[2]==null?'–':b[2]+' <small>cm</small>';
+ var wt=b[3]?(b[3]>=1000?(b[3]/1000).toFixed(2)+' <small>kg</small>':b[3]+' <small>g</small>'):'–';
+ var status=selected!=null&&w!==cw?'<button type="button" class="atbs-now" data-atbs="now">Back to current week</button>':
+   (w===cw?'Current week':'') ;
+ var sub='Trimester '+tri;
+ if(cw<4||cw>40){
+   if(selected==null)status=cw<4?'Starts at week 4':'Showing week 40';
+ }
+ return '<section class="rcard atbs" id="atbs-card" aria-label="Pregnancy: baby this week" data-week="'+w+'">'+
+ '<div class="atbs-head"><div class="lbl">Pregnancy</div><div class="atbs-nav">'+
+ '<button type="button" data-atbs="-1" aria-label="Previous week"'+(w<=4?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+ '<span>'+sub+'</span>'+
+ '<button type="button" data-atbs="1" aria-label="Next week"'+(w>=40?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'+
+ '</div></div>'+
+ '<div class="atbs-main">'+illustration(w,b)+
+ '<div class="atbs-copy" aria-live="polite"><h2 class="atbs-week">Week '+w+'</h2>'+
+ (status?'<div class="atbs-status">'+status+'</div>':'')+
+ '<div class="atbs-divider"></div><p class="atbs-size">Baby is about the size of '+article(b[0])+'<em>'+b[0]+'</em></p></div></div>'+
+ '<div class="atbs-stats"><div><div class="atbs-statname">Length</div><b>'+len+'</b><span>'+(b[2]==null?'too small to measure in cm yet':w<20?'head to bottom<br>(crown–rump)':'head to heel<br>(crown–heel)')+'</span></div>'+
+ '<div><div class="atbs-statname">Weight</div><b>'+wt+'</b><span>'+(b[3]?'average · WHO 50th centile':'only a few grams — not estimated before 14 weeks')+'</span></div></div>'+
+ '<div class="atbs-progress"><div class="atbs-track" aria-hidden="true"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
+ '<div class="atbs-due"><span>Due ≈ '+fmt(due,{day:'numeric',month:'long',year:'numeric'})+'</span><span>'+left+(left===1?' day':' days')+' to go</span></div></div>'+
+ '<div class="atbs-notes"><p>'+SOURCE+'</p></div>'+
+ '</section>';
+}
+var detailsOpen=false;
+var SOURCE='Approximate averages. Length is measured head to bottom up to week 19 and head to heel from week 20, so it jumps at week 20 (NHS). Weight = WHO fetal growth chart average (50th centile) from 14 weeks. Every baby grows differently — your scans are the best guide.';
+window.ATBabySize={
+ main:function(original){return card()||original;},
+ active:function(){return !!(enabled()&&H.lmp&&!locked());},
+ reset:function(){selected=null;savedKey=key();}
+};
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='atbs-details')detailsOpen=e.target.open;},true);
+document.addEventListener('click',function(e){
+ var btn=e.target.closest&&e.target.closest('[data-atbs]');
+ if(!btn||btn.disabled||!enabled()||locked()||!H.lmp)return;
+ e.preventDefault();
+ if(savedKey!==key()){selected=null;savedKey=key();}
+ var cw=window.ATBabyData.current(),v=btn.getAttribute('data-atbs');
+ if(v==='now')selected=null;
+ else{
+   selected=Math.max(4,Math.min(40,(selected==null?Math.max(4,Math.min(40,cw)):selected)+(+v)));
+   if(selected===cw)selected=null;
+ }
+ var old=document.getElementById('atbs-card');
+ if(old){
+   old.outerHTML=card();
+   var next=document.querySelector('#atbs-card [data-atbs="'+v+'"]');
+   if(next&&next.disabled)next=document.querySelector('#atbs-card [data-atbs]:not(:disabled)');
+   if(next)next.focus({preventScroll:true});
+ }
+});
+function clearStale(){
+ if(!enabled()){
+   document.querySelectorAll('#atbs-card,.atbs-gate').forEach(function(e){e.remove();});
+ }
+}
+document.addEventListener('change',function(e){
+ if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-hset')==='mode')clearStale();
+});
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('[data-hsave],[data-v178-stage]'))setTimeout(clearStale,0);
+});
+
+if(typeof tab!=='undefined'&&tab==='home'&&hmode==='her'&&window.ATBabySize.active())window.V178.paintHome();
+})();
+</script>
+<style id="athp-css">
+/* ===== Her parity in the current design (English) ===== */
+html:not([lang="pl"]) body #t-home .v178 .athp-tools,
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts,
+html:not([lang="pl"]) body #t-home .v178 .athp-mode,
+html:not([lang="pl"]) body #t-home .v178 .athp-gate{
+ --hp-a:#D68AFF;--hp-tx:var(--tx,#F5F3FA);--hp-mu:#C8C1D6;
+ box-sizing:border-box;width:100%;min-width:0;color:var(--hp-tx);
+}
+html[data-theme="red"] body #t-home .v178{--hp-custom:#FF707D}
+html[data-theme="red"] body #t-home .v178 :is(.athp-tools,.athp-alerts,.athp-mode){--hp-a:#FF707D}
+html[data-theme="orange"] body #t-home .v178 :is(.athp-tools,.athp-alerts,.athp-mode){--hp-a:#F79055}
+html[data-theme="blue"] body #t-home .v178 :is(.athp-tools,.athp-alerts,.athp-mode){--hp-a:#79AEFF}
+html[data-theme="bw"] body #t-home .v178 :is(.athp-tools,.athp-alerts,.athp-mode){--hp-a:#111;--hp-tx:#111;--hp-mu:#444}
+html[data-theme="custom"] body #t-home .v178 :is(.athp-tools,.athp-alerts,.athp-mode){--hp-a:var(--c-ac-tx);--hp-tx:var(--c-tx);--hp-mu:var(--c-mu)}
+html:not([lang="pl"]) body #t-home .v178 .athp-tools{display:grid;gap:8px;margin:10px 0}
+html:not([lang="pl"]) body #t-home .v178 .athp-tools button,
+html:not([lang="pl"]) body #t-home .v178 .athp-train{
+ box-sizing:border-box;min-width:0;width:100%;margin:0;border-radius:14px!important;
+ border:1px solid color-mix(in srgb,var(--hp-a) 30%,transparent)!important;
+ background:color-mix(in srgb,var(--hp-a) 7%,var(--card,#100C19))!important;
+ color:var(--hp-tx)!important;box-shadow:none!important;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:normal;
+}
+html:not([lang="pl"]) body #t-home .v178 :is(.athp-open,.athp-train){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;text-align:left;min-height:56px;width:100%}
+html:not([lang="pl"]) body #t-home .v178 .athp-train{background:color-mix(in srgb,var(--hp-a) 7%,var(--card,#100C19));border:1px solid color-mix(in srgb,var(--hp-a) 30%,transparent);border-radius:14px!important;color:var(--hp-tx);cursor:pointer}
+html:not([lang="pl"]) body #t-home .v178 :is(.athp-open,.athp-train)>span{min-width:0;flex:1;display:block}
+html:not([lang="pl"]) body #t-home .v178 :is(.athp-open,.athp-train) b{display:block;font-size:14px;font-weight:600;color:var(--hp-tx);line-height:1.3}
+html:not([lang="pl"]) body #t-home .v178 :is(.athp-open,.athp-train) small{display:block;font-size:11.5px;color:var(--hp-mu);line-height:1.35;margin-top:3px;white-space:normal;font-weight:400}
+html:not([lang="pl"]) body #t-home .v178 :is(.athp-open,.athp-train) i{font-style:normal;font-size:23px;color:var(--hp-a);line-height:1}
+html:not([lang="pl"]) body #t-home .v178 .athp-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html:not([lang="pl"]) body #t-home .v178 .athp-tools .athp-quick:has(>button:only-child){grid-template-columns:1fr}
+html:not([lang="pl"]) body #t-home .v178 .athp-tools .athp-quick button{padding:7px 3px;min-height:42px;font-size:11.5px;line-height:1.2;white-space:normal;text-align:center}
+html:not([lang="pl"]) body #t-home .v178 .athp-mode{padding:20px 18px;display:block}
+html:not([lang="pl"]) body #t-home .v178 .athp-mode .lbl{color:var(--hp-a)}
+html:not([lang="pl"]) body #t-home .v178 .athp-mode h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;line-height:1.05;font-weight:500;margin:8px 0;color:var(--hp-tx);overflow-wrap:anywhere}
+html:not([lang="pl"]) body #t-home .v178 .athp-mode p{margin:0;color:var(--hp-mu);font-size:13px;line-height:1.45}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts{display:grid;gap:8px;margin:0 0 12px}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts>*{margin:0;min-width:0;width:100%;box-sizing:border-box}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts .hban{display:grid;gap:6px}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts :is(.hbi,.athp-note){
+ display:flex;align-items:center;gap:6px;flex-wrap:wrap;box-sizing:border-box;padding:10px 12px;border-radius:14px;
+ border:1px solid color-mix(in srgb,var(--hp-a) 30%,transparent);background:color-mix(in srgb,var(--hp-a) 8%,var(--card,#100C19));color:var(--hp-tx);font-size:12.5px;line-height:1.4;
+}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts :is(.hbi,.athp-note)>span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts .athp-note small{display:block;color:var(--hp-mu);margin-top:2px}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts button{border-radius:10px!important;max-width:100%;background:transparent!important;color:var(--hp-tx)!important;border:1px solid color-mix(in srgb,var(--hp-a) 35%,transparent)!important}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts button[data-v161ap]{font-weight:700}
+html:not([lang="pl"]) body #t-home .v178 .athp-alerts :is(.lalert,.lalert2,.v161hw,.v161c){max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+html:not([lang="pl"]) body #athp-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0;box-sizing:border-box}
+html:not([lang="pl"]) body #athp-overview>*{min-width:0;max-width:100%;box-sizing:border-box;margin-top:0;margin-bottom:0;grid-column:1}
+html:not([lang="pl"]) body #t-her :is(.hnav,.lnav,.enav){display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:5px;width:100%;margin:0;box-sizing:border-box}
+html:not([lang="pl"]) body #t-her #athp-overview .hnav{grid-template-columns:repeat(5,minmax(0,1fr))}
+html:not([lang="pl"]) body #t-her #athp-overview .lnav{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not([lang="pl"]) body #t-her #athp-overview :is(.hnav,.lnav) button{min-width:0;width:100%;padding:8px 2px;white-space:normal;overflow-wrap:normal;hyphens:none;font-size:11px;line-height:1.2;border-radius:12px!important;text-align:center;box-sizing:border-box}
+html:not([lang="pl"]) body #t-her #athp-overview :is(svg,img,table){max-width:100%}
+html:not([lang="pl"]) body #t-her #athp-overview .hcard{overflow-wrap:break-word}
+@media(min-width:700px){
+ html:not([lang="pl"]) body #athp-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:not([lang="pl"]) body #athp-overview>*{grid-column:auto}
+ html:not([lang="pl"]) body #athp-overview>.full,
+ html:not([lang="pl"]) body #athp-overview>:is(.hnav,.lnav,p,button){grid-column:1/-1}
+}
+html[data-theme="bw"] body #t-her #athp-overview .hbadge{background:#eee!important;color:#111!important}
+html:not([lang="pl"]) body #t-her #athp-overview .lnav button.athp-show{display:flex!important;align-items:center;justify-content:center}
+html[data-theme="bw"] body #t-home .v178 .athp-tools button,
+html[data-theme="bw"] body #t-home .v178 .athp-alerts :is(.hbi,.athp-note),
+html[data-theme="bw"] body #t-home .v178 .athp-train{background:#fff!important;color:#111!important}
+html[data-theme="bw"] body #t-home .v178 .athp-alerts .v161c{background:#fff!important;color:#111!important;border-color:#111!important}
+html[data-theme="bw"] body #t-home .v178 .athp-alerts .v161c *{color:#111!important}
+html[data-theme="custom"][data-custom-mode="light"] body #t-home .v178 .athp-tools button,
+html[data-theme="custom"][data-custom-mode="light"] body #t-home .v178 .athp-alerts :is(.hbi,.athp-note){background:var(--c-card2)!important;color:var(--c-tx)!important}
+
+html:not([lang="pl"]) body #t-her #athp-overview .ecard .enav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;margin-top:10px}
+html:not([lang="pl"]) body #t-her #athp-overview button{box-sizing:border-box;max-width:100%;white-space:normal;height:auto;overflow:visible}
+html:not([lang="pl"]) body #t-home .v178 .athp-other{margin:10px 0 12px!important;position:relative;z-index:1}
+html:not([lang="pl"]) body #t-home .v178 .athp-other button.athp-train{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:48px!important;height:auto!important;padding:10px 14px!important;margin:0!important;
+ border-radius:14px!important;box-sizing:border-box!important;text-align:left!important;
+ background:color-mix(in srgb,var(--hp-a) 7%,var(--card,#100C19))!important;
+ border:1px solid color-mix(in srgb,var(--hp-a) 30%,transparent)!important;
+}
+html[data-theme="bw"] body #t-home .v178 .athp-other button.athp-train{background:#fff!important;color:#111!important}
+
+html:not([lang="pl"]) body #t-home .v178 .athp-tools button.athp-open{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:12px 14px!important;min-height:60px!important;height:auto!important;max-height:none!important;
+ border-radius:14px!important;text-align:left!important;white-space:normal!important;
+}
+html:not([lang="pl"]) body #t-home .v178 .athp-tools .athp-quick button{
+ padding:8px 3px!important;min-height:42px!important;height:auto!important;max-height:none!important;
+ border-radius:12px!important;text-align:center!important;white-space:normal!important;
+}
+
+</style>
+<script id="athp-js">
+(function(){
+'use strict';
+function en(){return window.LANG!=='pl'&&document.documentElement.lang!=='pl';}
+function locked(){return !!(typeof H!=='undefined'&&H&&H.pin&&!herPinOk);}
+function priv(){return locked()||(typeof Lok==='function'&&!Lok('her'));}
+var names={cycle:'Cycle',peri:'Perimenopause',meno:'Menopause',post:'Post-partum',preg:'Pregnancy'};
+var subs={
+ cycle:'Period predictions, phase tips, patterns and cycle sync',
+ peri:'Triggers, bone & muscle, nutrition and GP guidance',
+ meno:'Triggers, bone & muscle, nutrition and GP guidance',
+ post:'Recovery plan, bleeding, pain, feeding and mood',
+ preg:'Weight, blood pressure, movements and pregnancy guidance'
+};
+function parse(h){var t=document.createElement('template');t.innerHTML=h||'';return t.content;}
+function sortModes(root){
+ if(!en()||!root)return;
+ root.querySelectorAll('select[data-hset="mode"]').forEach(function(sel){
+   var order=['cycle','peri','meno','post','preg'],opts=Array.from(sel.options),value=sel.value;
+   var got=opts.map(function(o){return o.value;}).join(',');
+   if(got!==order.join(',')){
+     order.forEach(function(v){var o=opts.find(function(x){return x.value===v;});if(o)sel.appendChild(o);});
+     sel.value=value;
+   }
+   var post=Array.from(sel.options).find(function(x){return x.value==='post';});
+   if(post&&post.textContent!=='Post-partum')post.textContent='Post-partum';
+ });
+}
+var oldR=herR;
+herR=function(){
+ var el=document.getElementById('t-her'),r;
+ if(en()&&el&&typeof H!=='undefined'&&H&&(HV==='home'||HV===null||HV===''||typeof HV==='undefined')){
+   var f=parse(locked()?herLock():herHome());
+   f.querySelectorAll('.lbaby,.lstage').forEach(function(e){e.remove();});
+   if(!priv()&&herReady()){
+     var nav=Array.from(f.children).find(function(e){return e.matches('.hnav,.lnav');})||null;
+     if(!nav){f.appendChild(parse(herNav()));nav=f.querySelector('.hnav');}
+     // Navigation stays where users can see it without scrolling to the bottom.
+     if(nav)f.insertBefore(nav,f.firstChild);
+     // The v123 change hid the menopause doctor-report link, although this mode has no general report tab.
+     if((H.mode==='peri'||H.mode==='meno')&&nav){
+       var dr=nav.querySelector('[data-lgo="mrep"]');
+       if(dr)dr.classList.add('athp-show');
+     }
+     var urgent=Array.from(f.querySelectorAll('.lalert,.lalert2'));
+     for(var i=urgent.length-1;i>=0;i--)f.insertBefore(urgent[i],f.firstChild);
+   }else if(!locked()){
+     f.appendChild(parse('<button type="button" class="sm full" data-hv="set" style="width:100%;margin-top:10px">Her settings</button>'));
+   }
+   var holder=document.createElement('div');
+   holder.id='athp-overview';holder.className='hhome';holder.dataset.mode=locked()?'locked':H.mode;
+   holder.appendChild(f);
+   el.innerHTML='';el.appendChild(holder);
+ }else{
+   r=oldR.apply(this,arguments);
+ }
+ if(en()&&el){
+   sortModes(el);
+   if(tab==='her'){
+     var sb=document.querySelector('#secbar [data-go="home"],#secbar [data-athp]');
+     if(sb&&HV&&HV!=='home'){
+       sb.removeAttribute('data-go');sb.setAttribute('data-athp','overview');sb.textContent='‹ Her';
+     }else if(sb){
+       sb.removeAttribute('data-go');sb.setAttribute('data-athp','home');sb.textContent='‹ Her home';
+     }
+   }
+ }
+ return r;
+};
+
+function reminderHtml(){
+ if(!H||!H.show||priv())return '';
+ return herBannerHtml();
+}
+function conditionAlerts(){
+ if(!H||priv())return '';
+ try{
+   if(typeof eFlare==='function'&&eFlare(cur))return '<div class="athp-note"><span>🌸 Flare day — be kind to yourself<small>Score counts food only today</small></span><button type="button" class="sm" data-eflare="0">Undo</button></div>';
+   if(typeof pcLow==='function'&&pcLow(cur)&&!(typeof pcOther==='function'&&pcOther(cur)))return '<div class="athp-note"><span>🌙 Low-energy day — go easy<small>Score counts food only today</small></span><button type="button" class="sm" data-pcb="low" data-pcbd="'+cur+'">Undo</button></div>';
+ }catch(e){console.warn(e);}
+ return '';
+}
+
+window.ATHerParity={
+ enhance:function(html){
+   if(!en()||typeof H==='undefined'||!H)return html;
+   var f=parse(html),main=f.querySelector('.v178 > .main');
+   if(!main)return html;
+   var greet=main.querySelector(':scope > .greet');
+   // Remove duplicate lock fields from the inactive Her tab.
+   var inner=document.getElementById('t-her');
+   if(tab==='home'&&inner&&inner.querySelector('#hpin'))inner.innerHTML='';
+
+   if(locked()){
+     Array.from(main.children).forEach(function(c){if(c!==greet)c.remove();});
+     if(greet){var st=greet.querySelector('.st');if(st)st.textContent='Her is locked.';}
+     main.appendChild(parse('<div class="athp-gate">'+herLock()+'</div>'));
+     return f.firstElementChild.outerHTML;
+   }
+   var hero=main.querySelector(':scope > .cyc,:scope > .atbs,:scope > .atbs-gate');
+   var alerts='',legacy=null;
+   if(!priv()){
+     alerts=reminderHtml();
+     if(H.mode==='cycle'&&window.ATSyncHome)alerts+=window.ATSyncHome.html();
+     alerts+=conditionAlerts();
+     if(H.mode==='preg'||H.mode==='post'){
+       legacy=parse(herHome());
+       legacy.querySelectorAll('.lalert,.lalert2').forEach(function(a){alerts+=a.outerHTML;});
+     }
+   }
+   if(alerts){
+     var aa=document.createElement('div');aa.className='athp-alerts';aa.innerHTML=alerts;
+     if(greet)greet.after(aa);else main.prepend(aa);
+   }
+
+   if(!priv()&&(H.mode==='peri'||H.mode==='meno'||H.mode==='post')){
+     var box=document.createElement('section');box.className='rcard athp-mode';
+     var title=names[H.mode],big='',desc='';
+     if(H.mode==='post'){
+       if(H.birth){big='Week '+Math.max(0,Math.floor(hDiff(todayIso(),H.birth)/7));desc='Recovery since '+fmt(H.birth,{day:'numeric',month:'long'});}
+       else{big='Post-partum';desc='Add your birth date to start your recovery plan.';}
+     }else if(H.mode==='peri'){
+       big='Perimenopause';desc='Track changing cycles, symptoms and wellbeing.';
+     }else{
+       big='Menopause';desc='Support your strength, bone health and everyday wellbeing.';
+     }
+     box.innerHTML=(title===big?'':'<div class="lbl">'+esc(title)+'</div>')+'<h2>'+esc(big)+'</h2><p>'+esc(desc)+'</p>';
+     if(hero){hero.replaceWith(box);hero=box;}
+     var cycStage=main.querySelector('[data-v178-stage="cycle"] .t2');
+     if(cycStage)cycStage.textContent='Cycle tracking & insights';
+     var foc=main.querySelector('.foc'),wel=main.querySelector('.wel');
+     if(foc){
+       foc.querySelector('.h').innerHTML=H.mode==='post'?'Gentle<br>Recovery':'Strength<br>&amp; Bone';
+       foc.querySelector('.s').textContent=H.mode==='post'?'Follow your week-by-week recovery plan.':'Build strength and support your bones.';
+     }
+     if(wel){
+       wel.querySelector('.q').textContent='Listen to your body';
+       wel.querySelector('.s').textContent=H.mode==='post'?'Rest, nourishment and gradual movement.':'Regular strength training, restful sleep and balanced meals.';
+     }
+     var wk=main.querySelector('.wk .note > span');if(wk)wk.textContent='Track how you feel throughout the week.';
+     var gst=main.querySelector('.greet .st');if(gst)gst.textContent='Trust your body. Flow with your rhythm.';
+   }
+
+   var nav=document.createElement('section');nav.className='athp-tools';nav.setAttribute('aria-label','Her tracking and tools');
+   var m=H.mode,mn=m==='peri'||m==='meno';
+   var cal=mn?'mcal':'cal',log=mn?'mlog':'log',rep=mn?'mrep':m==='post'?'pprep':'rep';
+   var consent=typeof Lok!=='function'||Lok('her');
+   nav.innerHTML='<button type="button" class="athp-open" data-athp="overview"><span><b>'+esc((names[m]||'Her')+(consent?(herReady()?' overview':' setup'):' setup'))+'</b><small>'+esc(consent&&herReady()?(subs[m]||subs.cycle):'Set up Her to start tracking')+'</small></span><i aria-hidden="true">›</i></button>'+
+     '<div class="athp-quick">'+
+     (consent&&herReady()?'<button type="button" data-athp="'+cal+'">Calendar</button><button type="button" data-athp="'+log+'">Log today</button><button type="button" data-athp="'+rep+'">Report</button>':'')+
+     '<button type="button" data-athp="set">Settings</button></div>';
+   if(hero)hero.after(nav);else if(greet)greet.after(nav);
+
+   var week=main.querySelector('.wk .note');
+   if(week&&mn){week.removeAttribute('data-v178');week.setAttribute('data-athp','mcal');}
+   return f.firstElementChild.outerHTML;
+ },
+ otherHome:function(el,kind){
+   if(!en()||!el||typeof H==='undefined'||!H)return;
+   var main=el.querySelector('.v178 > .main');if(!main)return;
+   var h='';
+   // Training and Diet previously showed Her reminders and condition notices.
+   if(priv())return;
+   h+=conditionAlerts();
+   h+=reminderHtml();
+   if(kind==='train'){
+     try{
+       if(H.show&&H.mode==='cycle'&&herReady()){
+         var i=herInfo(cur);
+         h+='<button type="button" class="athp-open athp-train" data-athp="herhome"><span><b>'+esc(i.ph)+' · day '+i.cd+'</b>'+(H.nudges?'<small>'+esc(PHT[i.ph].tr.split('.')[0])+'. </small>':'')+'</span><i aria-hidden="true">›</i></button>';
+       }
+     }catch(e){console.warn(e);}
+   }
+   if(h){
+     var a=document.createElement('div');a.className='athp-alerts athp-other';a.innerHTML=h;var gr=main.firstElementChild;if(kind==='train'&&gr&&!gr.matches('.hero'))gr.after(a);else main.prepend(a);
+   }
+ }
+};
+
+document.addEventListener('click',function(e){
+ if(!en()||!e.target.closest)return;
+ var un=e.target.closest('[data-hpu]');
+ if(un){
+   var card=un.closest('.card'),input=card&&card.querySelector('#hpin');
+   if(input&&locked()){
+     e.preventDefault();e.stopImmediatePropagation();
+     if(input.value===H.pin){
+       herPinOk=true;
+       document.querySelectorAll('#hpin').forEach(function(x){x.value='';});
+       render();
+     }else toast('Wrong PIN');
+     return;
+   }
+ }
+ var b=e.target.closest('[data-athp]');
+ if(!b){
+   // Prevent changing the life stage from a stale screen while locked.
+   var st=e.target.closest('[data-v178-stage]');
+   if(st&&locked()){e.preventDefault();e.stopImmediatePropagation();}
+   return;
+ }
+ e.preventDefault();e.stopImmediatePropagation();
+ var v=b.getAttribute('data-athp');
+ if(v==='home'||v==='herhome'){tab='home';hmode='her';render();scrollTo(0,0);return;}
+ if(v==='overview'){herGo('home');return;}
+ if(locked()){herGo('home');return;}
+ try{if(!H.show){H.show=true;herSave();}}catch(x){}
+ if(v==='mlog'&&window.ATHerToday)window.ATHerToday();
+ herGo(v);
+},true);
+
+// Moving between screens must not leave private Her data in an inactive tab.
+var oldRender=render;
+render=function(){
+ var r=oldRender.apply(this,arguments);
+ if(en()&&typeof H!=='undefined'&&H){
+   sortModes(document.getElementById('t-her'));
+   if(tab==='home'&&window.ATSyncHome)try{window.ATSyncHome.bind();}catch(e){}
+ }
+ return r;
+};
+var el=document.getElementById('t-her');
+if(el)new MutationObserver(function(){sortModes(el);}).observe(el,{childList:true,subtree:false});
+})();
+
 </script>
 </body></html>
