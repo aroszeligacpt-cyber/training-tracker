@@ -2938,7 +2938,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v191 · 31 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v192 · 1 Jan 2027</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4946,7 +4946,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v191 · 31 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v192 · 1 Jan 2027</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -7282,7 +7282,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v191 · 31 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v192 · 1 Jan 2027 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -19220,7 +19220,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v191 · 31 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v192 · 1 Jan 2027</div>
   </div>
 </div>
 <script id="v177gate">
@@ -25141,6 +25141,1447 @@ if(el)new MutationObserver(function(){sortModes(el);}).observe(el,{childList:tru
 })();
 </script>
 <!-- ATF-THEME-FIX-V1-END -->
+<!-- ATF-STRETCH-V192-START -->
+<style>
+/* AT Fitness v192 — Stretching Creator & Her Relaxation */
+.atst-card{border:1px solid color-mix(in srgb,var(--tx) 12%,transparent);border-radius:var(--r,14px);background:var(--card);color:var(--tx);padding:14px;box-sizing:border-box;width:100%;min-width:0}
+.atst-card *{box-sizing:border-box}
+.atst-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.atst-head h2,.atst-head h3{margin:0;color:var(--tx);font-size:17px;line-height:1.25}
+.atst-sub{color:var(--mu);font-size:12.5px;line-height:1.45;margin:4px 0 0}
+.atst-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.atst-between{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.atst-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.atst-chip{appearance:none;border:1px solid color-mix(in srgb,var(--tx) 16%,transparent);background:var(--card2,var(--card));color:var(--tx);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;line-height:1.2;cursor:pointer;min-height:34px;max-width:100%;transition:background .15s,border-color .15s,color .15s}
+.atst-chip.on{background:var(--ac);border-color:var(--ac);color:var(--on,#fff)}
+.atst-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:8px 0}
+.atst-seg button{appearance:none;border:1px solid color-mix(in srgb,var(--tx) 16%,transparent);background:var(--card2,var(--card));color:var(--tx);border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:38px;text-align:center}
+.atst-seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on,#fff)}
+.atst-item{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid color-mix(in srgb,var(--tx) 11%,transparent);border-radius:12px;background:var(--card2,var(--card));margin-bottom:8px;min-width:0}
+.atst-ico{flex:0 0 42px;width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac2,var(--ac));display:flex;align-items:center;justify-content:center}
+.atst-ico svg{width:28px;height:28px;display:block}
+.atst-meta{flex:1;min-width:0}
+.atst-meta b{display:block;font-size:14px;color:var(--tx);line-height:1.3;word-break:break-word}
+.atst-meta small{display:block;color:var(--mu);font-size:12px;line-height:1.35;margin-top:2px}
+.atst-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac2,var(--ac));letter-spacing:.01em}
+.atst-acts{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:6px}
+.atst-acts button{min-height:32px;padding:4px 8px;font-size:12px}
+.atst-player{text-align:center;padding:16px 14px}
+.atst-pfig{width:88px;height:88px;margin:6px auto 10px;border-radius:20px;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac2,var(--ac));display:flex;align-items:center;justify-content:center}
+.atst-pfig svg{width:62px;height:62px;display:block}
+.atst-timer{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:8px 0 4px;color:var(--tx);font-variant-numeric:tabular-nums}
+.atst-side{font-size:13px;font-weight:700;color:var(--ac2,var(--ac));margin-bottom:6px}
+.atst-prog{height:6px;border-radius:999px;background:color-mix(in srgb,var(--tx) 12%,transparent);overflow:hidden;margin:10px 0 12px}
+.atst-prog>i{display:block;height:100%;background:var(--ac);border-radius:999px;transition:width .25s ease}
+.atst-cues{text-align:left;margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--card2,var(--card));border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);font-size:13px;line-height:1.48;color:var(--tx)}
+.atst-cues p{margin:0 0 6px}
+.atst-cues p:last-child{margin-bottom:0}
+.atst-cues strong{color:var(--tx)}
+.atst-next{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--ac) 9%,transparent);font-size:12.5px;color:var(--tx);text-align:left}
+.atst-ready{margin:10px 0;padding:10px 12px;border-radius:11px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--tx);font-size:13px;font-weight:600}
+.atst-note{padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:12.5px;line-height:1.48;color:var(--tx);margin:8px 0}
+.atst-warn{padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--warn,#fbbf24) 45%,transparent);background:color-mix(in srgb,var(--warn,#fbbf24) 10%,transparent);font-size:12.5px;line-height:1.48;color:var(--tx);margin:8px 0}
+.atst-warn ul,.atst-note ul{margin:6px 0 0 18px;padding:0}
+.atst-warn li,.atst-note li{margin:3px 0}
+.atst-her-hero{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 24%,transparent);background:var(--card);border-radius:var(--r,14px);padding:15px 14px;margin-bottom:10px}
+.atst-her-art{position:absolute;right:10px;top:8px;width:54px;height:54px;color:var(--ac2,var(--ac));opacity:.28;pointer-events:none}
+.atst-breath{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent);margin:8px 0;font-size:13px;font-weight:600;color:var(--tx)}
+.atst-bdot{width:12px;height:12px;border-radius:50%;background:var(--ac);transition:transform 1s ease}
+.atst-bdot.in{transform:scale(1.45)}
+.atst-bdot.out{transform:scale(.75)}
+.atst-addbox{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+.atst-addlist{max-height:220px;overflow-y:auto;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.atst-addrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:var(--card2,var(--card));border:1px solid color-mix(in srgb,var(--tx) 10%,transparent);font-size:12.5px}
+.atst-lbl{display:block;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+.atst-input{width:100%;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);background:var(--card2,var(--card));color:var(--tx);font-size:14px}
+.atst-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.atst-btnrow>button{flex:1 1 120px;min-height:40px}
+</style>
+<script>
+(function(){
+if(window.__ATF192_STRETCH)return;
+window.__ATF192_STRETCH=true;
+
+function isEn(){return window.LANG!=='pl'&&document.documentElement.lang!=='pl';}
+function escH(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]});}
+
+// ---- Clean theme-colored line-figure SVGs (no external images) ----
+var ICONS={
+  neck:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="10" r="4.5"/><path d="M12 28v-6a6 6 0 0 1 12 0v6"/><path d="M24 10c2.5 0 4 1.5 4 4" opacity=".6"/></svg>',
+  upper:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="9" r="3.5"/><path d="M18 13v11M9 17l9-2 9 2M14 30l4-6 4 6"/></svg>',
+  arm:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="3.5"/><path d="M16 13v12M16 16l9-5M16 18l-6 5M13 31l3-6 3 6"/></svg>',
+  back:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="16" r="3"/><path d="M12 18c4-5 10-5 14 0M11 26v-7M25 26v-7M8 26h20" opacity=".9"/></svg>',
+  hip:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="9" r="3"/><path d="M14 12v8l8 2v7M14 20l-6 7h5M14 15l7-2"/></svg>',
+  leg:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="24" r="3"/><path d="M13 24h9l5-13M22 24l6 3M17 24v-6"/></svg>',
+  ankle:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v15l11 4M11 28h16"/><path d="M19 15c3 1 5 3 5 6" opacity=".6"/></svg>',
+  relax:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="11" r="3.5"/><path d="M18 15v8M11 24c3-2 11-2 14 0M10 27h16"/><path d="M12 18l6-2 6 2"/></svg>'
+};
+var HER_MOON_SVG='<svg class="atst-her-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 12a18 18 0 1 0 14 28A14 14 0 1 1 38 12Z"/><path d="M44 46c4-4 8-5 12-4-1 4-4 8-9 9-2 .4-3-.5-3-2v-3Z"/><path d="M40 52c2-3 5-5 8-6"/></svg>';
+
+// ---- 18 Muscle Groups ----
+var MUSCLES=[
+  {id:'neck',name:'Neck'},
+  {id:'upper_traps',name:'Upper Traps'},
+  {id:'chest',name:'Chest'},
+  {id:'lats',name:'Lats'},
+  {id:'shoulders',name:'Shoulders & Rotator Cuff'},
+  {id:'biceps',name:'Biceps'},
+  {id:'triceps',name:'Triceps'},
+  {id:'forearms',name:'Forearms'},
+  {id:'thoracic',name:'Upper Back / Thoracic'},
+  {id:'lower_back',name:'Lower Back'},
+  {id:'hip_flexors',name:'Hip Flexors'},
+  {id:'glutes',name:'Glutes'},
+  {id:'piriformis',name:'Piriformis'},
+  {id:'adductors',name:'Adductors'},
+  {id:'quads',name:'Quads'},
+  {id:'hamstrings',name:'Hamstrings'},
+  {id:'calves',name:'Calves & Soleus'},
+  {id:'ankles',name:'Ankles'}
+];
+var MUSCLE_MAP={};MUSCLES.forEach(function(m){MUSCLE_MAP[m.id]=m.name;});
+
+// ---- Researched Stretching Library (54 stretches across all 18 groups) ----
+var STRETCH_LIB=[
+  // Neck
+  {id:'nk1',name:'Seated Chin Tuck & Retraction',muscle:'neck',type:'dynamic',bi:false,sec:30,reps:'8 slow reps',lvl:1,icon:'neck',
+   setup:'Sit or stand tall with eyes level and shoulders relaxed.',
+   cues:'Glide chin straight back gently to lengthen the back of your neck; pause 2 s and release.',
+   mistakes:'Tipping head up or down, or shrugging shoulders.',
+   easier:'Lie on your back on a thin pillow and press the back of your head down lightly.',
+   harder:'Hold 5 s isometric retraction against light fingertip resistance.'},
+  {id:'nk2',name:'Levator Scapulae Stretch',muscle:'neck',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'neck',
+   setup:'Sit tall, anchor one hand under the chair seat, turn nose 45 deg toward the opposite armpit.',
+   cues:'Gently guide the back of your head down toward your front pocket while exhaling.',
+   mistakes:'Rounding the upper back or pulling aggressively on the neck.',
+   easier:'Leave your top hand off your head and let gravity create a mild stretch.',
+   harder:'Add a gentle 5 s isometric press of head into hand, then deepen on exhale (PNF).'},
+  {id:'nk3',name:'Front-Only Neck Half-Circles',muscle:'neck',type:'dynamic',bi:false,sec:30,reps:'6 slow arcs',lvl:1,icon:'neck',
+   setup:'Sit tall with relaxed jaw and shoulders.',
+   cues:'Drop chin to chest and roll slowly ear-to-shoulder across the front only.',
+   mistakes:'Rolling the head backward into full neck extension or rushing.',
+   easier:'Keep the arc small from collarbone to collarbone.',
+   harder:'Pause 3 s at each ear-to-shoulder end range with a slow exhale.'},
+  // Upper Traps
+  {id:'ut1',name:'Lateral Neck Tilt (Anchored Shoulder)',muscle:'upper_traps',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'neck',
+   setup:'Sit tall and hold the edge of your chair with one hand.',
+   cues:'Drop the opposite ear straight toward your shoulder while keeping nose pointing forward.',
+   mistakes:'Lifting the anchored shoulder or twisting the chin upward.',
+   easier:'Rest the anchored hand on your lap instead of holding the chair.',
+   harder:'Rest opposite fingertips lightly on the temple for gentle added weight.'},
+  {id:'ut2',name:'Strap / Doorway Shoulder Depression',muscle:'upper_traps',type:'static',bi:true,sec:25,reps:'',lvl:2,icon:'neck',
+   setup:'Stand holding a light band or sturdy chair back with one hand.',
+   cues:'Let the shoulder be drawn gently downward as you tilt your head away.',
+   mistakes:'Leaning your entire torso sideways.',
+   easier:'Perform seated with your arm hanging loosely by your side.',
+   harder:'Pair with 4 s slow exhales to let the upper trap melt further.'},
+  {id:'ut3',name:'Scapular Shrug-and-Drop Releases',muscle:'upper_traps',type:'dynamic',bi:false,sec:30,reps:'8 reps',lvl:1,icon:'upper',
+   setup:'Stand or sit tall, arms relaxed at your sides.',
+   cues:'Inhale to lift shoulders smoothly toward ears for 2 s; exhale fully to drop them down and back.',
+   mistakes:'Clenching the jaw or arching the lower back.',
+   easier:'Use smaller, gentle shoulder lifts.',
+   harder:'Follow each drop with a slow 3 s side neck tilt.'},
+  // Chest
+  {id:'ch1',name:'Doorway Pec Stretch (90 & 120 deg)',muscle:'chest',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'upper',
+   setup:'Place forearm on a doorframe at shoulder height (or slightly higher for lower fibres).',
+   cues:'Step forward with the same-side foot and rotate chest gently away, keeping ribs down.',
+   mistakes:'Overarching the lower back or letting the shoulder roll forward.',
+   easier:'Lower elbow slightly below shoulder height with a smaller step.',
+   harder:'Add a 5 s gentle isometric press into the doorframe, then relax deeper (PNF).'},
+  {id:'ch2',name:'Side-Lying Open-Book Pec Opener',muscle:'chest',type:'dynamic',bi:true,sec:35,reps:'6 slow reps/side',lvl:1,icon:'back',
+   setup:'Lie on your side with knees bent 90 deg and arms stacked in front.',
+   cues:'Sweep top arm across your chest toward the floor behind you, following with your eyes.',
+   mistakes:'Letting the top knee lift off the floor.',
+   easier:'Rest top knee on a pillow and stop at mild chest tension.',
+   harder:'Hold the open end range for 30 s with slow rib-expanding breaths.'},
+  {id:'ch3',name:'Behind-Back Clasped Chest Opener',muscle:'chest',type:'static',bi:false,sec:30,reps:'',lvl:2,icon:'upper',
+   setup:'Stand tall and interlace fingers behind your hips (or hold a towel).',
+   cues:'Draw shoulder blades together and down, then gently lift hands away from hips.',
+   mistakes:'Flaring the lower ribs or poking the chin forward.',
+   easier:'Hold a towel or strap wide behind your hips.',
+   harder:'Hinge slightly forward at the hips while keeping your spine long.'},
+  // Lats
+  {id:'lt1',name:'Kneeling Bench Lat Stretch',muscle:'lats',type:'static',bi:false,sec:35,reps:'',lvl:2,icon:'back',
+   setup:'Kneel facing a bench or chair, forearms resting on the edge, palms facing up.',
+   cues:'Sit hips back toward heels and let chest sink between arms while keeping ribs gently tucked.',
+   mistakes:'Dumping into lower-back arch instead of opening the shoulders.',
+   easier:'Stand with hands on a countertop and hinge hips back.',
+   harder:'Hold a dowel palms-up and add a 5 s PNF press down into the bench.'},
+  {id:'lt2',name:'Child’s Pose Side-Reach Lat Stretch',muscle:'lats',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'back',
+   setup:'From child’s pose, walk both hands to one side and place the outside hand on top.',
+   cues:'Anchor the opposite hip back toward your heel and breathe into the stretched side ribs.',
+   mistakes:'Lifting hips high off heels or shrugging shoulders.',
+   easier:'Place a cushion between hips and heels.',
+   harder:'Reach fingertips further out and press outer palm lightly into the mat.'},
+  {id:'lt3',name:'Doorframe Single-Arm Lat Hang',muscle:'lats',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'arm',
+   setup:'Grip a sturdy doorframe or rack at chest height with one hand.',
+   cues:'Hinge hips back and slightly away until a smooth pull runs from armpit to hip.',
+   mistakes:'Twisting the lower back or tensing the neck.',
+   easier:'Stand closer to the frame with less lean.',
+   harder:'Step the outside foot back and rotate ribs slightly downward.'},
+  // Shoulders & Rotator Cuff
+  {id:'sh1',name:'Cross-Body Posterior Shoulder Stretch',muscle:'shoulders',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'arm',
+   setup:'Stand or sit tall and bring one arm across your chest.',
+   cues:'Guide the arm near the elbow with your other forearm while keeping the shoulder blade down.',
+   mistakes:'Shrugging the stretched shoulder up toward your ear.',
+   easier:'Perform lying on your back to keep the shoulder blade pinned.',
+   harder:'Progress to a gentle side-lying sleeper stretch (stop at mild tension).'},
+  {id:'sh2',name:'Wall Angels (Scapular Slides)',muscle:'shoulders',type:'dynamic',bi:false,sec:35,reps:'8 slow reps',lvl:1,icon:'upper',
+   setup:'Stand with back, head, and forearms against a wall, feet 15 cm forward.',
+   cues:'Slide arms slowly overhead while keeping ribs soft and lower back neutral.',
+   mistakes:'Flaring lower ribs off the wall or shrugging.',
+   easier:'Perform lying flat on your back on the floor.',
+   harder:'Step feet closer to the wall and slow to 4 s up / 4 s down.'},
+  {id:'sh3',name:'Band / Dowel Shoulder Pass-Throughs',muscle:'shoulders',type:'dynamic',bi:false,sec:30,reps:'8 smooth reps',lvl:2,icon:'upper',
+   setup:'Hold a light band or broomstick wide in front of your thighs.',
+   cues:'Raise straight arms smoothly overhead and behind your back, then return.',
+   mistakes:'Bending elbows or arching the lower back.',
+   easier:'Use a wider grip or stop directly overhead.',
+   harder:'Narrow the grip slightly as range improves.'},
+  {id:'sh4',name:'Thread the Needle',muscle:'shoulders',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'back',
+   setup:'Start on all fours with wrists under shoulders and knees under hips.',
+   cues:'Slide one arm under the opposite armpit, resting shoulder and temple lightly; breathe into upper back.',
+   mistakes:'Shifting hips far out to the side.',
+   easier:'Rest shoulder and head on a folded towel or cushion.',
+   harder:'Reach the top arm overhead or behind your lower back.'},
+  // Biceps
+  {id:'bi1',name:'Wall Biceps Stretch',muscle:'biceps',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Stand sideways to a wall, palm flat behind you at shoulder height, elbow straight.',
+   cues:'Rotate chest gently away from the wall until you feel a stretch down the front of the arm.',
+   mistakes:'Letting the shoulder tip forward or bending the elbow.',
+   easier:'Place hand slightly lower on the wall.',
+   harder:'Turn fingers slightly downward and rotate chest a touch further.'},
+  {id:'bi2',name:'Seated Behind-Hip Biceps Stretch',muscle:'biceps',type:'static',bi:false,sec:30,reps:'',lvl:2,icon:'arm',
+   setup:'Sit on the floor, knees bent, hands behind you with fingers pointing away.',
+   cues:'Scoot hips gently forward while lifting your chest tall.',
+   mistakes:'Collapsing shoulders toward ears.',
+   easier:'Keep hips closer to your hands.',
+   harder:'Extend legs straight and lift sternum higher.'},
+  {id:'bi3',name:'Doorway Low-Angle Biceps Stretch',muscle:'biceps',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Grip a doorframe behind you at waist-to-mid-back height, palm facing forward.',
+   cues:'Step forward gently with chest proud and elbow straight.',
+   mistakes:'Over-straining the front of the shoulder joint.',
+   easier:'Take a smaller step forward.',
+   harder:'Slightly turn the forearm outward while holding tall posture.'},
+  // Triceps
+  {id:'tr1',name:'Overhead Triceps Stretch',muscle:'triceps',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Reach one arm overhead and bend the elbow so your hand rests between shoulder blades.',
+   cues:'Use the other hand to gently guide the elbow back and down while keeping ribs stacked.',
+   mistakes:'Arching the lower back or pushing the head forward.',
+   easier:'Hold a towel between both hands instead of reaching the elbow.',
+   harder:'Add a subtle side-bend away from the stretched arm.'},
+  {id:'tr2',name:'Bench Overhead Triceps & Lat Opener',muscle:'triceps',type:'static',bi:false,sec:30,reps:'',lvl:2,icon:'back',
+   setup:'Kneel facing a bench, rest elbows on the edge, bend elbows so hands move behind head.',
+   cues:'Sit hips back gently until the back of the upper arms lengthens.',
+   mistakes:'Collapsing the lower back.',
+   easier:'Perform standing with elbows on a high counter.',
+   harder:'Hold a light dowel behind your head.'},
+  {id:'tr3',name:'Cross-Over Elbow-Up Triceps Stretch',muscle:'triceps',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Bring one elbow across the front of your chest toward the opposite shoulder.',
+   cues:'Press gently on the elbow while keeping your shoulder blade relaxed down.',
+   mistakes:'Elevating the shoulder toward your ear.',
+   easier:'Keep the elbow slightly lower across the chest.',
+   harder:'Combine with a slow exhale and upright thoracic extension.'},
+  // Forearms
+  {id:'fa1',name:'Wrist Flexor Stretch (Palm-Up)',muscle:'forearms',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Extend one arm in front, palm facing up, fingers pointing toward the floor.',
+   cues:'Use your other hand to gently draw fingers and palm back toward you, elbow straight.',
+   mistakes:'Pulling only the fingertips instead of the whole palm.',
+   easier:'Keep a slight bend in the elbow.',
+   harder:'Kneel on all fours with fingers pointing toward knees and lean back gently.'},
+  {id:'fa2',name:'Wrist Extensor Stretch (Back-of-Hand)',muscle:'forearms',type:'static',bi:true,sec:25,reps:'',lvl:1,icon:'arm',
+   setup:'Extend one arm in front, palm facing down, flex wrist so fingers point down.',
+   cues:'Gently press the back of the hand toward you with your opposite hand.',
+   mistakes:'Shrugging the shoulder or forcing the wrist joint.',
+   easier:'Bend the elbow to 90 deg.',
+   harder:'Gentle kneeling back-of-hand stretch with very light weight.'},
+  {id:'fa3',name:'Prayer Wrist Mobility Hold',muscle:'forearms',type:'dynamic',bi:false,sec:30,reps:'6 slow lowers + circles',lvl:1,icon:'arm',
+   setup:'Press palms together in front of your chest with elbows wide.',
+   cues:'Lower hands slowly toward your waist while keeping heels of palms together.',
+   mistakes:'Letting the palms peel apart or lifting shoulders.',
+   easier:'Stop at mid-chest height.',
+   harder:'Hold the bottom position for 25 s, then finish with slow wrist circles.'},
+  // Upper Back / Thoracic
+  {id:'th1',name:'Quadruped Cat–Cow (Thoracic Focus)',muscle:'thoracic',type:'dynamic',bi:false,sec:35,reps:'8 slow reps',lvl:1,icon:'back',
+   setup:'Start on all fours, hands under shoulders, knees under hips.',
+   cues:'Exhale to push the floor away and round upper back; inhale to glide chest forward.',
+   mistakes:'Moving only from the lower back and rushing.',
+   easier:'Perform seated with hands resting on knees.',
+   harder:'Perform on forearms to isolate mid-back extension.'},
+  {id:'th2',name:'Supported Thoracic Extension (Towel / Roller)',muscle:'thoracic',type:'dynamic',bi:false,sec:35,reps:'6–8 gentle extensions',lvl:2,icon:'back',
+   setup:'Lie on your back with a rolled towel or foam roller across mid-back, hands supporting head.',
+   cues:'Keep lower ribs gently engaged as you extend upper back slightly over the support.',
+   mistakes:'Arching the lower back or letting hips lift.',
+   easier:'Use a soft folded towel instead of a firm roller.',
+   harder:'Extend arms overhead on each exhale.'},
+  {id:'th3',name:'Seated Thoracic Rotation',muscle:'thoracic',type:'dynamic',bi:true,sec:30,reps:'6 slow turns/side',lvl:1,icon:'upper',
+   setup:'Sit tall on a chair with feet flat and hands crossed over chest.',
+   cues:'Grow tall on inhale, rotate upper back smoothly to one side on exhale without shifting hips.',
+   mistakes:'Slouching or yanking around with your arms.',
+   easier:'Smaller, comfortable range of motion.',
+   harder:'Extend arms wide at end range and take two slow breaths.'},
+  // Lower Back
+  {id:'lb1',name:'Supine Double Knee-to-Chest',muscle:'lower_back',type:'static',bi:false,sec:35,reps:'',lvl:1,icon:'relax',
+   setup:'Lie on your back and draw both knees gently toward your chest, hands behind thighs.',
+   cues:'Keep head and shoulders heavy on the mat; breathe slowly into your lower back.',
+   mistakes:'Lifting head off the floor or pulling hard (skip deep flexion if bone density is low).',
+   easier:'Draw one knee in at a time with the other foot flat on the floor.',
+   harder:'Add tiny, slow side-to-side rocks across your lower back.'},
+  {id:'lb2',name:'Supine Gentle Windshield Wipers',muscle:'lower_back',type:'dynamic',bi:false,sec:35,reps:'8 slow swings',lvl:1,icon:'relax',
+   setup:'Lie on your back, knees bent, feet wider than hips, arms resting out to the sides.',
+   cues:'Let both knees drift slowly to one side while keeping opposite shoulder grounded.',
+   mistakes:'Forcing knees to the floor by lifting your shoulder.',
+   easier:'Keep knees together and move through a smaller arc.',
+   harder:'Hold each side for 20 s with slow belly breaths.'},
+  {id:'lb3',name:'Wide-Knee Child’s Pose Decompression',muscle:'lower_back',type:'static',bi:false,sec:45,reps:'',lvl:1,icon:'back',
+   setup:'Kneel with big toes together, knees comfortably wide, sit hips toward heels.',
+   cues:'Rest forehead on mat or stacked hands and breathe into the back of your ribcage.',
+   mistakes:'Straining tight knees or holding your breath.',
+   easier:'Place a pillow under your chest and behind your knees.',
+   harder:'Walk hands gently to each side to lengthen the side waist (QL).'},
+  // Hip Flexors
+  {id:'hf1',name:'Half-Kneeling Hip Flexor Stretch',muscle:'hip_flexors',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'hip',
+   setup:'Kneel on a padded back knee with front foot flat at 90 deg.',
+   cues:'Tuck tailbone gently under and squeeze back glute before gliding slightly forward.',
+   mistakes:'Arching the lower back instead of tucking the pelvis.',
+   easier:'Standing staggered-stance hip flexor stretch.',
+   harder:'Reach same-side arm overhead and side-bend subtly away.'},
+  {id:'hf2',name:'Couch Stretch (Hip Flexor & Quad)',muscle:'hip_flexors',type:'static',bi:true,sec:35,reps:'',lvl:3,icon:'hip',
+   setup:'Rest back shin up against a wall or bench, front foot planted in a lunge.',
+   cues:'Keep back glute engaged and torso as upright as comfortable.',
+   mistakes:'Overarching the lower back or skipping knee padding.',
+   easier:'Keep hands on the floor or blocks with back knee further from the wall.',
+   harder:'Bring torso fully upright and hold 45 s with steady exhales.'},
+  {id:'hf3',name:'World’s Greatest Stretch (Lunge + Rotation)',muscle:'hip_flexors',type:'dynamic',bi:true,sec:35,reps:'5 reps/side',lvl:2,icon:'hip',
+   setup:'Step into a long runner’s lunge with inside hand on the floor or a block.',
+   cues:'Rotate opposite arm smoothly toward the ceiling, pause, then rock hips gently back.',
+   mistakes:'Letting the front knee cave inward.',
+   easier:'Drop the back knee onto a padded mat and place hand on a bench.',
+   harder:'Keep back knee lifted and add a smooth hamstring rock-back.'},
+  // Glutes
+  {id:'gl1',name:'Supine Figure-4 (Reclined Pigeon)',muscle:'glutes',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Lie on your back, cross one ankle over the opposite thigh just above the knee.',
+   cues:'Thread hands behind the bottom thigh and draw it gently toward you, tailbone heavy.',
+   mistakes:'Lifting head and shoulders off the mat.',
+   easier:'Keep bottom foot flat on the floor or on a wall and gently press top knee open.',
+   harder:'Add a 5 s gentle PNF push of top knee away, then relax deeper.'},
+  {id:'gl2',name:'Seated Chair Figure-4 Glute Stretch',muscle:'glutes',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'hip',
+   setup:'Sit tall on the front edge of a chair, cross one ankle over the opposite knee.',
+   cues:'Hinge smoothly forward from your hips with a long, flat back.',
+   mistakes:'Rounding the upper or lower back to reach further.',
+   easier:'Stay upright and lightly press the crossed knee down.',
+   harder:'Hinge slightly deeper while keeping chest proud.'},
+  {id:'gl3',name:'90/90 Seated Hip Glute Hinge',muscle:'glutes',type:'static',bi:true,sec:30,reps:'',lvl:2,icon:'hip',
+   setup:'Sit on the floor with front leg bent 90 deg in front and back leg bent 90 deg to the side.',
+   cues:'Keep chest tall and hinge smoothly forward over the front shin.',
+   mistakes:'Collapsing the spine or leaning all weight onto one hand.',
+   easier:'Sit on a folded towel or block to elevate your hips.',
+   harder:'Flow smoothly side-to-side (90/90 switches) with hands light.'},
+  // Piriformis
+  {id:'pr1',name:'Supine Knee-to-Opposite-Shoulder',muscle:'piriformis',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Lie on your back with one knee bent.',
+   cues:'Hold the bent knee with your opposite hand and draw it gently toward the opposite shoulder.',
+   mistakes:'Rolling your entire pelvis off the mat.',
+   easier:'Keep the bottom knee bent with foot flat on the floor.',
+   harder:'Extend the bottom leg straight along the floor.'},
+  {id:'pr2',name:'Supported Pigeon Pose',muscle:'piriformis',type:'static',bi:true,sec:35,reps:'',lvl:2,icon:'hip',
+   setup:'From all fours, bring one knee behind the wrist, angle shin comfortably, slide back leg long.',
+   cues:'Square hips toward the floor (use a cushion under the front hip if hovering) and soften forward.',
+   mistakes:'Forcing the front shin parallel and twisting the knee.',
+   easier:'Use Supine Figure-4 instead.',
+   harder:'Walk hands further forward and hold 40–45 s.'},
+  {id:'pr3',name:'Seated Cross-Legged Piriformis Hug',muscle:'piriformis',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'hip',
+   setup:'Sit tall with one leg extended, cross the other foot outside that knee.',
+   cues:'Sit tall and hug the bent knee gently toward your opposite chest.',
+   mistakes:'Slouching into the lower back.',
+   easier:'Sit on a folded blanket to keep hips upright.',
+   harder:'Add a gentle upright turn toward the hugged knee.'},
+  // Adductors
+  {id:'ad1',name:'Seated Butterfly Stretch',muscle:'adductors',type:'static',bi:false,sec:35,reps:'',lvl:1,icon:'relax',
+   setup:'Sit tall with soles of your feet together and knees relaxed outward.',
+   cues:'Lengthen your spine and let knees soften toward the floor; hinge slightly from hips if easy.',
+   mistakes:'Rounding your back and pulling feet harshly inward.',
+   easier:'Sit on a cushion and slide heels further from your pelvis.',
+   harder:'Add a 5 s gentle PNF squeeze of knees upward into elbows, then relax deeper.'},
+  {id:'ad2',name:'Half-Kneeling Adductor Rock-Backs',muscle:'adductors',type:'dynamic',bi:true,sec:30,reps:'6–8 slow rocks/side',lvl:1,icon:'hip',
+   setup:'Kneel on one knee and extend the opposite leg straight out to the side, foot flat.',
+   cues:'Keep spine neutral and rock hips slowly back toward your back heel; pause 2 s and return.',
+   mistakes:'Rounding the lower back at the bottom.',
+   easier:'Shorten the rock range with hands on blocks.',
+   harder:'Hold the bottom stretch 25 s and turn extended toes up toward the ceiling.'},
+  {id:'ad3',name:'Supported Frog Stretch',muscle:'adductors',type:'static',bi:false,sec:35,reps:'',lvl:2,icon:'hip',
+   setup:'On all fours on a padded mat, widen knees comfortably, ankles aligned with knees, forearms down.',
+   cues:'Keep lower back neutral and glide hips slightly back until inner thighs feel steady tension.',
+   mistakes:'Overarching the lower back or forcing hips too far back.',
+   easier:'Half-frog (one leg out at a time).',
+   harder:'Hold 45 s with slow nasal exhales.'},
+  // Quads
+  {id:'qd1',name:'Supported Standing Quad Stretch',muscle:'quads',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Stand tall holding a wall or chair, bend one knee and hold the ankle behind you.',
+   cues:'Keep knees close together, tuck pelvis gently under, and stay tall.',
+   mistakes:'Arching the lower back or letting the bent knee flare outward.',
+   easier:'Loop a towel or strap around your ankle.',
+   harder:'Progress to Side-Lying Quad Stretch or Couch Stretch.'},
+  {id:'qd2',name:'Side-Lying Quad Stretch',muscle:'quads',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Lie on one side, bottom leg bent for balance, hold your top ankle behind you.',
+   cues:'Tuck tailbone gently and draw top knee back in line with your hip.',
+   mistakes:'Rolling backward or overarching your lower back.',
+   easier:'Use a strap or towel around your top ankle.',
+   harder:'Add a 5 s PNF press of ankle into your hand, then relax deeper.'},
+  {id:'qd3',name:'Half-Kneeling Rear-Foot Quad Stretch',muscle:'quads',type:'static',bi:true,sec:30,reps:'',lvl:2,icon:'hip',
+   setup:'Kneel on a padded mat and reach back with same-side hand (or strap) to hold back foot.',
+   cues:'Keep back glute lightly squeezed and torso upright.',
+   mistakes:'Twisting the hips or kneeling on a hard floor without padding.',
+   easier:'Rest back foot on a low step or cushion instead of holding it.',
+   harder:'Full wall Couch Stretch.'},
+  // Hamstrings
+  {id:'hm1',name:'Supine Towel / Strap Hamstring Stretch',muscle:'hamstrings',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Lie on your back, loop a towel or band around one foot, and extend leg upward.',
+   cues:'Keep tailbone heavy on the mat and knee softly unlocked so you feel mid-thigh, not behind knee.',
+   mistakes:'Lifting hips off the mat or tensing neck and shoulders.',
+   easier:'Keep the opposite knee bent with foot flat on the floor.',
+   harder:'Extend opposite leg flat and add a 5 s PNF press into the strap, then relax deeper.'},
+  {id:'hm2',name:'Standing / Seated Single-Leg Hamstring Hinge',muscle:'hamstrings',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'leg',
+   setup:'Stand or sit on a chair edge, extend one heel forward with toes relaxed.',
+   cues:'Hinge forward from your hips with a flat back until mild stretch appears in back of thigh.',
+   mistakes:'Rounding your spine to reach for your toes.',
+   easier:'Keep a gentle bend in the stretched knee.',
+   harder:'Lightly flex toes back toward your shin.'},
+  {id:'hm3',name:'Controlled Leg Swings / Hamstring Scoops',muscle:'hamstrings',type:'dynamic',bi:true,sec:30,reps:'8 smooth reps/side',lvl:1,icon:'leg',
+   setup:'Stand beside a wall or rack for balance.',
+   cues:'Swing inside leg smoothly forward and back within comfortable range, torso steady.',
+   mistakes:'Kicking forcefully or rounding the lower back.',
+   easier:'Smaller, slower swings.',
+   harder:'Walking hamstring scoops (heel forward, flat-back hinge, sweep hands past foot).'},
+  // Calves & Soleus
+  {id:'cv1',name:'Wall Straight-Knee Calf Stretch (Gastrocnemius)',muscle:'calves',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'ankle',
+   setup:'Hands on wall, step one foot back with heel flat, toes straight ahead, back knee straight.',
+   cues:'Shift hips gently forward while keeping the back heel glued to the floor.',
+   mistakes:'Turning the back foot outward or collapsing the arch.',
+   easier:'Take a smaller step back.',
+   harder:'Drop your heel gently off the edge of a sturdy step.'},
+  {id:'cv2',name:'Bent-Knee Soleus Stretch',muscle:'calves',type:'static',bi:true,sec:30,reps:'',lvl:1,icon:'ankle',
+   setup:'Hands on wall, step back foot closer and bend the back knee with heel flat.',
+   cues:'Drive the back knee gently forward over your toes until you feel a low calf stretch.',
+   mistakes:'Letting the heel peel off the floor.',
+   easier:'Seated towel pull around the ball of your foot with knee slightly bent.',
+   harder:'Half-kneeling knee-to-wall soleus drive.'},
+  {id:'cv3',name:'Downward-Dog Alternating Heel Pedals',muscle:'calves',type:'dynamic',bi:false,sec:35,reps:'10 slow pedals',lvl:2,icon:'back',
+   setup:'Inverted V position with hands shoulder-width and hips high.',
+   cues:'Press one heel slowly toward the floor while bending the opposite knee, alternating smoothly.',
+   mistakes:'Rounding the upper back or locking knees sharply.',
+   easier:'Place hands elevated on a bench or countertop.',
+   harder:'Pause 8–10 s on each heel press.'},
+  // Ankles
+  {id:'ak1',name:'Knee-to-Wall Ankle Dorsiflexion',muscle:'ankles',type:'dynamic',bi:true,sec:30,reps:'8 slow drives/side',lvl:1,icon:'ankle',
+   setup:'Half-kneeling facing a wall with front toes 5–10 cm away.',
+   cues:'Drive front knee smoothly forward over your 2nd/3rd toe while keeping the entire heel flat.',
+   mistakes:'Letting the heel lift or knee cave inward.',
+   easier:'Move toes closer to the wall.',
+   harder:'Move toes 1–2 cm further back and pause 5 s at end range.'},
+  {id:'ak2',name:'Seated Slow Ankle Circles',muscle:'ankles',type:'dynamic',bi:true,sec:25,reps:'5 circles each way/side',lvl:1,icon:'ankle',
+   setup:'Sit comfortably with one leg supported or crossed.',
+   cues:'Trace slow, full-range circles from the ankle joint (or spell the alphabet with your big toe).',
+   mistakes:'Rotating from the knee instead of the ankle.',
+   easier:'Smaller, gentler circles.',
+   harder:'Add light resistance band around the forefoot.'},
+  {id:'ak3',name:'Supported Squat Ankle Pry',muscle:'ankles',type:'dynamic',bi:false,sec:35,reps:'6 slow shifts',lvl:2,icon:'ankle',
+   setup:'Stand slightly wider than shoulders, holding a doorframe or bench (heels on rolled towel if tight).',
+   cues:'Lower into a comfortable squat and shift weight slowly side-to-side over each ankle.',
+   mistakes:'Collapsing arches inward or forcing depth into pain.',
+   easier:'Stay higher in a half-squat with firm support.',
+   harder:'Perform with heels flat on the floor and slow 3 s holds per side.'}
+];
+var STRETCH_BY_ID={};STRETCH_LIB.forEach(function(x){STRETCH_BY_ID[x.id]=x;});
+
+var GOALS={
+  pre:{name:'Pre-workout warm-up',short:'Dynamic prep',desc:'Controlled dynamic mobility to raise temperature and readiness without reducing strength (<60 s holds).',types:['dynamic'],secMult:0.9,note:'ACSM & Behm et al. (2016): dynamic mobility before lifting improves readiness; keep any static hold under 30 s.'},
+  post:{name:'Post-workout cool-down',short:'Static recovery',desc:'Steady static holds (25–30 s) to ease post-session tension and restore range of motion.',types:['static'],secMult:1.0,note:'ACSM (Garber et al., 2011): hold static stretches 10–30 s to mild tightness, aiming for ~60 s total per muscle.'},
+  mobility:{name:'Mobility day',short:'Deep ROM + PNF',desc:'Longer static holds and optional gentle contract-relax (PNF) work for long-term flexibility gains.',types:['static','dynamic'],secMult:1.25,note:'Konrad et al. (2023): static and PNF stretching produce the strongest chronic range-of-motion gains.'},
+  desk:{name:'Desk & posture',short:'Upper & hips',desc:'Counteracts sitting: neck, upper traps, chest, thoracic spine, hip flexors and glutes.',types:['static','dynamic'],secMult:1.0,muscles:['neck','upper_traps','chest','thoracic','hip_flexors','glutes'],note:'Great midday reset — move smoothly and keep shoulders away from ears.'},
+  bed:{name:'Before bed',short:'Calm down-regulation',desc:'Slow, low-effort floor stretches paired with unhurried exhales to help you unwind.',types:['static'],secMult:1.15,muscles:['lower_back','glutes','hamstrings','adductors','chest','neck'],note:'Keep intensity gentle (5/10) and breathe out slowly for 6 seconds on each hold.'}
+};
+
+function mapAppMuscle(m){
+  var s=String(m||'').toLowerCase();
+  if(s==='arms')return [];
+  if(/chest|pec/.test(s))return ['chest','shoulders'];
+  if(/tricep/.test(s))return ['triceps'];
+  if(/bicep/.test(s))return ['biceps','forearms'];
+  if(/forearm|grip|wrist/.test(s))return ['forearms'];
+  if(/curl/.test(s)&&/leg/.test(s))return ['hamstrings'];
+  if(/curl/.test(s)&&!/abs|crunch/.test(s))return ['biceps','forearms'];
+  if(/lat|back/.test(s))return ['lats','thoracic'];
+  if(/trap|neck/.test(s))return ['upper_traps','neck'];
+  if(/shoulder|delt/.test(s))return ['shoulders','thoracic'];
+  if(/quad/.test(s))return ['quads','hip_flexors'];
+  if(/ham/.test(s))return ['hamstrings','glutes'];
+  if(/glute/.test(s))return ['glutes','piriformis'];
+  if(/calf|calves|soleus/.test(s))return ['calves','ankles'];
+  if(/adduct|groin/.test(s))return ['adductors'];
+  if(/leg/.test(s))return ['quads','hamstrings','glutes','calves'];
+  if(/core|ab/.test(s))return ['lower_back','hip_flexors'];
+  return [];
+}
+
+function exerciseMuscles(e){
+  if(!e)return [];
+  var muscle=String(e.muscle||''),name=String(e.name||''),mm=muscle.toLowerCase();
+  // Broad app categories: use the specific exercise name to choose the stretch.
+  if(mm==='arms'||mm==='legs'){
+    var n=name.toLowerCase();
+    if(/tricep|pushdown|skull|dip/.test(n))return ['triceps'];
+    if(/curl/.test(n)&&mm==='arms')return ['biceps','forearms'];
+    if(/romanian|leg curl|deadlift|nordic/.test(n))return ['hamstrings','glutes'];
+    if(/hip thrust|glute|bridge/.test(n))return ['glutes','piriformis'];
+    if(/calf|calves|soleus/.test(n))return ['calves','ankles'];
+    if(/squat|leg press|lunge|split squat|leg extension|step.?up/.test(n))return ['quads','hip_flexors'];
+  }
+  var found=mapAppMuscle(muscle);
+  if(found.length)return found;
+  if(mm==='other'||!muscle){
+    try{
+      if(typeof EXLIB!=='undefined'){
+        var keys=Object.keys(EXLIB);
+        for(var i=0;i<keys.length;i++){
+          if(EXLIB[keys[i]].some(function(x){return String(x).toLowerCase()===name.toLowerCase();}))return exerciseMuscles({muscle:keys[i],name:name});
+        }
+      }
+    }catch(err){}
+    return mapAppMuscle(name);
+  }
+  return [];
+}
+
+function routineScheduledFor(r,dStr){
+  if(!r)return false;
+  var dt=new Date(dStr+'T12:00:00');if(isNaN(dt.getTime()))return false;
+  var dow=(dt.getDay()+6)%7;
+  if(r.gdow!==undefined&&r.gdow!==null&&r.gdow!=='')return +r.gdow===dow;
+  // Saved routines may explicitly name the weekday chosen by the user.
+  var days=[['mon','monday'],['tue','tuesday'],['wed','wednesday'],['thu','thursday'],['fri','friday'],['sat','saturday'],['sun','sunday']];
+  var name=String(r.name||'').toLowerCase().replace(/^[^a-z0-9]+/,'');
+  return days[dow].some(function(d){
+    if(name.indexOf(d)!==0)return false;
+    var rest=name.slice(d.length);
+    return rest===''||/^[\s:,.\/·–—-]/.test(rest);
+  });
+}
+
+function getTodaySuggestion(){
+  var dStr=(typeof cur==='string'&&cur)?cur:(typeof todayIso==='function'?todayIso():new Date().toISOString().slice(0,10));
+  function collect(ex){
+    var found=[];
+    (ex||[]).forEach(function(e){
+      exerciseMuscles(e).forEach(function(x){if(found.indexOf(x)<0)found.push(x);});
+    });
+    return found;
+  }
+  function result(source,list,origin){
+    return {source:source,origin:origin||'',label:list.slice(0,3).map(function(id){return MUSCLE_MAP[id];}).join(' & '),muscles:list};
+  }
+  try{
+    var w=typeof wk==='function'?wk(dStr):null;
+    if(w&&w.ex&&w.ex.length){
+      var completed=w.ex.filter(function(e){
+        return !e.sets||!e.sets.length||e.sets.some(function(z){return typeof sd==='function'?sd(z):!!z&&z.done!==false&&+z.r>0;});
+      });
+      var logged=collect(completed);
+      if(logged.length)return result('logged',logged);
+    }
+  }catch(e){}
+  try{
+    var plan=typeof S!=='undefined'&&S?S.wplan:null;
+    var routines=typeof S!=='undefined'&&S&&Array.isArray(S.routines)?S.routines:[];
+    var candidates=routines,scheduled=[];
+    if(plan&&typeof window.wpRoutines==='function')candidates=window.wpRoutines(plan)||[];
+    if(plan){
+      scheduled=candidates.filter(function(r){
+        // Use the user's active training plan. Older rotational plans are not weekday schedules.
+        if(plan.t==='gen'){
+          var dt=new Date(dStr+'T12:00:00');
+          return !isNaN(dt.getTime())&&r.gdow!==undefined&&r.gdow!==null&&+r.gdow===(dt.getDay()+6)%7;
+        }
+        return routineScheduledFor(r,dStr);
+      });
+    }else if(!(typeof S!=='undefined'&&S&&S.wplan===null)){
+      scheduled=candidates.filter(function(r){return routineScheduledFor(r,dStr);});
+    }
+    var planned=[];
+    scheduled.forEach(function(r){collect(r.ex).forEach(function(x){if(planned.indexOf(x)<0)planned.push(x);});});
+    if(planned.length)return result('planned',planned,plan&&plan.t!=='man'?'plan':'routine');
+
+    // Older active training plans cycle through the user's saved routines.
+    if(plan&&plan.t==='tp'&&typeof window.wpToday==='function'){
+      var next=window.wpToday();
+      if(next&&candidates.some(function(r){return r.id===next.id;})){
+        // Only suggest the next rotational session if no other routine explicitly names a weekday.
+        var named=candidates.some(function(r){return /^(mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)([\s:,.\/·–—-]|$)/i.test(String(r.name||''));});
+        if(!named){
+          var nextMuscles=collect(next.ex);
+          if(nextMuscles.length)return result('planned',nextMuscles,'next');
+        }
+      }
+    }
+  }catch(e){}
+  try{
+    var started=typeof wk==='function'?wk(dStr):null;
+    if(started&&started.ex&&started.ex.length){
+      var pending=collect(started.ex);
+      if(pending.length)return result('planned',pending,'started');
+    }
+  }catch(e){}
+  return null;
+}
+function suggestionSource(sug){
+  if(sug.origin==='started')return 'from today’s started workout';
+  if(sug.source==='logged')return 'from today’s workout';
+  if(sug.origin==='next')return 'from the next session in your training plan';
+  if(sug.origin==='plan')return 'from your training plan';
+  return 'from your scheduled routine';
+}
+
+// ---- Storage (S.stretchRoutines + tt_stretch_v1) ----
+var ST_KEY='tt_stretch_v1';
+function loadSaved(){
+  var arr=null;
+  try{if(typeof S!=='undefined'&&S&&Array.isArray(S.stretchRoutines))arr=S.stretchRoutines;}catch(e){}
+  if(!arr){
+    try{var raw=JSON.parse(localStorage.getItem(ST_KEY)||'null');if(Array.isArray(raw))arr=raw;}catch(e){}
+  }
+  if(!Array.isArray(arr))arr=[];
+  try{if(typeof S!=='undefined'&&S)S.stretchRoutines=arr;}catch(e){}
+  return arr;
+}
+function persistSaved(arr){
+  try{if(typeof S!=='undefined'&&S){S.stretchRoutines=arr;if(typeof save==='function')save();}}catch(e){}
+  try{localStorage.setItem(ST_KEY,JSON.stringify(arr));}catch(e){}
+}
+
+// ---- Creator / Editor / Player State ----
+var ST={
+  goal:'post',
+  mins:10,
+  level:'intermediate',
+  muscles:[],
+  draft:null,     // {id,name,goal,mins,level,items:[{id,sec}]}
+  addFilter:'all',
+  play:{idx:0,side:0,left:30,on:false,done:false,mod:'std',iv:null}
+};
+
+function dismissStretchToast(){
+  var t=document.getElementById('toast');
+  if(t&&t.__atst192&&t.textContent===t.__atst192){t.classList.remove('s');t.__atst192=null;}
+}
+function stToast(m){
+  if(typeof toast!=='function')return;
+  toast(m);
+  var t=document.getElementById('toast');if(t)t.__atst192=m;
+}
+function stopPlayTimer(){
+  if(ST.play.iv){clearInterval(ST.play.iv);ST.play.iv=null;}
+  ST.play.on=false;
+}
+function calcTotalSec(items){
+  return items.reduce(function(sum,it){
+    var def=STRETCH_BY_ID[it.id];if(!def)return sum;
+    return sum+(it.sec||def.sec)*(def.bi?2:1);
+  },0);
+}
+function fmtMinSec(sec){
+  var m=Math.floor(sec/60),s=sec%60;
+  return m>0?(m+'m'+(s?' '+s+'s':'')):(s+'s');
+}
+
+function generateRoutine(goal,mins,level,muscles){
+  var G=GOALS[goal]||GOALS.post;
+  var maxLvl=level==='beginner'?1:level==='intermediate'?2:3;
+  var suggested=getTodaySuggestion();var targetMuscles=(muscles&&muscles.length)?muscles.slice():(G.muscles?G.muscles.slice():(suggested?suggested.muscles.slice():[]));
+  if(!targetMuscles.length)targetMuscles=['thoracic','hip_flexors','glutes','hamstrings','calves'];
+
+  // Candidate pool matching muscles and level
+  var pool=STRETCH_LIB.filter(function(x){
+    return targetMuscles.indexOf(x.muscle)>=0 && x.lvl<=maxLvl;
+  });
+  if(pool.length<4){
+    pool=STRETCH_LIB.filter(function(x){return targetMuscles.indexOf(x.muscle)>=0;});
+  }
+  // Prefer goal modality (dynamic for pre, static for post/bed)
+  var preferred=pool.filter(function(x){return G.types.indexOf(x.type)>=0;});
+  var others=pool.filter(function(x){return G.types.indexOf(x.type)<0;});
+  var ordered=preferred.concat(others);
+
+  // Round-robin across selected muscles so every chosen muscle gets coverage
+  var byM={};targetMuscles.forEach(function(m){byM[m]=[];});
+  ordered.forEach(function(x){if(byM[x.muscle])byM[x.muscle].push(x);});
+
+  var targetSec=mins*60;
+  var items=[],used={};
+  var pass=0,total=0;
+  while(total<targetSec-20 && pass<4){
+    var addedAny=false;
+    for(var i=0;i<targetMuscles.length;i++){
+      var list=byM[targetMuscles[i]];
+      if(!list||!list[pass])continue;
+      var x=list[pass];
+      if(used[x.id])continue;
+      var sec=Math.max(15,Math.min(60,Math.round((x.sec*G.secMult)/5)*5));
+      if(goal==='pre'&&x.type==='static'&&sec>25)sec=25; // <60s pre-lifting rule
+      var stepSec=sec*(x.bi?2:1);
+      if(items.length>=3 && total+stepSec>targetSec+45)continue;
+      used[x.id]=true;
+      items.push({id:x.id,sec:sec});
+      total+=stepSec;
+      addedAny=true;
+      if(total>=targetSec-15)break;
+    }
+    if(!addedAny)break;
+    pass++;
+  }
+  // If user picked only 1 muscle and asked for 15-20 min, pad with complementary stretches
+  if(total<targetSec-45){
+    var extras=STRETCH_LIB.filter(function(x){return !used[x.id]&&G.types.indexOf(x.type)>=0&&x.lvl<=maxLvl;});
+    for(var j=0;j<extras.length&&total<targetSec-20;j++){
+      var ex=extras[j];
+      var esec=Math.max(15,Math.min(60,Math.round((ex.sec*G.secMult)/5)*5));
+      items.push({id:ex.id,sec:esec});
+      total+=esec*(ex.bi?2:1);
+      used[ex.id]=true;
+    }
+  }
+  var mLabel=targetMuscles.length<=2?targetMuscles.map(function(m){return MUSCLE_MAP[m];}).join(' & '):(targetMuscles.length+' muscle groups');
+  return {
+    id:'sr_'+Date.now().toString(36),
+    name:G.name+' · '+mLabel,
+    goal:goal,
+    mins:mins,
+    level:level,
+    items:items,
+    createdAt:new Date().toISOString().slice(0,10)
+  };
+}
+
+function initPlayer(idx){
+  stopPlayTimer();
+  if(!ST.draft||!ST.draft.items.length)return;
+  var i=Math.max(0,Math.min(idx||0,ST.draft.items.length-1));
+  var it=ST.draft.items[i],def=STRETCH_BY_ID[it.id];
+  ST.play={idx:i,side:0,left:(it.sec||(def?def.sec:30)),on:false,done:false,mod:'std',iv:null};
+}
+function startPlayTimer(){
+  if(ST.play.on||!ST.draft||!ST.draft.items[ST.play.idx])return;
+  if(ST.play.done){
+    var it0=ST.draft.items[ST.play.idx],d0=STRETCH_BY_ID[it0.id];
+    ST.play.side=0;ST.play.left=it0.sec||(d0?d0.sec:30);ST.play.done=false;
+  }
+  ST.play.on=true;
+  ST.play.iv=setInterval(function(){
+    if(tab!=='workout'||wv.r!=='__stretch'||wv.e!=='play'){stopPlayTimer();return;}
+    ST.play.left--;
+    if(ST.play.left<=0){
+      var it=ST.draft.items[ST.play.idx],def=STRETCH_BY_ID[it.id];
+      if(def&&def.bi&&ST.play.side===0){
+        // Switch smoothly from Left side to Right side for the same stretch
+        ST.play.side=1;
+        ST.play.left=it.sec||def.sec;
+        if(typeof toast==='function')toast('Switch to Right side');
+      }else{
+        // Stretch complete — NO automatic rest timer between exercises!
+        stopPlayTimer();
+        ST.play.left=0;
+        ST.play.done=true;
+      }
+    }
+    var el=document.getElementById('t-workout');
+    if(el&&tab==='workout'&&wv.r==='__stretch'&&wv.e==='play')renderStretchPlay(el);
+  },1000);
+}
+
+// ---- Render Training Stretching Screens ----
+function renderStretchCreator(el){
+  stopPlayTimer();
+  var saved=loadSaved(),sug=getTodaySuggestion(),G=GOALS[ST.goal]||GOALS.post;
+  var h='<div class="card full atst-card">'+
+    '<button class="sm" data-stback="workout">‹ Workouts</button>'+
+    '<div class="atst-head" style="margin-top:10px"><h2>Stretching Creator</h2><span class="atst-badge">ACSM guided</span></div>'+
+    '<p class="atst-sub">'+escH(G.desc)+'</p>'+
+    (sug?'<div class="atst-note" id="atst-suggestion"><strong>Today’s suggested cool-down:</strong> '+escH(sug.label)+' ('+suggestionSource(sug)+'). '+
+      '<button class="sm pri" style="margin-top:6px" data-stquick="today">Generate today’s cool-down</button></div>':
+      '<p class="atst-sub" id="atst-suggestion-empty">Log a workout to get a matched cool-down.</p>')+
+
+    '<span class="atst-lbl">1. Goal</span>'+
+    '<div class="atst-chips">'+Object.keys(GOALS).map(function(k){
+      return '<button type="button" class="atst-chip'+(ST.goal===k?' on':'')+'" data-stgoal="'+k+'">'+escH(GOALS[k].name)+'</button>';
+    }).join('')+'</div>'+
+
+    '<span class="atst-lbl">2. Muscle groups <small style="font-weight:400;text-transform:none">(leave blank to use goal defaults)</small></span>'+
+    '<div class="atst-row" style="margin-bottom:4px">'+
+      (sug?'<button type="button" class="sm" data-stmact="today">Use today’s muscles</button>':'')+
+      '<button type="button" class="sm" data-stmact="clear">Clear</button>'+
+    '</div>'+
+    '<div class="atst-chips">'+MUSCLES.map(function(m){
+      var on=ST.muscles.indexOf(m.id)>=0;
+      return '<button type="button" class="atst-chip'+(on?' on':'')+'" data-stm="'+m.id+'">'+escH(m.name)+'</button>';
+    }).join('')+'</div>'+
+
+    '<span class="atst-lbl">3. Duration</span>'+
+    '<div class="atst-seg">'+[5,10,15,20].map(function(m){
+      return '<button type="button" class="'+(ST.mins===m?'on':'')+'" data-stmin="'+m+'">'+m+' min</button>';
+    }).join('')+'</div>'+
+
+    '<span class="atst-lbl">4. Level</span>'+
+    '<div class="atst-seg">'+[['beginner','Beginner'],['intermediate','Intermediate'],['advanced','Advanced']].map(function(x){
+      return '<button type="button" class="'+(ST.level===x[0]?'on':'')+'" data-stlvl="'+x[0]+'">'+x[1]+'</button>';
+    }).join('')+'</div>'+
+
+    '<button type="button" class="pri" id="atst-gen-btn" data-stgen="1" style="width:100%;margin-top:10px;min-height:44px">Generate Stretching Routine</button>'+
+  '</div>';
+
+  // Saved routines card
+  h+='<div class="card full atst-card" style="margin-top:10px"><div class="atst-head"><h3>Saved Stretching Routines</h3><span class="mu" style="font-size:12px">'+saved.length+' saved</span></div>';
+  if(!saved.length){
+    h+='<p class="atst-sub">No saved stretching routines yet. Generate one above and tap Save.</p>';
+  }else{
+    h+=saved.map(function(r,i){
+      var tot=calcTotalSec(r.items||[]);
+      return '<div class="atst-item"><div class="atst-ico">'+ICONS.relax+'</div><div class="atst-meta"><b>'+escH(r.name)+'</b><small>'+r.items.length+' stretches · '+fmtMinSec(tot)+' · '+escH((GOALS[r.goal]||{}).short||r.goal)+'</small><div class="atst-acts">'+
+        '<button type="button" class="sm pri" data-stplay="'+i+'">Start</button>'+
+        '<button type="button" class="sm" data-stedit="'+i+'">Edit</button>'+
+        '<button type="button" class="sm dang" data-stdel="'+i+'">Delete</button>'+
+      '</div></div></div>';
+    }).join('');
+  }
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+function renderStretchEdit(el){
+  stopPlayTimer();
+  if(!ST.draft){wv.e=null;renderStretchCreator(el);return;}
+  var R=ST.draft,G=GOALS[R.goal]||GOALS.post,tot=calcTotalSec(R.items);
+  var h='<div class="card full atst-card">'+
+    '<button class="sm" data-stback="creator">‹ Stretching Creator</button>'+
+    '<div class="atst-head" style="margin-top:10px"><h2>Routine Editor</h2><span class="atst-badge">'+R.items.length+' stretches · '+fmtMinSec(tot)+'</span></div>'+
+    '<label class="atst-lbl" for="atst-rname">Routine name</label>'+
+    '<input id="atst-rname" class="atst-input" value="'+escH(R.name)+'" placeholder="Routine name">'+
+    '<div class="atst-note">'+escH(G.note)+'</div>'+
+    '<div class="atst-btnrow">'+
+      '<button type="button" class="pri" data-ststartplay="1">Start Guided Player</button>'+
+      '<button type="button" data-stsave="1">Save Routine</button>'+
+    '</div>'+
+    (ST.savedNotice===R.id?'<p class="atst-sub" id="atst-saved" role="status" style="margin-top:8px">Stretching routine saved.</p>':'')+
+  '</div>';
+
+  h+='<div class="card full atst-card" style="margin-top:10px"><div class="atst-head"><h3>Stretches</h3><span class="mu" style="font-size:12px">Reorder, adjust hold or remove</span></div>';
+  if(!R.items.length){
+    h+='<p class="atst-sub">No stretches in this routine yet. Add one below.</p>';
+  }else{
+    h+=R.items.map(function(it,idx){
+      var d=STRETCH_BY_ID[it.id];if(!d)return '';
+      return '<div class="atst-item"><div class="atst-ico">'+(ICONS[d.icon]||ICONS.relax)+'</div><div class="atst-meta">'+
+        '<b>'+escH(d.name)+'</b>'+
+        '<small>'+escH(MUSCLE_MAP[d.muscle]||d.muscle)+' · '+escH(d.type)+(d.bi?' · '+it.sec+'s/side':' · '+it.sec+'s')+(d.reps?' ('+escH(d.reps)+')':'')+'</small>'+
+        '<div class="atst-acts">'+
+          '<button type="button" class="sm" data-stsec="-5" data-sti="'+idx+'" aria-label="Minus 5 seconds">-5s</button>'+
+          '<button type="button" class="sm" data-stsec="5" data-sti="'+idx+'" aria-label="Plus 5 seconds">+5s</button>'+
+          '<button type="button" class="sm" data-stup="'+idx+'"'+(idx===0?' disabled':'')+' aria-label="Move up">↑</button>'+
+          '<button type="button" class="sm" data-stdn="'+idx+'"'+(idx===R.items.length-1?' disabled':'')+' aria-label="Move down">↓</button>'+
+          '<button type="button" class="sm dang" data-strm="'+idx+'" aria-label="Remove">✕</button>'+
+        '</div></div></div>';
+    }).join('');
+  }
+
+  // Add stretch section
+  var addPool=STRETCH_LIB.filter(function(x){return ST.addFilter==='all'||x.muscle===ST.addFilter;});
+  h+='<div class="atst-addbox"><span class="atst-lbl">+ Add a stretch</span>'+
+    '<select id="atst-addf" class="atst-input" data-staddf="1"><option value="all">All muscle groups ('+STRETCH_LIB.length+')</option>'+
+    MUSCLES.map(function(m){return '<option value="'+m.id+'"'+(ST.addFilter===m.id?' selected':'')+'>'+escH(m.name)+'</option>';}).join('')+
+    '</select><div class="atst-addlist">'+
+    addPool.slice(0,18).map(function(x){
+      return '<div class="atst-addrow"><div><b>'+escH(x.name)+'</b><br><small class="mu">'+escH(MUSCLE_MAP[x.muscle])+' · '+x.type+' · '+x.sec+'s</small></div><button type="button" class="sm pri" data-stadd="'+x.id+'">+ Add</button></div>';
+    }).join('')+
+  '</div></div></div>';
+  el.innerHTML=h;
+}
+
+function renderStretchPlay(el){
+  if(!ST.draft||!ST.draft.items.length){wv.e='edit';renderStretchEdit(el);return;}
+  var P=ST.play,items=ST.draft.items;
+  if(P.idx>=items.length)P.idx=items.length-1;
+  var it=items[P.idx],d=STRETCH_BY_ID[it.id];
+  var nextIt=items[P.idx+1],nextDef=nextIt?STRETCH_BY_ID[nextIt.id]:null;
+  var pct=Math.round(((P.idx+(P.done?1:0))/items.length)*100);
+  var sideLabel=d.bi?(P.side===0?'Left side':'Right side'):'Both sides / Centre';
+  var modText=P.mod==='easy'?d.easier:(P.mod==='hard'?d.harder:d.cues);
+  var modTitle=P.mod==='easy'?'Easier variation':(P.mod==='hard'?'Harder variation':'Key cues');
+
+  var h='<div class="card full atst-card atst-player">'+
+    '<div class="atst-between"><button type="button" class="sm" data-stback="edit">‹ Routine</button><span class="atst-badge">'+(P.idx+1)+' / '+items.length+' · '+escH(d.type)+'</span></div>'+
+    '<div class="atst-prog"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="atst-pfig">'+(ICONS[d.icon]||ICONS.relax)+'</div>'+
+    '<h2 style="margin:0 0 2px">'+escH(d.name)+'</h2>'+
+    '<div class="mu" style="font-size:12.5px">'+escH(MUSCLE_MAP[d.muscle]||d.muscle)+(d.reps?' · '+escH(d.reps):'')+'</div>'+
+    '<div class="atst-timer" id="atst-tval">'+P.left+'s</div>'+
+    '<div class="atst-side">'+escH(sideLabel)+'</div>'+
+    (P.done?'<div class="atst-ready">'+(nextDef?'Stretch complete — get into position when ready, then tap Next.':'Routine complete — great work.')+'</div>':'')+
+    '<div class="atst-btnrow">'+
+      '<button type="button" class="pri" data-stptog="1">'+(P.on?'Pause':(P.done?'Repeat':'Start timer'))+'</button>'+
+      '<button type="button" data-stprst="1">Reset</button>'+
+      (d.bi?'<button type="button" data-stpside="1">Switch side</button>':'')+
+    '</div>'+
+    '<div class="atst-btnrow">'+
+      '<button type="button" data-stpprev="1"'+(P.idx===0?' disabled':'')+'>‹ Previous</button>'+
+      (nextDef?'<button type="button" class="'+(P.done?'pri':'')+'" data-stpnext="1">Next stretch →</button>':'<button type="button" class="pri" data-stback="edit">Finish routine</button>')+
+    '</div>'+
+    '<span class="atst-lbl" style="text-align:left">Adjust intensity</span>'+
+    '<div class="atst-seg">'+
+      '<button type="button" class="'+(P.mod==='easy'?'on':'')+'" data-stpmod="easy">Easier</button>'+
+      '<button type="button" class="'+(P.mod==='std'?'on':'')+'" data-stpmod="std">Standard</button>'+
+      '<button type="button" class="'+(P.mod==='hard'?'on':'')+'" data-stpmod="hard">Harder</button>'+
+    '</div>'+
+    '<div class="atst-cues">'+
+      '<p><strong>Setup:</strong> '+escH(d.setup)+'</p>'+
+      '<p><strong>'+escH(modTitle)+':</strong> '+escH(modText)+'</p>'+
+      '<p><strong>Avoid:</strong> '+escH(d.mistakes)+'</p>'+
+    '</div>'+
+    (nextDef?'<div class="atst-next"><span><strong>Next up:</strong> '+escH(nextDef.name)+'</span><small class="mu">'+nextIt.sec+'s'+(nextDef.bi?'/side':'')+'</small></div>':'')+
+  '</div>';
+  el.innerHTML=h;
+}
+
+// ---- HER RELAXATION & STRETCHING (Unified with Endo Gentle Routines, HV === 'ebr') ----
+var HER_RELAX={
+  cycle_Menstrual:{
+    title:'Menstrual Phase — Cramp & Lower-Back Relief',
+    sub:'Slow, grounding floor poses with 4 s inhale / 6 s exhale to soften pelvic and lower-back tension.',
+    safety:'Move only within a comfortable range. Skip deep inversions or intense core pressure if cramps feel worse.',
+    stop:['Sharp or worsening pelvic pain','Dizziness or feeling faint','Heavy sudden bleeding beyond your usual pattern'],
+    steps:[
+      {name:'Supported Wide-Knee Child’s Pose',sec:60,bi:false,icon:'back',cue:'Knees wide, rest chest or forehead on a cushion. Breathe slowly into your lower back and hips.',easier:'Place a thick pillow under your torso so your belly stays completely soft.'},
+      {name:'Supine Supported Butterfly',sec:60,bi:false,icon:'relax',cue:'Lie on your back, soles of feet together, cushions under each outer thigh. Place hands on lower belly and lengthen each exhale.',easier:'Slide heels further from your hips for a gentler inner-thigh release.'},
+      {name:'Gentle Cat–Cow',sec:45,bi:false,icon:'back',cue:'On all fours, exhale to round gently and inhale to soften chest forward — slow, unhurried rhythm.',easier:'Perform seated with hands resting on knees.'},
+      {name:'Supine Double Knee-to-Chest',sec:45,bi:false,icon:'relax',cue:'Hug knees softly toward your chest; let jaw and shoulders melt into the floor.',easier:'Hold one knee at a time with the other foot flat.'},
+      {name:'Supine Windshield Wipers',sec:45,bi:false,icon:'relax',cue:'Feet wide, let knees drift slowly side to side with soft belly breathing.',easier:'Keep knees together and move through a tiny, soothing arc.'}
+    ]
+  },
+  cycle_Follicular:{
+    title:'Follicular Phase — Gentle Full-Body Unwind',
+    sub:'Light, breath-led mobility to open chest, hips and upper back while keeping the nervous system calm.',
+    safety:'Keep effort light (5/10) — Her routines focus on relaxation, not chasing maximal range.',
+    stop:['Sharp joint pain or pinching','Numbness or tingling','Dizziness'],
+    steps:[
+      {name:'Side-Lying Open-Book',sec:35,bi:true,icon:'back',cue:'Sweep top arm smoothly open on each exhale to release chest and mid-back.',easier:'Place a pillow under your top knee.'},
+      {name:'Thread the Needle',sec:35,bi:true,icon:'back',cue:'Rest shoulder lightly on mat or folded towel; breathe into the back of your ribs.',easier:'Keep hips slightly higher with extra towel support.'},
+      {name:'Half-Kneeling Gentle Hip Opener',sec:35,bi:true,icon:'hip',cue:'Soft pelvic tuck, gentle shift forward, slow 6-second exhales.',easier:'Perform standing in a comfortable staggered stance.'},
+      {name:'Supine Figure-4 Glute Release',sec:40,bi:true,icon:'leg',cue:'Cross ankle over opposite thigh; keep head and tailbone heavy on the mat.',easier:'Leave bottom foot resting on the floor.'}
+    ]
+  },
+  cycle_Ovulation:{
+    title:'Ovulatory Phase — Mindful Joint Comfort',
+    sub:'Smooth, controlled relaxation stretches without forcing end-range joints.',
+    safety:'Avoid bouncing or forcing end-range flexibility; stay at a comfortable, supported stretch.',
+    stop:['Sharp joint pain','Pinching in hip or shoulder','Dizziness'],
+    steps:[
+      {name:'Doorway Gentle Chest Opener',sec:35,bi:true,icon:'upper',cue:'Forearm on doorframe, soften shoulders down, breathe smoothly across collarbones.',easier:'Stand closer with a gentler angle.'},
+      {name:'Seated Tall Hip-Hinge Hamstring',sec:35,bi:true,icon:'leg',cue:'Extend one heel forward on a chair edge and hinge lightly with a long spine.',easier:'Keep a soft bend in the extended knee.'},
+      {name:'Supine Figure-4 Release',sec:40,bi:true,icon:'leg',cue:'Relax neck and jaw as outer hip softens on each exhale.',easier:'Keep bottom foot on the floor.'},
+      {name:'Wide-Knee Child’s Pose Breathing',sec:60,bi:false,icon:'back',cue:'Inhale 4 s into back ribs, exhale 6 s to let shoulders drop.',easier:'Support chest with a pillow.'}
+    ]
+  },
+  cycle_Luteal:{
+    title:'Luteal Phase — Nervous-System Calm & Sleep Prep',
+    sub:'Slow, restorative stretches to ease premenstrual stiffness, bloating tension and evening restlessness.',
+    safety:'Prioritise comfort and warmth; slow nasal exhales help calm evening stress.',
+    stop:['Sharp pain or cramping that worsens','Dizziness or light-headedness'],
+    steps:[
+      {name:'Upper-Trap Neck Release',sec:30,bi:true,icon:'neck',cue:'Drop ear gently toward shoulder while letting opposite arm hang heavy.',easier:'No hand on head; let gravity work.'},
+      {name:'Supine Figure-4 Glute Release',sec:40,bi:true,icon:'leg',cue:'Unclench jaw and glutes on each long exhale.',easier:'Keep bottom foot flat on floor.'},
+      {name:'Supine Gentle Windshield Wipers',sec:45,bi:false,icon:'relax',cue:'Slowly sway knees side to side to ease lower-back tightness.',easier:'Use a smaller range of motion.'},
+      {name:'Legs-Up-the-Wall Relaxation',sec:90,bi:false,icon:'relax',cue:'Rest calves on a chair or legs gently up a wall; breathe 4 s in, 6 s out.',easier:'Rest lower legs over a sofa or bed edge instead of straight up a wall.'}
+    ]
+  },
+  peri:{
+    title:'Perimenopause — Joint Ease, Sleep & Calm',
+    sub:'Bone-safe, neutral-spine relaxation stretches and paced breathing for stiffness, sleep quality and hot-flush calm-downs.',
+    safety:'Bone-safe positioning: keep your spine long when hinging forward and avoid forceful, loaded rounded-back bends (Royal Osteoporosis Society guidance).',
+    stop:['Sudden or sharp mid- or lower-back pain','Dizziness or faintness during a hot flush','Joint pinching or instability'],
+    steps:[
+      {name:'Paced Cooling Breath (4 in · 6 out)',sec:60,bi:false,icon:'relax',cue:'Sit comfortably, soften shoulders, breathe smoothly in through nose for 4 s and out for 6 s.',easier:'Breathe at any unhurried pace that feels soothing — never force the breath.'},
+      {name:'Doorway Neutral-Spine Chest Opener',sec:35,bi:true,icon:'upper',cue:'Open tight shoulders and chest while keeping ribs stacked and spine tall.',easier:'Lower forearm height and step lightly.'},
+      {name:'Seated Tall Hip-Hinge Hamstring',sec:35,bi:true,icon:'leg',cue:'Sit tall on chair edge, extend one heel, hinge from hips with a flat neutral back (no rounding).',easier:'Keep a slight bend in the knee.'},
+      {name:'Supine Figure-4 (Neutral Back)',sec:40,bi:true,icon:'leg',cue:'Keep lower back resting neutrally on the mat as outer hip gently releases.',easier:'Keep bottom foot flat on the floor.'},
+      {name:'Wall Calf & Ankle Release',sec:30,bi:true,icon:'ankle',cue:'Ease morning or evening lower-leg stiffness with a steady upright wall stretch.',easier:'Take a smaller step back.'}
+    ]
+  },
+  meno:{
+    title:'Menopause — Bone-Safe Mobility & Evening Calm',
+    sub:'Upright and neutral-spine relaxation stretches designed for joint comfort, sleep support and bone safety.',
+    safety:'Bone-density caution (Royal Osteoporosis Society): avoid deep, loaded or end-range rounded-spine forward bends and forceful twists if you have osteopenia, osteoporosis or prior spinal fractures.',
+    stop:['Sudden or sharp spine/back pain','Dizziness or light-headedness','Joint pain rather than gentle muscle stretch'],
+    steps:[
+      {name:'Paced Calm Breathing (4 in · 6 out)',sec:60,bi:false,icon:'relax',cue:'Seated upright or supported; lengthen the exhale to calm stress and support sleep.',easier:'Rest back against a chair with hands on your ribs.'},
+      {name:'Seated Lateral Neck & Upper-Trap Release',sec:30,bi:true,icon:'neck',cue:'Keep spine tall; drop ear gently toward shoulder while opposite shoulder softens.',easier:'Keep both hands resting on your thighs.'},
+      {name:'Doorway Upright Chest Opener',sec:35,bi:true,icon:'upper',cue:'Encourages upright posture and thoracic extension without flexing the spine.',easier:'Use a smaller step and comfortable elbow height.'},
+      {name:'Seated Chair Figure-4 (Flat-Back Hinge)',sec:35,bi:true,icon:'hip',cue:'Cross ankle over opposite knee and hinge gently from the hips with a long, neutral spine.',easier:'Stay upright and lightly relax the knee downward.'},
+      {name:'Supported Standing Hip Flexor & Calf',sec:35,bi:true,icon:'hip',cue:'Hold a counter or wall, step one leg back, gentle tailbone tuck and upright posture.',easier:'Take a shorter stance.'}
+    ]
+  },
+  post:{
+    title:'Post-Partum — Gentle Recovery & Feeding-Posture Relief',
+    sub:'Diastasis-safe, pelvic-floor friendly stretches and connection breathing to ease neck, chest and upper-back tension.',
+    safety:'Check with your GP, midwife or postnatal physiotherapist (typically at your 6–8 week check, or later after a C-section) before progressing beyond gentle mobility. Avoid abdominal doming/coning, breath-holding, and pulling across a healing C-section scar; roll onto your side to get up.',
+    stop:['Fresh increase in red vaginal bleeding or clots','Pelvic heaviness, bulging, dragging or leakage','Abdominal doming/coning along the midline','Pulling, burning or worsening pain at a C-section scar or stitches'],
+    steps:[
+      {name:'Connection & Pelvic-Floor Release Breath',sec:60,bi:false,icon:'relax',cue:'Sit or lie comfortably on your side; inhale into ribs and belly letting pelvic floor soften, exhale gently without bearing down.',easier:'Perform sitting propped up with pillows.'},
+      {name:'Seated Neck & Feeding-Posture Release',sec:30,bi:true,icon:'neck',cue:'Gently tilt ear toward shoulder to release upper-trap tension from holding and feeding baby.',easier:'Keep movements tiny and slow.'},
+      {name:'Doorway Gentle Chest Opener',sec:30,bi:true,icon:'upper',cue:'Stand tall and open tight chest muscles without overarching your lower back or stretching the abdominal wall hard.',easier:'Stand closer to the doorframe.'},
+      {name:'Seated Thoracic Cat–Cow',sec:40,bi:false,icon:'back',cue:'Hands on knees, move gently through upper back while keeping belly soft and supported (C-section & diastasis friendly).',easier:'Keep the movement small and focus on breathing.'},
+      {name:'Side-Lying Gentle Hip & Glute Rest',sec:40,bi:true,icon:'relax',cue:'Lie on your side with a pillow between knees; let outer hip and pelvic floor completely soften.',easier:'Add an extra pillow under your waist/belly for comfort.'}
+    ]
+  },
+  preg_1:{
+    title:'Pregnancy (1st Trimester) — Gentle Calm & Tension Relief',
+    sub:'Breath-led, comfortable relaxation stretches for fatigue, neck/shoulder ease and calm nervous-system support.',
+    safety:'Check with your GP or midwife before starting or changing activity. Pregnancy hormones (relaxin) soften ligaments — stay at a comfortable 70% range and avoid bouncing or overheating.',
+    stop:['Vaginal bleeding or fluid leaking','Feeling dizzy, faint or short of breath before starting','Chest pain, severe headache or muscle weakness','Calf pain or swelling','Regular painful contractions'],
+    steps:[
+      {name:'Slow Nasal Belly Breathing',sec:60,bi:false,icon:'relax',cue:'Sit comfortably supported; breathe 4 s in, 6 s out to ease fatigue and calm the nervous system.',easier:'Keep breaths light and natural if feeling nauseous.'},
+      {name:'Seated Neck & Shoulder Drop',sec:30,bi:true,icon:'neck',cue:'Gently tilt ear toward shoulder; soften jaw and upper traps.',easier:'Skip any hand pressure on the head.'},
+      {name:'Gentle Cat–Cow',sec:45,bi:false,icon:'back',cue:'On all fours, glide smoothly through upper and mid-back without deep belly sagging.',easier:'Perform seated with hands on thighs.'},
+      {name:'Seated Butterfly (Supported)',sec:45,bi:false,icon:'relax',cue:'Sit on a folded cushion, soles together, stay at a gentle 70% inner-thigh stretch.',easier:'Place cushions under both knees.'}
+    ]
+  },
+  preg_2:{
+    title:'Pregnancy (2nd Trimester) — Bump-Safe Side & Upright Calm',
+    sub:'No flat-back supine poses (after 16 weeks) and no closed-abdomen twists — side-lying, all-fours and seated comfort.',
+    safety:'Check with your GP or midwife. NHS & ACOG guidance: avoid lying flat on your back after ~16–20 weeks, avoid deep closed-abdomen twists or prone poses, and stay at a gentle 70% range (relaxin increases joint laxity).',
+    stop:['Vaginal bleeding or fluid gushing/leaking','Dizziness, faintness or shortness of breath before starting','Chest pain, severe headache or calf pain/swelling','Regular painful contractions or reduced baby movements'],
+    steps:[
+      {name:'All-Fours Gentle Cat–Cow',sec:45,bi:false,icon:'back',cue:'Takes pressure off the lower back and bump; keep lower back neutral on inhale (no deep sagging).',easier:'Rest hands on a sturdy bench or bed edge.'},
+      {name:'Wide-Knee Supported Child’s Pose',sec:50,bi:false,icon:'back',cue:'Widen knees generously to make room for your bump; rest forearms or forehead on cushions.',easier:'Keep hips higher and rest torso on a stack of pillows.'},
+      {name:'Seated Chair Figure-4 Glute Release',sec:35,bi:true,icon:'hip',cue:'Sit tall on a chair, cross ankle over opposite knee, gentle upright hip release (no flat-back lying).',easier:'Cross ankle over opposite shin instead of knee.'},
+      {name:'Side-Lying Open-Book (Upper-Back Only)',sec:35,bi:true,icon:'back',cue:'Lie on your side with a pillow between knees; open top arm gently to ease chest without twisting the belly.',easier:'Keep top hand on your shoulder and open elbow gently.'},
+      {name:'Doorway Gentle Chest Opener',sec:30,bi:true,icon:'upper',cue:'Upright posture relief for upper back and chest at a comfortable 70% stretch.',easier:'Take a smaller step forward.'}
+    ]
+  },
+  preg_3:{
+    title:'Pregnancy (3rd Trimester) — Pelvic Comfort & Birth-Prep Calm',
+    sub:'Upright, wide-knee and side-lying positions for pelvic-floor relaxation, ankle circulation and restful breathing.',
+    safety:'Check with your GP or midwife. Never lie flat on your back; use side-lying, seated or elevated support. Stay at a gentle 70% range (relaxin) and stop immediately if any warning sign appears.',
+    stop:['Vaginal bleeding or fluid gushing/leaking','Dizziness, faintness or shortness of breath','Chest pain, severe headache or calf pain/swelling','Regular painful contractions or reduced baby movements'],
+    steps:[
+      {name:'Elevated / Seated Slow Birth-Prep Breathing',sec:60,bi:false,icon:'relax',cue:'Sit upright on a cushion or chair; inhale 4 s into side ribs, exhale 6 s softening jaw and pelvic floor.',easier:'Lean forward resting forearms on a table or pillows.'},
+      {name:'Wide-Knee Pillow-Supported Child’s Pose',sec:60,bi:false,icon:'back',cue:'Generous space for bump, pillows under chest; let lower back and pelvic floor soften completely.',easier:'Rest chest over a sofa or bed edge while kneeling.'},
+      {name:'Seated Supported Butterfly',sec:45,bi:false,icon:'relax',cue:'Sit on a folded blanket with cushions under knees; gentle hip comfort at 70% range.',easier:'Slide feet further forward.'},
+      {name:'Seated Slow Ankle Circles',sec:30,bi:true,icon:'ankle',cue:'Supports lower-leg comfort and gentle circulation in late pregnancy.',easier:'Elevate feet slightly on a low footstool.'},
+      {name:'Side-Lying Cushion Rest & Release',sec:60,bi:false,icon:'relax',cue:'Lie on your left side with a pillow between knees and under bump; slow calming exhales.',easier:'Add a pillow behind your back for extra support.'}
+    ]
+  },
+  pcos:{
+    title:'PCOS — Stress & Cortisol Down-Regulation',
+    sub:'Mind-body breath-led stretching shown in meta-analyses to support mood, stress resilience and quality of life in PCOS.',
+    safety:'Keep intensity soothing and unhurried — pair slow nasal exhales with every pose.',
+    stop:['Sharp joint pain','Dizziness or breathlessness'],
+    steps:[
+      {name:'4-6 Parasympathetic Breathing',sec:60,bi:false,icon:'relax',cue:'Seated or supine, breathe in 4 s and out 6 s to quiet stress response.',easier:'Use any smooth exhale longer than your inhale.'},
+      {name:'Side-Lying Open-Book',sec:35,bi:true,icon:'back',cue:'Releases upper-back and chest tension held during busy days.',easier:'Keep top knee supported on a pillow.'},
+      {name:'Supine Figure-4 Glute Release',sec:40,bi:true,icon:'leg',cue:'Soften outer hips and lower back with unhurried breaths.',easier:'Leave bottom foot on the floor.'},
+      {name:'Wide-Knee Child’s Pose',sec:60,bi:false,icon:'back',cue:'Rest forehead on hands or cushion and let shoulders drop completely.',easier:'Place a cushion under torso.'}
+    ]
+  }
+};
+
+var HR={
+  pcosLens:false,
+  pregTri:null,
+  play:{active:false,key:null,idx:0,side:0,left:45,on:false,done:false,breath:0,iv:null}
+};
+
+function stopHerPlay(){
+  if(HR.play.iv){clearInterval(HR.play.iv);HR.play.iv=null;}
+  HR.play.on=false;
+}
+function getHerStageKey(){
+  var m=(typeof H!=='undefined'&&H&&H.mode)?H.mode:'cycle';
+  if(m==='cycle'){
+    if(HR.pcosLens)return 'pcos';
+    var ph='Menstrual';
+    try{if(typeof herReady==='function'&&herReady()&&typeof herInfo==='function'){var info=herInfo(cur||todayIso());if(info&&info.ph)ph=info.ph;}}catch(e){}
+    return 'cycle_'+ph;
+  }
+  if(m==='peri')return 'peri';
+  if(m==='meno')return 'meno';
+  if(m==='post')return 'post';
+  if(m==='preg'){
+    var tri=HR.pregTri;
+    if(!tri){
+      try{
+        if(H&&H.lmp&&typeof hDiff==='function'){
+          var wk=Math.floor(hDiff(cur||todayIso(),H.lmp)/7);
+          tri=wk<14?1:wk<28?2:3;
+        }
+      }catch(e){}
+    }
+    if(!tri)tri=2;
+    return 'preg_'+tri;
+  }
+  return 'cycle_Menstrual';
+}
+function pcosAvailable(){
+  try{return typeof PCX!=='undefined'&&PCX&&(PCX.consent||Object.keys(PCX.days||{}).length>0);}catch(e){return false;}
+}
+
+function startHerTimer(){
+  if(HR.play.on||!HR.play.active)return;
+  var R=HER_RELAX[HR.play.key];if(!R||!R.steps[HR.play.idx])return;
+  if(HR.play.done){
+    var s0=R.steps[HR.play.idx];
+    HR.play.side=0;HR.play.left=s0.sec;HR.play.done=false;
+  }
+  HR.play.on=true;
+  HR.play.iv=setInterval(function(){
+    if(tab!=='her'||(HV!=='ebr'&&HV!=='epfr')){stopHerPlay();return;}
+    HR.play.left--;
+    HR.play.breath=(HR.play.breath+1)%10; // 0..3 inhale (4s), 4..9 exhale (6s)
+    if(HR.play.left<=0){
+      var s=R.steps[HR.play.idx];
+      if(s.bi&&HR.play.side===0){
+        HR.play.side=1;HR.play.left=s.sec;
+        if(typeof toast==='function')toast('Gently switch sides');
+      }else{
+        stopHerPlay();
+        HR.play.left=0;
+        HR.play.done=true;
+      }
+    }
+    if(typeof herR==='function')herR();
+  },1000);
+}
+
+function renderHerRelaxBody(){
+  var m=(typeof H!=='undefined'&&H&&H.mode)?H.mode:'cycle';
+  var endoOn=(typeof eOn==='function'&&eOn());
+  var key=getHerStageKey();
+  var R=HER_RELAX[key]||HER_RELAX.cycle_Menstrual;
+
+  var stageBadge=m==='cycle'?(HR.pcosLens?'PCOS Calm':'Cycle · '+key.replace('cycle_','')):
+    m==='peri'?'Perimenopause':m==='meno'?'Menopause':m==='post'?'Post-partum':
+    'Pregnancy · Trimester '+key.replace('preg_','');
+
+  var h='<div class="atst-her-hero">'+HER_MOON_SVG+
+    '<span class="atst-badge">'+escH(stageBadge)+'</span>'+
+    '<h2 style="margin:6px 0 4px">Her Relaxation & Stretching</h2>'+
+    '<p class="atst-sub" style="margin:0;padding-right:44px">Calm, breath-led stretching tailored to your current stage. Move slowly and stop if anything feels sharp or uncomfortable.</p>';
+
+  // Stage quick toggles where helpful (Pregnancy trimester preview, PCOS lens in Cycle)
+  if(m==='preg'){
+    var curTri=+key.replace('preg_','');
+    h+='<div class="atst-chips" style="margin-top:10px">'+[1,2,3].map(function(t){
+      return '<button type="button" class="atst-chip'+(curTri===t?' on':'')+'" data-hrtri="'+t+'">Trimester '+t+'</button>';
+    }).join('')+'</div>';
+  }else if(m==='cycle'){
+    h+='<div class="atst-chips" style="margin-top:10px">'+
+      '<button type="button" class="atst-chip'+(!HR.pcosLens?' on':'')+'" data-hrpcos="0">Phase routine</button>'+
+      '<button type="button" class="atst-chip'+(HR.pcosLens?' on':'')+'" data-hrpcos="1">PCOS calm'+(pcosAvailable()?' (active)':'')+'</button>'+
+    '</div>';
+  }
+  h+='</div>';
+
+  // If guided relaxation player is open
+  if(HR.play.active&&HER_RELAX[HR.play.key]){
+    var PR=HER_RELAX[HR.play.key],P=HR.play,st=PR.steps[P.idx],nxt=PR.steps[P.idx+1];
+    var bIn=P.breath<4;
+    var pct=Math.round(((P.idx+(P.done?1:0))/PR.steps.length)*100);
+    h+='<div class="card full hcard atst-card atst-player" id="atst-hr-player">'+
+      '<div class="atst-between"><button type="button" class="sm" data-hrpclose="1">‹ All poses</button><span class="atst-badge">'+(P.idx+1)+' / '+PR.steps.length+'</span></div>'+
+      '<div class="atst-prog"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="atst-pfig">'+(ICONS[st.icon]||ICONS.relax)+'</div>'+
+      '<h3 style="margin:0 0 4px">'+escH(st.name)+'</h3>'+
+      '<div class="atst-timer">'+P.left+'s</div>'+
+      '<div class="atst-side">'+(st.bi?(P.side===0?'Left side':'Right side'):'Slow, steady hold')+'</div>'+
+      '<div class="atst-breath"><span class="atst-bdot '+(P.on?(bIn?'in':'out'):'')+'"></span><span>'+(P.on?(bIn?'Breathe in softly (4 s)':'Breathe out slowly (6 s)'):'Paced breath: 4 s in · 6 s out')+'</span></div>'+
+      (P.done?'<div class="atst-ready">'+(nxt?'Pose complete — take your time settling into the next pose, then tap Next.':'Relaxation session complete. Be gentle with yourself.')+'</div>':'')+
+      '<div class="atst-btnrow">'+
+        '<button type="button" class="pri" data-hrptog="1">'+(P.on?'Pause':(P.done?'Repeat':'Start hold'))+'</button>'+
+        (st.bi?'<button type="button" data-hrpside="1">Switch side</button>':'')+
+        (nxt?'<button type="button" class="'+(P.done?'pri':'')+'" data-hrpnext="1">Next pose →</button>':'<button type="button" class="pri" data-hrpclose="1">Done</button>')+
+      '</div>'+
+      '<div class="atst-cues"><p><strong>Guidance:</strong> '+escH(st.cue)+'</p><p><strong>Gentler option:</strong> '+escH(st.easier)+'</p></div>'+
+    '</div>';
+  }else{
+    // Stage-adapted routine card
+    var tot=R.steps.reduce(function(a,s){return a+s.sec*(s.bi?2:1);},0);
+    h+='<div class="card full hcard atst-card" id="atst-hr-routine">'+
+      '<div class="atst-head"><h3>'+escH(R.title)+'</h3><span class="atst-badge">~'+Math.max(1,Math.round(tot/60))+' min</span></div>'+
+      '<p class="atst-sub" style="margin-bottom:10px">'+escH(R.sub)+'</p>'+
+      R.steps.map(function(s,idx){
+        return '<div class="atst-item"><div class="atst-ico">'+(ICONS[s.icon]||ICONS.relax)+'</div><div class="atst-meta"><b>'+escH(s.name)+'</b><small>'+s.sec+'s'+(s.bi?'/side':'')+' · '+escH(s.cue)+'</small></div></div>';
+      }).join('')+
+      '<button type="button" class="pri" data-hrpstart="'+escH(key)+'" style="width:100%;margin-top:6px;min-height:42px">Start Guided Relaxation</button>'+
+    '</div>';
+  }
+
+  // Stage-specific safety & Stop-if card
+  h+='<div class="card full hcard atst-card" id="atst-hr-safety">'+
+    '<div class="atst-note"><strong>Stage safety note:</strong> '+escH(R.safety)+'</div>'+
+    '<div class="atst-warn"><strong>Stop immediately if you notice:</strong><ul>'+
+      R.stop.map(function(x){return '<li>'+escH(x)+'</li>';}).join('')+
+    '</ul></div>'+
+  '</div>';
+
+  // Endo Gentle Routines (merged here — Box breathing + Pelvic floor relaxation #epfr preserved!)
+  if(endoOn && typeof eBr==='function'){
+    h+='<div class="atst-note" style="margin-top:10px"><strong>Endometriosis flare tools:</strong> Your Box Breathing and Pelvic Floor Relaxation routines live right here so everything calm is in one place.</div>'+eBr();
+  }
+  return h;
+}
+
+// ---- Wrap rWorkout cleanly ----
+var _origRW=window.rWorkout;
+if(typeof _origRW==='function'){
+  window.rWorkout=function(){
+    var el=document.getElementById('t-workout');
+    if(isEn()&&el&&typeof wv!=='undefined'&&wv&&wv.r==='__stretch'){
+      if(wv.e==='edit')renderStretchEdit(el);
+      else if(wv.e==='play')renderStretchPlay(el);
+      else renderStretchCreator(el);
+      return;
+    }
+    stopPlayTimer();
+    var res=_origRW.apply(this,arguments);
+    // Inject single clean entry point on Workouts list screen (not when inside a workout routine or editor)
+    if(isEn()&&el&&(typeof rtn!=='function'||!rtn())&&(typeof RE==='undefined'||!RE)&&!document.getElementById('atst-entry')){
+      var sug=getTodaySuggestion(),saved=loadSaved();
+      var card=document.createElement('div');
+      card.id='atst-entry';
+      card.className='card full atst-card';
+      card.style.marginTop='10px';
+      card.innerHTML=
+        '<div class="atst-head"><h3>Stretching & Mobility</h3><span class="atst-badge">'+(saved.length?saved.length+' saved':'Creator')+'</span></div>'+
+        '<p class="atst-sub">Build a warm-up, cool-down or mobility routine with a guided hold timer. '+(sug?'Today’s cool-down match: <strong>'+escH(sug.label)+'</strong>.':'Log a workout to get a matched cool-down.')+'</p>'+
+        '<div class="atst-btnrow">'+
+          '<button type="button" class="pri" data-stopen="creator">Open Stretching Creator</button>'+
+          (sug?'<button type="button" data-stquick="today">Quick Cool-Down</button>':'')+
+        '</div>';
+      var first=el.firstElementChild;
+      if(first&&first.nextSibling)el.insertBefore(card,first.nextSibling);
+      else el.appendChild(card);
+    }
+    return res;
+  };
+}
+
+// ---- Wrap herR cleanly (upgrade HV==='ebr' + single entry point on Her home) ----
+var _origHerR=window.herR;
+if(typeof _origHerR==='function'){
+  window.herR=function(){
+    var el=document.getElementById('t-her');
+    if(isEn()&&el&&typeof HV!=='undefined'&&(HV==='ebr'||HV==='epfr')&&!(typeof H!=='undefined'&&H&&H.pin&&!herPinOk)){
+      var backBtn='<button class="sm full" data-hv="home" style="justify-self:start;width:auto;margin-bottom:8px">‹ Her</button>';
+      var disc=(typeof herDisc==='function'?herDisc():'');
+      el.innerHTML=backBtn+renderHerRelaxBody()+disc;
+      if(tab==='her'){
+        var sb=document.querySelector('#secbar [data-go="home"],#secbar [data-athp]');
+        if(sb){sb.removeAttribute('data-go');sb.setAttribute('data-athp','overview');sb.textContent='‹ Her';}
+      }
+      return;
+    }
+    stopHerPlay();
+    var res=_origHerR.apply(this,arguments);
+    // Add single Relaxation entry point on Her home for all 5 stages (without duplicating Endo's Gentle routines button)
+    if(isEn()&&el&&typeof H!=='undefined'&&H&&(!HV||HV==='home')&&!(H.pin&&!herPinOk)){
+      var existingEndoBtn=el.querySelector('[data-ego="ebr"]');
+      if(existingEndoBtn){
+        // Upgrade Endo's existing button label in-place so there is strictly one entry point
+        existingEndoBtn.textContent='Relaxation & gentle routines';
+      }else if(!document.getElementById('atst-her-entry')){
+        var key=getHerStageKey(),R=HER_RELAX[key]||HER_RELAX.cycle_Menstrual;
+        var card=document.createElement('div');
+        card.id='atst-her-entry';
+        card.className='card full hcard atst-card';
+        card.innerHTML=
+          '<div class="atst-head"><h3>Relaxation & Gentle Stretching</h3><span class="atst-badge">Breath-led</span></div>'+
+          '<p class="atst-sub">'+escH(R.title)+'</p>'+
+          '<button type="button" class="pri" data-hrelax="1" style="width:100%;margin-top:8px">Open Relaxation</button>';
+        var holder=el.querySelector('#athp-overview')||el;
+        var nav=holder.querySelector('.hnav,.lnav');
+        if(nav&&nav.nextSibling)holder.insertBefore(card,nav.nextSibling);
+        else holder.appendChild(card);
+      }
+    }
+    return res;
+  };
+}
+
+// ---- Delegated Click & Change Handlers ----
+document.addEventListener('click',function(ev){
+  if(!isEn())return;
+  var b=ev.target&&ev.target.closest?ev.target.closest('button'):null;
+  if(!b)return;
+  var d=b.dataset||{};
+
+  // Training Stretching navigation & actions
+  if(d.stopen==='creator'){
+    wv.r='__stretch';wv.e=null;rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stquick==='today'){
+    var sug=getTodaySuggestion();
+    if(!sug){rWorkout();return;}
+    ST.goal='post';ST.muscles=sug.muscles.slice();
+    ST.draft=generateRoutine('post',ST.mins||10,ST.level||'intermediate',sug.muscles);
+    wv.r='__stretch';wv.e='edit';rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stback){
+    stopPlayTimer();
+    if(window.ATF191NAV&&typeof window.ATF191NAV.back==='function'&&window.ATF191NAV.back())return;
+    if(d.stback==='workout'){wv.r=null;wv.e=null;}
+    else if(d.stback==='creator'){wv.r='__stretch';wv.e=null;}
+    else if(d.stback==='edit'){wv.r='__stretch';wv.e='edit';}
+    rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stgoal){ST.goal=d.stgoal;rWorkout();return;}
+  if(d.stmin){ST.mins=+d.stmin;rWorkout();return;}
+  if(d.stlvl){ST.level=d.stlvl;rWorkout();return;}
+  if(d.stm){
+    var idx=ST.muscles.indexOf(d.stm);
+    if(idx>=0)ST.muscles.splice(idx,1);else ST.muscles.push(d.stm);
+    rWorkout();return;
+  }
+  if(d.stmact==='today'){var todaySug=getTodaySuggestion();if(todaySug)ST.muscles=todaySug.muscles.slice();rWorkout();return;}
+  if(d.stmact==='clear'){ST.muscles=[];rWorkout();return;}
+  if(d.stgen){
+    ST.draft=generateRoutine(ST.goal,ST.mins,ST.level,ST.muscles);
+    wv.r='__stretch';wv.e='edit';rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stedit!=null){
+    var sv=loadSaved()[+d.stedit];if(!sv)return;
+    ST.draft=JSON.parse(JSON.stringify(sv));
+    wv.r='__stretch';wv.e='edit';rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stplay!=null){
+    var sv2=loadSaved()[+d.stplay];if(!sv2)return;
+    ST.draft=JSON.parse(JSON.stringify(sv2));
+    ST.savedNotice=null;clearTimeout(ST.savedTimer);
+    dismissStretchToast();
+    initPlayer(0);
+    wv.r='__stretch';wv.e='play';rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stdel!=null){
+    var arr=loadSaved();arr.splice(+d.stdel,1);persistSaved(arr);
+    stToast('Stretching routine deleted');
+    rWorkout();return;
+  }
+  if(d.stsave){
+    if(!ST.draft)return;
+    var nmEl=document.getElementById('atst-rname');
+    if(nmEl&&nmEl.value.trim())ST.draft.name=nmEl.value.trim();
+    var arr2=loadSaved();
+    var exIdx=arr2.findIndex(function(x){return x.id===ST.draft.id;});
+    var copy=JSON.parse(JSON.stringify(ST.draft));
+    if(exIdx>=0)arr2[exIdx]=copy;else arr2.unshift(copy);
+    persistSaved(arr2);
+    ST.savedNotice=ST.draft.id;
+    clearTimeout(ST.savedTimer);
+    ST.savedTimer=setTimeout(function(){
+      ST.savedNotice=null;
+      var note=document.getElementById('atst-saved');if(note)note.remove();
+    },2500);
+    rWorkout();return;
+  }
+  if(d.ststartplay){
+    if(!ST.draft||!ST.draft.items.length){if(typeof toast==='function')toast('Add at least one stretch first');return;}
+    var nmEl2=document.getElementById('atst-rname');
+    if(nmEl2&&nmEl2.value.trim())ST.draft.name=nmEl2.value.trim();
+    ST.savedNotice=null;clearTimeout(ST.savedTimer);
+    dismissStretchToast();
+    initPlayer(0);
+    wv.r='__stretch';wv.e='play';rWorkout();scrollTo(0,0);return;
+  }
+  if(d.stsec!=null&&d.sti!=null&&ST.draft){
+    var it=ST.draft.items[+d.sti];if(!it)return;
+    it.sec=Math.max(10,Math.min(90,(it.sec||30)+(+d.stsec)));
+    rWorkout();return;
+  }
+  if(d.stup!=null&&ST.draft){
+    var i1=+d.stup;if(i1>0){var tmp=ST.draft.items[i1-1];ST.draft.items[i1-1]=ST.draft.items[i1];ST.draft.items[i1]=tmp;rWorkout();}return;
+  }
+  if(d.stdn!=null&&ST.draft){
+    var i2=+d.stdn;if(i2<ST.draft.items.length-1){var tmp2=ST.draft.items[i2+1];ST.draft.items[i2+1]=ST.draft.items[i2];ST.draft.items[i2]=tmp2;rWorkout();}return;
+  }
+  if(d.strm!=null&&ST.draft){
+    ST.draft.items.splice(+d.strm,1);rWorkout();return;
+  }
+  if(d.stadd&&ST.draft){
+    var def=STRETCH_BY_ID[d.stadd];if(!def)return;
+    ST.draft.items.push({id:def.id,sec:def.sec});
+    stToast('Added '+def.name);
+    rWorkout();return;
+  }
+  // Player controls
+  if(d.stptog){if(ST.play.on)stopPlayTimer();else startPlayTimer();rWorkout();return;}
+  if(d.stprst){initPlayer(ST.play.idx);rWorkout();return;}
+  if(d.stpside&&ST.draft){
+    var curIt=ST.draft.items[ST.play.idx],curD=STRETCH_BY_ID[curIt.id];
+    if(curD&&curD.bi){ST.play.side=ST.play.side===0?1:0;ST.play.left=curIt.sec||curD.sec;ST.play.done=false;rWorkout();}
+    return;
+  }
+  if(d.stpprev){initPlayer(ST.play.idx-1);rWorkout();return;}
+  if(d.stpnext){initPlayer(ST.play.idx+1);rWorkout();return;}
+  if(d.stpmod){ST.play.mod=d.stpmod;rWorkout();return;}
+
+  // Her Relaxation navigation & player
+  if(d.hrelax){
+    HR.play.active=false;stopHerPlay();
+    HV='ebr';herR();scrollTo(0,0);return;
+  }
+  if(d.hrtri){HR.pregTri=+d.hrtri;HR.play.active=false;stopHerPlay();herR();return;}
+  if(d.hrpcos!=null){HR.pcosLens=d.hrpcos==='1';HR.play.active=false;stopHerPlay();herR();return;}
+  if(d.hrpstart){
+    var rk=d.hrpstart,RR=HER_RELAX[rk];if(!RR||!RR.steps.length)return;
+    stopHerPlay();
+    HR.play={active:true,key:rk,idx:0,side:0,left:RR.steps[0].sec,on:false,done:false,breath:0,iv:null};
+    herR();scrollTo(0,0);return;
+  }
+  if(d.hrpclose){stopHerPlay();HR.play.active=false;herR();return;}
+  if(d.hrptog){if(HR.play.on)stopHerPlay();else startHerTimer();herR();return;}
+  if(d.hrpside){
+    var R2=HER_RELAX[HR.play.key],s2=R2&&R2.steps[HR.play.idx];
+    if(s2&&s2.bi){HR.play.side=HR.play.side===0?1:0;HR.play.left=s2.sec;HR.play.done=false;herR();}
+    return;
+  }
+  if(d.hrpnext){
+    var R3=HER_RELAX[HR.play.key];
+    if(R3&&HR.play.idx+1<R3.steps.length){
+      stopHerPlay();
+      HR.play.idx++;HR.play.side=0;HR.play.left=R3.steps[HR.play.idx].sec;HR.play.done=false;HR.play.breath=0;
+      herR();
+    }
+    return;
+  }
+});
+
+document.addEventListener('change',function(ev){
+  var t=ev.target;if(!t)return;
+  if(t.dataset&&t.dataset.staddf){ST.addFilter=t.value||'all';rWorkout();}
+});
+document.addEventListener('input',function(ev){
+  var t=ev.target;if(t&&t.id==='atst-rname'&&ST.draft){ST.draft.name=t.value;}
+});
+
+// Expose clean test/debug hook
+window.ATF192Stretch={
+  lib:STRETCH_LIB,
+  muscles:MUSCLES,
+  goals:GOALS,
+  herRelax:HER_RELAX,
+  state:ST,
+  herState:HR,
+  suggestion:getTodaySuggestion,
+  generate:generateRoutine
+};
+})();
+</script>
+<!-- ATF-STRETCH-V192-END -->
 <!-- ATF-NAV-FIX-V191-START -->
 <script id="atf-nav-fix-v191">
 (function(){
