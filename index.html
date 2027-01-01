@@ -2938,7 +2938,7 @@ function targetsCard(){var T=S.targets;return '<div class="card"><h2>Daily nutri
 function habitsEditCard(){return '<div class="card"><h2>Habits</h2>'+S.habits.map(function(h,i){return'<div class="hab" style="flex-wrap:wrap"><input style="flex:2;min-width:120px" data-hn="'+i+'" value="'+esc(h.name)+'"><select style="flex:1;min-width:90px" data-ht="'+i+'"><option value="num"'+(h.type==='num'?' selected':'')+'>Number</option><option value="bool"'+(h.type==='bool'?' selected':'')+'>Yes/No</option></select>'+
   (h.type==='num'?'<input style="width:90px;flex:1" type="number" inputmode="decimal" data-htg="'+i+'" value="'+h.target+'" title="Target"><input style="width:70px;flex:1" data-hu="'+i+'" value="'+esc(h.unit)+'" placeholder="unit">':'')+'<button class="dang sm" style="flex:0" data-hdel="'+i+'">✕</button></div>'}).join('')+
  '<button class="pri" id="hAdd" style="margin-top:10px;width:100%">+ Add habit</button></div>'}
-function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v190 · 30 Dec 2026</p>'}
+function rSettings(){document.getElementById('t-settings').innerHTML='<div class="card"><button class="pri" style="width:100%" data-go="legal">⚖️ Legal & Sources</button><p class="mu" style="font-size:12px;margin-top:8px">Disclaimer, health sources, books and further reading.</p></div>'+themeCard()+'<div class="card"><h2>🔥 Burned calories</h2><div class="pacc"><button class="ck'+(ui().burnT?' on':'')+'" id="burnT" aria-label="Add burned calories to daily target">'+(ui().burnT?'✓':'')+'</button><span><b>Add burned calories to daily target</b><br>'+c61BurnNote()+'</span></div></div>'+storageCard()+'<div class="card"><h2>Backup</h2><div class="row"><button id="exp">Export JSON</button><button id="impB">Import JSON</button></div><input type="file" id="imp" accept="application/json,.json" style="display:none"></div>'+resetCard()+'<div><p class="mu">Data is stored only in this browser on this device. Export regularly to back up. Photos are kept in browser storage; you can include them in the export (large file).</p></div><p class="mu full" style="text-align:center">AT Fitness v191 · 31 Dec 2026</p>'}
 // events
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,[data-day]');if(!b)return;var D=b.dataset,h;
  if(D.t){tab=D.t;render();scrollTo(0,0);return}
@@ -4946,7 +4946,7 @@ function rLegal(){
   h+='<div class="lbook"><b>Blood</b> — Dr Jen Gunter (2023)<br><span class="mu">Periods, hormones and reproductive health.</span><br>'+A('https://openlibrary.org/works/OL34262504W','Open Library')+'</div>';
   h+='<div class="lbook"><b>Why Did No One Tell Me?</b> — Emma Brockwell (2021)<br><span class="mu">Women’s-health physiotherapist; co-author of UK postnatal return-to-running guidelines.</span><br>'+A('https://openlibrary.org/works/OL25245586W','Open Library')+' · '+A('https://www.instagram.com/emmabrockwellphysio/','Instagram')+'</div>';
   h+='<p class="mu" style="font-size:12px;margin-top:8px">Books linked via Open Library catalogue records (titles/authors verified). Expert profiles also listed in <code>her_fact_check.md</code>.</p></div>';
-  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v190 · 30 Dec 2026</p>';
+  h+='<p class="mu" style="text-align:center;font-size:12px">AT Fitness v191 · 31 Dec 2026</p>';
   document.getElementById('t-legal').innerHTML=h;
 }
 document.addEventListener('click',function(ev){
@@ -7282,7 +7282,7 @@ function pcRep(){var M=PCX.rep||3,to=todayIso(),from=add(to,-Math.round(M*30.4)+
  '<h3>Lab notes (as typed by the patient, not interpreted)</h3>'+(labs.length?'<ul style="font-size:12.5px">'+labs.map(function(l){return'<li><b>'+fmt(l.d,{day:'numeric',month:'short',year:'numeric'})+':</b> '+esc(l.t)+'</li>'}).join('')+'</ul>':'<p class="mu">None.</p>')+
  '<h3>Questions for my GP</h3><textarea id="pcqs" class="noprint" rows="3" placeholder="Write your own questions">'+esc(PCX.qs||'')+'</textarea>'+(PCX.qs?'<p class="pcqp" style="font-size:13px;white-space:pre-wrap">'+esc(PCX.qs)+'</p>':'')+
  '<p style="font-size:12.5px;margin:6px 0 2px">Topics often covered at a review (NICE draft guideline):</p><ul style="font-size:12.5px"><li>My cycle pattern and any bleeding concerns</li><li>Skin, excess hair or hair loss and options</li><li>Medicines or supplements I’m taking</li><li>Blood pressure, blood sugar and cholesterol checks — when are mine due?</li><li>Mood, anxiety or body image</li><li>Sleep, snoring or daytime tiredness</li><li>Plans for pregnancy, if relevant</li></ul>'+
- '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v190 · 30 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
+ '<p class="mu" style="font-size:11px;margin-top:10px">AT Fitness v191 · 31 Dec 2026 · Self-recorded data for discussion with a clinician. AT Fitness does not diagnose or give medical advice. PMOS (Polyendocrine Metabolic Ovarian Syndrome) is the new name for PCOS.</p></div>'}
 // ---- home ----
 function pcTileSub(){if(!GM.mode)return'Choose IBS or PCOS/PMOS';if(!PCX.consent)return'PCOS/PMOS · set up';var t=todayIso(),x=pcDay(t),W=pcWeek();return x&&x.low?'Low-energy day · go easy':(pcLogged(t)?'PCOS/PMOS · logged ✓':'PCOS/PMOS · log today')+' · '+W.eq+'/150 min'}
 function pcHome(){var t=todayIso(),x=pcDay(t)||{},l=pcHL(t)||{},C=pcCyc(),tip=pcTip(),due=pcRemDue(),low=!!x.low;
@@ -9456,7 +9456,7 @@ function openDM(other){if(M.ok===false)return toast('Messages need the v87 datab
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='k7in'){var had=!!(M.draft[K.cid]||'').trim();M.draft[K.cid]=e.target.value;if(had!==!!e.target.value.trim()){var c=document.querySelector('.k7comp');if(c){var b=c.querySelector('.k7send,.k7mic'),t=document.createElement('div');t.innerHTML=e.target.value.trim()?'<button class="k7send" data-k="dmsend" aria-label="Send">➤</button>':'<button class="k7mic" data-k="vrec" aria-label="Record voice message">🎤</button>';b.replaceWith(t.firstChild)}}}});
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='k7in'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendText()}});
 
-rComm=rC;window.rComm=rC;
+window.ATF191Comm={get:function(){return{v:K.v,uid:K.uid,pid:K.pid,cid:K.cid,fl:K.fl?{kind:K.fl.kind,uid:K.fl.uid,pid:K.fl.pid}:null,pt:K.pt,depth:K.hist.length}},set:function(s){if(!s)return;K.v=s.v;K.uid=s.uid;K.pid=s.pid;K.cid=s.cid;K.fl=s.fl;K.pt=s.pt;if(typeof s.depth==='number')K.hist.length=Math.min(K.hist.length,s.depth);K.ed=null;K.sn=null},leave:function(){if(M.rec)recCancel();if(M.pre)preDiscard(true);if(M.play&&M.play.a){try{M.play.a.pause()}catch(e){}}}};
 function goU(x){if(K.v==='prof'&&K.uid===x)return;K.hist.push({v:K.v,uid:K.uid,pid:K.pid,fl:K.fl,pt:K.pt});K.uid=x;K.pt='prog';K.v='prof';window.scrollTo(0,0);rComm()}
 function go(v){K.hist.push({v:K.v,uid:K.uid,pid:K.pid,fl:K.fl,pt:K.pt});K.v=v;window.scrollTo(0,0);rComm()}
 function back(){if(M.rec)recCancel();if(M.pre)preDiscard(true);if(M.play.a){try{M.play.a.pause()}catch(e){}M.play={id:null,a:null}}var x=K.hist.pop()||{v:'feed'};K.v=x.v;K.uid=x.uid;K.pid=x.pid;if(x.fl)K.fl=x.fl;if(x.pt)K.pt=x.pt;K.ed=null;K.sn=null;rComm()}
@@ -9734,7 +9734,7 @@ function today(){return todayIso()}
 function NB(){return'<p class="mu hdisc lnote">ℹ️ General information, not medical advice. Check with your GP, midwife or physio before changing your exercise or diet. <a href="#" data-go="legal">Legal &amp; Sources</a></p>'}
 function chooser(){return'<div class="lstage full" role="tablist" aria-label="Life stage">'+STG.map(function(s){return'<button role="tab" aria-selected="'+(H.mode===s[0])+'" class="'+(H.mode===s[0]?'on':'')+'" data-lstage="'+s[0]+'"><span>'+s[1]+'</span>'+s[2]+'</button>'}).join('')+'</div>'}
 function C(id,title,body,sub,open){return COLL.html('v96'+id,title,body,{cls:'card full hcard',sub:sub,open:!!open})}
-function back(){return'<button class="sm full noprint" data-lgo="home" style="justify-self:start;width:auto">‹ Her</button>'}
+window.ATF191Life={get:function(){return{MD:MD,PD:PD,MM:MM,PWK:PWK}},set:function(s){if(!s)return;MD=s.MD;PD=s.PD;MM=s.MM;PWK=s.PWK}};function back(){return'<button class="sm full noprint" data-lgo="home" style="justify-self:start;width:auto">‹ Her</button>'}
 function wkSince(d){return Math.floor(hDiff(today(),d)/7)}
 // ================= POSTPARTUM =================
 function ppDelay(){var p=L.pp;return(p.type==='cs'?2:0)+(p.dr?2:0)}
@@ -10638,7 +10638,7 @@ document.addEventListener('click',function(e){var id=openSheet();if(id&&e.target
 // Escape
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openSheet())closeSheet()});
 // back button / swipe-back: push a history entry while a sheet is open
-var pushed=false;new MutationObserver(function(){var id=openSheet();if(id){var e=document.getElementById(id),m=e.querySelector('.msb');if(m&&!m.querySelector('.shgrab'))m.insertAdjacentHTML('afterbegin','<div class="shgrab" aria-hidden="true"></div>');if(!pushed){try{history.pushState({v112sheet:1},'');pushed=true}catch(x){}}}else if(pushed){pushed=false;if(history.state&&history.state.v112sheet)try{history.back()}catch(x){}}}).observe(document.body,{childList:true});
+var pushed=false;new MutationObserver(function(){var id=openSheet();if(id){var e=document.getElementById(id),m=e.querySelector('.msb');if(m&&!m.querySelector('.shgrab'))m.insertAdjacentHTML('afterbegin','<div class="shgrab" aria-hidden="true"></div>');if(!pushed&&(window.LANG==='pl'||document.documentElement.lang==='pl'||!window.ATF191NAV)){try{history.pushState({v112sheet:1},'');pushed=true}catch(x){}}}else if(pushed){pushed=false;if(history.state&&history.state.v112sheet)try{history.back()}catch(x){}}}).observe(document.body,{childList:true});
 window.addEventListener('popstate',function(){if(pushed){pushed=false;if(openSheet())closeSheet()}});
 // swipe down: from header anywhere, or anywhere when scrolled to the top
 var y0=null,fromHead=false;
@@ -19220,7 +19220,7 @@ body.at-locked{overflow:hidden!important;touch-action:none!important}
       </form>
       <div class="atg-msg" id="atgMsg" role="alert"></div>
     </div>
-    <div class="atg-foot">AT Fitness v190 · 30 Dec 2026</div>
+    <div class="atg-foot">AT Fitness v191 · 31 Dec 2026</div>
   </div>
 </div>
 <script id="v177gate">
@@ -25141,4 +25141,711 @@ if(el)new MutationObserver(function(){sortModes(el);}).observe(el,{childList:tru
 })();
 </script>
 <!-- ATF-THEME-FIX-V1-END -->
+<!-- ATF-NAV-FIX-V191-START -->
+<script id="atf-nav-fix-v191">
+(function(){
+ if(window.ATF191NAV)return;
+ var sid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ var seq=0,stack=[],forward=[],started=false,restoring=false,queued=false;
+ var pending=null,pendingTimer=0,scrollToken=0,lastInputScroll=null;
+ var rawPush=history.pushState.bind(history),rawReplace=history.replaceState.bind(history);
+ var rawGo=history.go.bind(history);
+
+ function enabled(){return !(window.LANG==='pl'||document.documentElement.lang==='pl');}
+ function clone(v){if(v===undefined)return undefined;try{return JSON.parse(JSON.stringify(v))}catch(e){return null}}
+ function get(name){try{return window[name]}catch(e){return undefined}}
+ function vis(e){
+   if(!e||!e.isConnected)return false;
+   var menu=e.closest&&e.closest('#hmenu');
+   if(menu&&!menu.classList.contains('s'))return false;
+   if(e.id==='hmenu')return e.classList.contains('s');
+   for(var p=e;p&&p.nodeType===1;p=p.parentElement){
+     if(p.hidden||p.style&&p.style.display==='none')return false;
+     var cs=getComputedStyle(p);
+     if(cs.display==='none'||cs.visibility==='hidden')return false;
+   }
+   return e.getClientRects().length>0;
+ }
+ function txt(e){return String(e&&(e.innerText||e.textContent)||'').trim().replace(/\s+/g,' ')}
+ function gate(){
+   var g=document.getElementById('atAuthGate');
+   return !!(g&&vis(g));
+ }
+
+ var known='#hmenu,#msw,#gpan,#wsheet,#xrs,#szp,#cmod,#scw,#gubsm,#gdsw,#dmoSheet,#clSheet,#k4sv,#k4avz,#k13sh,#mph,#lysheet,#v161sh,#v161dc,#v183-ov,#v185-builder';
+ var selector=known+',[role="dialog"],[aria-modal="true"],dialog[open]';
+ function overlays(){
+   var all=[].slice.call(document.querySelectorAll(selector)),out=[];
+   all.forEach(function(e){
+     if(e.closest('#atAuthGate')||e.id==='atAuthGate')return;
+     var tabRoot=e.closest('.tab');
+     if(tabRoot&&!tabRoot.classList.contains('act'))return;
+     if(!vis(e))return;
+     out.push(e);
+   });
+   out=out.filter(function(e){return !out.some(function(p){return p!==e&&p.contains(e)})});
+   out.sort(function(a,b){
+     function z(e){var m=-1;for(var p=e;p&&p.nodeType===1;p=p.parentElement){var v=parseInt(getComputedStyle(p).zIndex,10);if(!isNaN(v)&&v>m)m=v}return m}
+     var d=z(a)-z(b);
+     if(d)return d;
+     return a===b?0:(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+   });
+   return out;
+ }
+ function overlayName(e){
+   if(e.id)return e.id;
+   if(!e.__atf191id)e.__atf191id='overlay-'+(++seq);
+   return e.__atf191id;
+ }
+
+ function page(){
+   var t=tab==='diet'?'meals':tab==='tplan'?'gen':tab;
+   var p={tab:t,hmode:hmode,cur:cur},sub=null;
+   if(t==='home')sub=hmode;
+   else if(t==='her'){
+     p.hv=HV||'home';sub=p.hv;
+     p.hsel=clone(HSEL);
+     if(typeof ED!=='undefined')p.ed=ED;
+     if(window.ATF191Life)p.life=window.ATF191Life.get();
+     if(H){p.herMode=H.mode;p.endo=typeof E!=='undefined'?!!E.on:null;}
+     if(p.hv==='cal'&&HSEL&&HSEL.d&&document.getElementById('hed'))p.day=true;
+   }else if(t==='gut'){
+     p.g={GMV:GMV,GUV:GUV,GUD:clone(GUD),PCV:PCV,PCD:clone(PCD),GDV:clone(GDV),PCH:window.PCH||0};
+     if(typeof GM!=='undefined'&&GM)p.g.cur=GM.cur;
+     var c=typeof gmCur==='function'?gmCur():'';
+     sub=[p.g.GMV||'',c,c==='pmos'?PCV:(c==='ibs'?GUV:''),GDV?[GDV.c,GDV.v,GDV.id||null]:null];
+   }else if(t==='meals'){
+     p.dv=clone(dv);p.editMeal=clone(editMeal);
+     sub=[p.dv,p.editMeal];
+   }else if(t==='workout'){
+     p.wv=clone(wv);p.wc=!!window.WC;
+     sub=[p.wv&&p.wv.r!=null?p.wv.r:null,p.wv&&p.wv.e!=null?p.wv.e:null,p.wc];
+   }else if(t==='comm'){
+     if(window.ATF191Comm){p.comm=window.ATF191Comm.get();sub=[p.comm.v,p.comm.uid||null,p.comm.pid||null];}
+     else if(typeof CV!=='undefined'){p.cv=CV.v;sub=CV.v;}
+   }else if(t==='report'){
+     p.rp={kind:rp.kind,view:rp.view};sub=[rp.kind,rp.view];
+   }else if(t==='pt'){
+     p.pt=PT.v;sub=PT.v;
+   }else if(t==='gen'){
+     p.wc=!!window.WC;
+     p.gv=GV;
+   }else if(t==='notes'){
+     p.note=typeof nEdit!=='undefined'?nEdit:null;sub=p.note;
+   }
+   p.key=JSON.stringify([t,sub,!!p.day]);
+   return p;
+ }
+ function capture(){
+   var p=page(),os=overlays();
+   return {page:p,overlays:os.map(overlayName),overlayEls:os,y:window.scrollY||document.documentElement.scrollTop||0,x:window.scrollX||0};
+ }
+ function key(s){return JSON.stringify([s.page.key,s.overlays])}
+ function top(){return stack[stack.length-1]}
+ function make(s){s.id=++seq;return s}
+ function samePage(a,b){return a.page.key===b.page.key}
+ function isHome(s){return s.page.tab==='home'&&!s.overlays.length}
+
+ function rememberView(s,withScroll){
+   if(!s)return;
+   try{
+     var p=page();
+     if(p.key!==s.page.key)return;
+     s.page=p;
+     if(withScroll!==false){s.y=window.scrollY||0;s.x=window.scrollX||0;}
+     if(s.overlays.length)return;
+     var root=document.getElementById('t-'+tab);
+     if(!root)return;
+     var coll=[],details=[];
+     [].forEach.call(root.querySelectorAll('.cl[data-cl]'),function(c){coll.push([c.getAttribute('data-cl'),c.classList.contains('open')])});
+     [].forEach.call(root.querySelectorAll('details'),function(d){details.push(!!d.open)});
+     s.coll=coll;s.details=details;
+     var inner=[];
+     [].forEach.call(root.querySelectorAll('[id]'),function(e){if(e.scrollTop>0)inner.push([e.id,e.scrollTop])});
+     s.inner=inner;
+   }catch(e){}
+ }
+
+ function marker(i){return {atf191:sid,i:i}}
+ function browserIndex(){
+   var h=history.state;
+   return h&&h.atf191===sid&&typeof h.i==='number'?h.i:null;
+ }
+ function syncHistory(){
+   if(!started||pending)return;
+   if(!enabled()){
+     // Leaving English: unwind our entries so the original Polish navigation remains.
+   }
+   var desired=stack.length-1,b=browserIndex();
+   try{
+     if(b===null){
+       // Another part of the app may have replaced the state. Reattach only our marker.
+       var old=history.state;
+       b=lastBrowser;
+       if(b>desired)b=desired;
+       var ns=(old&&typeof old==='object')?Object.assign({},old):{};
+       Object.assign(ns,marker(b));
+       rawReplace(ns,'');
+     }
+     if(b<desired){
+       for(var i=b+1;i<=desired;i++)rawPush(marker(i),'');
+       lastBrowser=desired;
+     }else if(b>desired){
+       pending={target:desired,from:b};
+       rawGo(desired-b);
+       clearTimeout(pendingTimer);
+       pendingTimer=setTimeout(function(){
+         if(pending){pending=null;var bi=browserIndex();if(bi!==null)lastBrowser=bi;}
+       },1200);
+     }else lastBrowser=b;
+   }catch(e){pending=null;console.warn('Navigation history:',e)}
+ }
+ var lastBrowser=0;
+
+ function trimTo(n){
+   if(n<1)n=1;
+   stack.length=n;
+ }
+
+ function record(){
+   queued=false;
+   if(!started||restoring)return;
+   if(!enabled()){
+     if(stack.length>1){
+       var curState=capture();
+       stack=[make(curState)];forward=[];
+       syncHistory();
+     }
+     return;
+   }
+   var s;
+   try{s=capture()}catch(e){console.warn('Navigation:',e);return}
+   var c=top();
+   if(!c){stack=[make(s)];syncHistory();return}
+   if(key(s)===key(c)){
+     c.page=s.page;c.overlayEls=s.overlayEls;
+     if(!pending)syncHistory();
+     return;
+   }
+   forward=[];
+
+   // Switching among the three main home screens does not create a back-navigation trap.
+   if(isHome(c)&&isHome(s)){
+     var id=c.id;Object.assign(c,s,{id:id,coll:null,details:null,inner:null});
+     lastInputScroll=null;syncHistory();return;
+   }
+
+   // Returning to the main screen by a direct action unwinds the inner navigation.
+   if(isHome(s)){
+     trimTo(1);
+     var rootId=stack[0].id;
+     stack=[make(s)];
+     stack[0].id=rootId;
+     lastInputScroll=null;syncHistory();return;
+   }
+
+   // A menu or sheet that launches another screen is replaced by that screen.
+   // Back from the new screen therefore returns to the page underneath it.
+   if(c.overlays.length&&!samePage(c,s)){
+     var base=stack.length-1;
+     while(base>0&&stack[base-1].page.key===c.page.key)base--;
+     // Keep the underlying page itself.
+     if(stack[base].overlays.length){
+       // Unusual: the initial screen already had an overlay.
+     }
+     var keep=base+1;
+     if(stack[base].overlays.length)keep=base+1;
+     stack.length=keep;
+     c=top();
+     if(key(c)===key(s)){
+       c.page=s.page;c.overlays=s.overlays;c.overlayEls=s.overlayEls;
+       lastInputScroll=null;syncHistory();return;
+     }
+   }
+
+   // Replacing one sheet with another on the same page is still one sheet deep.
+   if(c.overlays.length&&s.overlays.length&&samePage(c,s)){
+     var prefix=c.overlays.length<s.overlays.length&&c.overlays.every(function(o,i){return s.overlays[i]===o});
+     var reverse=s.overlays.length<c.overlays.length&&s.overlays.every(function(o,i){return c.overlays[i]===o});
+     if(!prefix&&!reverse){
+       var keepId=c.id;Object.assign(c,s,{id:keepId});
+       lastInputScroll=null;syncHistory();return;
+     }
+   }
+
+   var prev=stack[stack.length-2];
+   if(prev&&key(prev)===key(s)){
+     stack.pop();
+     prev.page=s.page;prev.overlayEls=s.overlayEls;
+     lastInputScroll=null;
+     syncHistory();
+     if(!prev.overlays.length)restoreScroll(prev);
+     return;
+   }
+
+   // Closing a nested sheet can return more than one overlay level.
+   if(c.overlays.length&&samePage(c,s)&&s.overlays.length<c.overlays.length){
+     for(var j=stack.length-2;j>=0;j--){
+       if(key(stack[j])===key(s)){
+         stack.length=j+1;top().overlayEls=s.overlayEls;
+         lastInputScroll=null;syncHistory();return;
+       }
+       if(!samePage(stack[j],c))break;
+     }
+   }
+
+   // Preserve the position captured before the navigation action changed the page.
+   if(lastInputScroll&&lastInputScroll.id===c.id){
+     c.y=lastInputScroll.y;c.x=lastInputScroll.x;
+   }
+   lastInputScroll=null;
+   stack.push(make(s));
+   syncHistory();
+ }
+ function schedule(){
+   if(queued)return;
+   queued=true;
+   Promise.resolve().then(function(){if(queued)record()});
+ }
+ function flush(){if(queued)record();else record();}
+
+ var restoringScroll=false;
+ function restoreScroll(s){
+   var token=++scrollToken,y=s.y||0,x=s.x||0,inner=(s.inner||[]).slice();
+   restoringScroll=true;
+   function apply(){
+     if(token!==scrollToken||!top()||top().id!==s.id)return;
+     s.y=y;s.x=x;
+     try{window.scrollTo({top:y,left:x,behavior:'instant'})}
+     catch(e){window.scrollTo(x,y)}
+     inner.forEach(function(v){var e=document.getElementById(v[0]);if(e)e.scrollTop=v[1]});
+   }
+   apply();
+   requestAnimationFrame(apply);
+   setTimeout(apply,80);
+   setTimeout(apply,220);
+   setTimeout(function(){apply();if(token===scrollToken)restoringScroll=false;},400);
+ }
+ function cancelScrollRestore(){scrollToken++;restoringScroll=false}
+
+ function closeButton(o){
+   if(o.id==='hmenu')return o.querySelector('button[data-mclose]');
+   var bs=[].slice.call(o.querySelectorAll('button,[role=button],a'));
+   var found=bs.find(function(b){
+     var a=b.getAttribute('aria-label')||'';
+     return /^(close|back|cancel|dismiss)(\s|$)/i.test(a)&&vis(b);
+   });
+   if(found)return found;
+   found=bs.find(function(b){
+     var t=txt(b);
+     return /^(✕|×|✖|close|cancel|done|back)$/i.test(t)&&vis(b);
+   });
+   if(found)return found;
+   if(o.id==='lysheet')return null;
+   return null;
+ }
+ var internalClick=false;
+ function closeOverlay(o){
+   if(!o||!o.isConnected)return;
+   if(o.id==='hmenu'){menuClose();return}
+   if(o.id==='msw'){msClose();return}
+   if(o.id==='gpan'){gpClose();return}
+   if(o.id==='lysheet'&&typeof lyClose==='function'){lyClose();return}
+   var b=closeButton(o);
+   internalClick=true;
+   try{if(b)b.click()}finally{internalClick=false}
+   if(vis(o)){
+     // Some sheets only close through their own cancel controls.
+     if(o.id!=='atAuthGate'){
+       o.remove();
+       if(!overlays().length)document.body.style.overflow='';
+     }
+   }
+ }
+
+ function cleanup(from){
+   if(!from)return;
+   try{
+     if(from.page.tab==='her'){
+       var n=document.getElementById('enotes');
+       if(n&&typeof E!=='undefined'){var d=ED||todayIso();eDayW(d).notes=n.value;eSave();}
+       if(typeof EBT!=='undefined'&&EBT){clearInterval(EBT.iv);EBT=null;}
+       if(typeof PFT!=='undefined'&&PFT&&PFT.on){PFT.on=false;clearInterval(PFT.iv);}
+     }
+     if(from.page.tab==='gut'&&typeof pcKeep==='function'&&document.getElementById('t-gut')&&(from.page.g&&from.page.g.PCV==='log')){
+       pcKeep();pcSave();
+     }
+     if(from.page.tab==='notes'&&typeof nEdit!=='undefined'&&nEdit&&document.getElementById('ntitle')){
+       clearTimeout(nT);nSave();
+       var x=notes().filter(function(n){return n.id===nEdit})[0];
+       if(x&&!x.title&&!x.body){S.notes=notes().filter(function(n){return n!==x});save();}
+     }
+     if(from.page.tab==='comm'&&window.ATF191Comm)window.ATF191Comm.leave();
+   }catch(e){console.warn('Navigation cleanup:',e)}
+ }
+
+ function restoreEntry(target,from){
+   restoring=true;
+   try{
+     var currentOverlays=overlays();
+     for(var i=currentOverlays.length-1;i>=0;i--){
+       var o=currentOverlays[i],name=overlayName(o);
+       if(target.overlays.indexOf(name)<0)closeOverlay(o);
+     }
+     if(from&&samePage(from,target)){
+       // Closing a sheet leaves the underlying page untouched.
+       return;
+     }
+     cleanup(from);
+     var p=target.page;
+     tab=p.tab;hmode=p.hmode;
+     if(p.cur)cur=p.cur;
+     if(p.tab==='her'){
+       HV=p.hv||'home';HSEL=clone(p.hsel);
+       if(p.ed!==undefined)ED=p.ed;
+       if(p.life&&window.ATF191Life)window.ATF191Life.set(p.life);
+       // Keep the user's selected life stage and Endo setting; restore the page within it.
+    }else if(p.tab==='gut'){
+       var g=p.g||{};
+       GMV=g.GMV||'';GUV=g.GUV||'home';GUD=clone(g.GUD);PCV=g.PCV||'home';PCD=clone(g.PCD);GDV=clone(g.GDV);window.PCH=g.PCH||0;
+       if(typeof GM!=='undefined'&&GM&&g.cur!==undefined)GM.cur=g.cur;
+     }else if(p.tab==='meals'){
+       dv=clone(p.dv);editMeal=p.editMeal===undefined?null:clone(p.editMeal);
+     }else if(p.tab==='workout'){
+       wv=clone(p.wv)||{r:null,e:null};window.WC=p.wc?1:0;
+     }else if(p.tab==='comm'){
+       if(p.comm&&window.ATF191Comm)window.ATF191Comm.set(p.comm);
+       else if(p.cv&&typeof CV!=='undefined')CV.v=p.cv;
+     }else if(p.tab==='report'&&p.rp){
+       rp.kind=p.rp.kind;rp.view=p.rp.view;
+     }else if(p.tab==='pt'&&p.pt){
+       PT.v=p.pt;
+     }else if(p.tab==='gen'){
+       window.WC=p.wc?1:0;GV=p.gv===undefined?null:p.gv;
+     }
+     render();
+     var root=document.getElementById('t-'+tab);
+     if(root){
+       (target.coll||[]).forEach(function(x){
+         var c=[].slice.call(root.querySelectorAll('.cl[data-cl]')).find(function(e){return e.getAttribute('data-cl')===x[0]});
+         if(c&&c.classList.contains('open')!==x[1]&&window.COLL&&window.COLL.toggle){
+           window.COLL.toggle(c,x[1]);c.classList.add('cl-now');
+         }
+       });
+       var ds=root.querySelectorAll('details');
+       (target.details||[]).forEach(function(v,i){if(ds[i])ds[i].open=v});
+     }
+     restoreScroll(target);
+   }finally{
+     restoring=false;
+     // Normalize to what the app actually rendered, without creating another history entry.
+     try{
+       var actual=capture(),c=top();
+       if(c===target){target.page=actual.page;target.overlays=actual.overlays;target.overlayEls=actual.overlayEls;}
+     }catch(e){}
+   }
+ }
+
+ function moveTo(index){
+   if(index<0||index>=stack.length-1)return false;
+   var from=capture();
+   var removed=stack.splice(index+1);
+   forward=removed;
+   var target=top();
+   restoreEntry(target,from);
+   lastInputScroll=null;
+   return true;
+ }
+
+ function fallbackBack(){
+   // Also support a page restored directly after reloading, where no earlier entry exists.
+   var os=overlays();
+   if(os.length){closeOverlay(os[os.length-1]);schedule();return true}
+   if(tab==='home')return false;
+   var sec=document.querySelector('#secbar button');
+   if(tab==='her'&&HV&&HV!=='home'){herGo('home');schedule();return true}
+   if(sec&&vis(sec)){
+     internalClick=true;
+     try{sec.click()}finally{internalClick=false}
+     schedule();return true;
+   }
+   tab='home';render();window.scrollTo(0,0);schedule();return true;
+ }
+
+ function back(){
+   if(!enabled()||gate())return false;
+   flush();
+   if(stack.length>1){
+     moveTo(stack.length-2);
+     syncHistory();
+     return true;
+   }
+   return false;
+ }
+
+ function isBackButton(b){
+   if(!b)return false;
+   var d=b.dataset||{},t=txt(b),a=b.getAttribute('aria-label')||'';
+   if(b.disabled||b.closest('#atAuthGate'))return false;
+
+   // Sheet controls close or navigate within their own sheet.
+   var os=overlays();
+   if(os.length){
+     var o=os[os.length-1];
+     if(o.contains(b))return false;
+   }
+
+   if(b.id==='prev'||b.id==='next'||b.id==='today')return false;
+   if(/^(?:[‹←⬅〈]\s*)?(?:prev|previous)(?:\s|$)/i.test(t))return false;
+   if(d.v178==='dprev'||d.hmon||d.lmmon||d.eday&&!d.eopen||d.lpw)return false;
+   if(/previous|next day|next week|previous month/i.test(a))return false;
+
+   if(d.ego==='home'||d.lgo==='home'||b.id==='pcback')return true;
+   if(d.hclose)return true;
+
+   if(b.closest('#secbar')){
+     if(tab!=='home'&&(d.go==='home'||d.athp==='home'||d.athp==='overview'||/^[‹←]/.test(t)))return true;
+   }
+   if((d.athp==='home'||d.athp==='overview'||d.athp==='herhome')&&/^[‹←]/.test(t))return true;
+
+   // These buttons save or cancel drafts; let their original handlers finish.
+   if(d.nback||d.bback||b.id==='bcancel')return false;
+
+   if(d.gudone||d.pcdone)return true;
+   if(/^[‹←⬅〈]\s*\S/.test(t))return true;
+   if(/^(back|go back)$/i.test(a))return true;
+   if(d.k==='home'&&tab==='comm')return true;
+   return false;
+ }
+
+ function beforeInput(){
+   if(!started||!enabled()||restoring)return;
+   try{
+     flush();
+     var c=top();
+     rememberView(c,true);
+     if(c)lastInputScroll={id:c.id,y:window.scrollY||0,x:window.scrollX||0};
+   }catch(e){}
+ }
+ document.addEventListener('pointerdown',function(){cancelScrollRestore();beforeInput()},true);
+ document.addEventListener('touchstart',function(){cancelScrollRestore();beforeInput()}, {capture:true,passive:true});
+ document.addEventListener('wheel',cancelScrollRestore,{capture:true,passive:true});
+ document.addEventListener('keydown',function(e){
+   if(e.key==='Enter'||e.key===' '||e.key==='Escape')beforeInput();
+ },true);
+
+ window.addEventListener('click',function(e){
+   if(!started||internalClick||restoring)return;
+   if(!enabled())return;
+   var target=e.target;
+   if(target&&target.nodeType!==1)target=target.parentElement;
+   var b=target&&target.closest?target.closest('button,a,[role=button]'):null;
+
+   // A pointer/touch already captured the position. Preserve that position if the
+   // page has shifted slightly, but capture here for keyboard and programmatic clicks.
+   try{
+     flush();
+     if(!e.isTrusted||!lastInputScroll||!top()||lastInputScroll.id!==top().id)beforeInput();
+     else rememberView(top(),false);
+   }catch(err){}
+
+   if(!gate()&&b&&isBackButton(b)){
+     if(stack.length>1){
+       e.preventDefault();e.stopImmediatePropagation();
+       back();
+       return;
+     }
+   }
+   schedule();
+   setTimeout(schedule,0);
+ },true);
+
+ ['change','submit','keyup'].forEach(function(type){
+   document.addEventListener(type,function(){if(started)schedule()},true);
+ });
+ document.addEventListener('change',function(){if(started)schedule()},false);
+
+ window.addEventListener('scroll',function(e){
+   if(!started||restoring||restoringScroll||!enabled())return;
+   var c=top();if(!c)return;
+   try{
+     var s=page();
+     if(s.key!==c.page.key){schedule();return}
+     if(e.target===document||e.target===window||e.target===document.documentElement||e.target===document.body){
+       // Don't overwrite a captured pre-click position with navigation's own scroll reset.
+       if(!lastInputScroll){c.y=window.scrollY||0;c.x=window.scrollX||0;}
+     }
+   }catch(err){}
+ },true);
+ document.addEventListener('touchmove',function(){
+   if(started&&lastInputScroll){
+     lastInputScroll.y=window.scrollY||0;lastInputScroll.x=window.scrollX||0;
+   }
+ },{capture:true,passive:true});
+ document.addEventListener('touchend',function(){
+   if(started&&lastInputScroll){
+     lastInputScroll.y=window.scrollY||0;lastInputScroll.x=window.scrollX||0;
+     var c=top();if(c&&!restoring){try{if(page().key===c.page.key){c.y=window.scrollY||0;}}catch(e){}}
+   }
+ },{capture:true,passive:true});
+
+ // Release the temporary input snapshot after the interaction if no navigation occurred.
+ document.addEventListener('pointerup',function(){
+   setTimeout(function(){
+     if(!started)return;
+     flush();
+     lastInputScroll=null;
+     var c=top();
+     if(c&&!restoring&&!restoringScroll){try{if(page().key===c.page.key&&!c.overlays.length)c.y=window.scrollY||0}catch(e){}}
+   },0);
+ },true);
+
+ window.addEventListener('popstate',function(e){
+   if(!started)return;
+   var h=e.state,ours=h&&h.atf191===sid;
+   if(pending){
+     clearTimeout(pendingTimer);
+     pending=null;
+     if(ours)lastBrowser=h.i;else lastBrowser=0;
+     syncHistory();
+     e.stopImmediatePropagation();
+     return;
+   }
+   if(!enabled()){
+     // Original sheet-back behaviour in Polish is handled by v112 when it pushed the entry.
+     return;
+   }
+   if(!ours){
+     // Reached the original entry only if its marker was lost.
+     if(lastBrowser>0&&stack.length>1){
+       lastBrowser=0;
+       moveTo(0);
+       try{rawReplace(marker(0),'')}catch(err){}
+       e.stopImmediatePropagation();
+     }
+     return;
+   }
+   e.stopImmediatePropagation();
+   lastBrowser=h.i;
+   if(gate()){
+     // Never allow history navigation to bypass the sign-in gate.
+     syncHistory();return;
+   }
+   flush();
+   if(h.i<stack.length-1){
+     moveTo(h.i);
+   }else if(h.i>stack.length-1){
+     // Forward entries are not reopened: discarded sheets and private views may be stale.
+     syncHistory();
+   }
+ },true);
+
+ try{
+   history.replaceState=function(state,title,url){
+     if(started&&enabled()){
+       var b=browserIndex();
+       if(b!==null&&(state==null||(typeof state==='object'&&state.atf191===undefined))){
+         state=Object.assign({},state&&typeof state==='object'?state:{},marker(b));
+       }
+     }
+     return arguments.length>=3?rawReplace(state,title,url):rawReplace(state,title);
+   };
+ }catch(e){}
+
+ // iPhone Home Screen apps also support an in-app swipe from the left edge.
+ var edge=null;
+ window.addEventListener('touchstart',function(e){
+   edge=null;
+   if(!started||!enabled()||gate()||e.touches.length!==1)return;
+   var p=e.touches[0];
+   if(p.clientX>22)return;
+   if(tab==='home'&&stack.length<=1&&!overlays().length)return;
+   edge={x:p.clientX,y:p.clientY,t:Date.now()};
+ },{capture:true,passive:true});
+ window.addEventListener('touchmove',function(e){
+   if(!edge)return;
+   if(e.touches.length!==1){edge=null;return}
+   var p=e.touches[0],dx=p.clientX-edge.x,dy=p.clientY-edge.y;
+   if(Math.abs(dy)>15&&Math.abs(dy)>Math.abs(dx)){edge=null;return}
+   if(dx>12&&dx>Math.abs(dy)*1.3&&e.cancelable)e.preventDefault();
+ },{capture:true,passive:false});
+ window.addEventListener('touchend',function(e){
+   if(!edge)return;
+   var s=edge;edge=null;
+   var p=e.changedTouches&&e.changedTouches[0];if(!p)return;
+   var dx=p.clientX-s.x,dy=p.clientY-s.y;
+   if(dx>=60&&dx>Math.abs(dy)*1.4&&Date.now()-s.t<1200){
+     if(e.cancelable)e.preventDefault();
+     e.stopImmediatePropagation();
+     if(!back())fallbackBack();
+   }
+ },{capture:true,passive:false});
+ window.addEventListener('touchcancel',function(){edge=null},{capture:true,passive:true});
+
+ function start(){
+   if(started)return;
+   try{
+     var initial=capture();
+     stack=[make(initial)];
+     started=true;
+     var old=history.state;
+     var st=(old&&typeof old==='object')?Object.assign({},old):{};
+     Object.assign(st,marker(0));
+     rawReplace(st,'');
+     lastBrowser=0;
+   }catch(e){console.warn('Navigation initialization:',e);return}
+
+   var wrapped=new Set();
+   function hook(){
+     ['render','herR','rHome','rMeals','rWorkout','rGut','rComm','rPT','rReport','rSettings','rGen','rNotes','rScan','setMode','setLang'].forEach(function(name){
+       var f=window[name];
+       if(typeof f!=='function'||f.__atf191)return;
+       var w=function(){
+         if(started&&!restoring&&!restoringScroll&&enabled()){
+           try{
+             var c=top();
+             if(c&&page().key===c.page.key&&!lastInputScroll){
+               c.y=window.scrollY||0;
+             }
+           }catch(e){}
+         }
+         var r=f.apply(this,arguments);
+         schedule();
+         return r;
+       };
+       w.__atf191=true;
+       try{window[name]=w}catch(e){}
+     });
+   }
+   hook();
+
+   var mo=new MutationObserver(function(muts){
+     if(restoring)return;
+     var relevant=false;
+     for(var i=0;i<muts.length;i++){
+       var m=muts[i];
+       if(m.type==='childList'){
+         if(m.addedNodes.length||m.removedNodes.length){relevant=true;break}
+       }else if(m.type==='attributes'){relevant=true;break}
+     }
+     if(relevant)schedule();
+   });
+   mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden','aria-hidden','open']});
+   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+   window.addEventListener('load',function(){hook();schedule()});
+   document.addEventListener('click',function(){hook()},true);
+   schedule();
+ }
+
+ window.ATF191NAV={
+   back:back,
+   sync:function(){if(started)flush()},
+   enabled:enabled,
+   state:function(){return stack.map(function(s){return {tab:s.page.tab,hmode:s.page.hmode,hv:s.page.hv||null,day:!!s.page.day,herMode:s.page.herMode||null,overlays:s.overlays.slice(),y:Math.round(s.y||0),key:key(s)}})}
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();
+</script>
+<!-- ATF-NAV-FIX-V191-END -->
 </body></html>
